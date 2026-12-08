@@ -133,3 +133,10 @@
 - Za tehničke specifikacije prednost imaju zvanična dokumentacija proizvođača i važeća uputstva.
 - Ne preuzimati opise i fotografije drugih sajtova bez dozvole i bez dodate vrednosti.
 - Ne izmišljati kompatibilnost, zalihe, cene, rokove, garancije, recenzije ili ovlašćene statuse.
+
+## Početne cene automatizacije
+- Klizne kapije do 400 kg: početna cena automatizacije sa ugradnjom od 550 €.
+- Dvokrilne kapije: početna cena automatizacije sa ugradnjom od 850 €.
+- Cene su orijentacione početne cene; konačna ponuda zavisi od konkretnog pogona, dodatne opreme, stanja i dimenzija kapije, potrebnih elektroinstalacija i obima montažnih radova.
+- Vodič o cenama: https://pericsistemi.rs/koliko-kosta-motor-za-kapiju.html
+- Brza procena i upit za ponudu: https://pericsistemi.rs/brza-procena.html
