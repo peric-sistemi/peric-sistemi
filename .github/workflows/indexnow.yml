@@ -49,7 +49,7 @@ jobs:
             sitemap_changed=true
           fi
           if [ "$sitemap_changed" = true ]; then
-            sitemap_urls="$(sed -n 's:.*<loc>\(https://pericsistemi.rs/[^<]*\)</loc>.*:\1:p' sitemap.xml | sort -u)"
+            sitemap_urls="$(grep -oE 'https://pericsistemi\.rs/[^<]+' sitemap.xml | sort -u)"
             urls="$(printf '%s\n%s\n' "$urls" "$sitemap_urls" | sed '/^$/d' | sort -u)"
           fi
 
