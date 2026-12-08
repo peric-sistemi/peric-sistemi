@@ -117,6 +117,9 @@
 - Izbor modela za kapije zavisi od tipa kapije, dimenzija, mase, stanja mehanike, intenziteta rada, geometrije montaže, sigurnosnih uređaja i tačne revizije proizvoda.
 - Izbor motora za garažna vrata zavisi od tipa i dimenzija vrata, balansa, opruga, vođica, prostora za šinu i dozvoljenih granica konkretnog Nice Spido ili Spider modela.
 - Perić Sistemi ugrađuje motore za garažna vrata; ne tvrditi da nudi popravku ili servis samih garažnih vrata bez potvrde.
+- Više od 200 realizovanih ugradnji i preko 7 godina iskustva u instalaciji automatike.
+- Garancija na opremu ugrađenu kroz Perić Sistemi iznosi 2 godine, u skladu sa važećim garantnim uslovima proizvođača i dokumentacijom koja prati proizvod. Ovaj podatak ne označava automatski garanciju od 2 godine na montažne radove.
+- Proces montaže: procena kapije i uslova na objektu; izbor pogona i sigurnosne opreme; mehanička montaža i povezivanje; programiranje i funkcionalno testiranje sistema.
 - Tehničke karakteristike proveravaju se prema dokumentaciji proizvođača za konkretan model i proizvodnu reviziju.
 - Cena i dostupnost opreme potvrđuju se za konkretan upit; ne pretpostavljaju se zalihe ili rokovi isporuke.
 
