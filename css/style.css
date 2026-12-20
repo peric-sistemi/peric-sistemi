@@ -1690,3 +1690,18 @@ footer .footer-logo{background:#fff;border-radius:50%;object-fit:contain}
 .ps-gallery-page .gallery .item img[alt*="Ugradnja motora za kliznu kapiju –"],.ps-gallery-page .gallery .item img[alt="Automatika za kapiju – Perić Sistemi"],.ps-home .gallery .item:nth-child(-n+2) img{object-fit:contain;background:#fff}
 .ps-img-dialog[open]{display:block!important;position:fixed;inset:0;z-index:99999}
 @media(max-width:680px){.ps-catalog .content-page .lead{font-size:14px!important}.ps-catalog .ps-catalog-controls h2{font-size:21px!important}.ps-catalog .catalog-search-inner{padding:10px!important}.ps-home .hero-image{aspect-ratio:16/9;max-height:240px}}
+
+/* Search-first answer panels and responsive media. */
+.ps-answer{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;border:1px solid #dedbd5;border-left:4px solid #ec751a;border-radius:9px;padding:24px;margin:24px 0;background:#f7f5f2}
+.ps-answer:has(>img){grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center}
+.ps-answer h2{font-size:clamp(21px,2.4vw,29px);margin:0 0 12px;text-align:left}
+.ps-answer p{font-size:15px;line-height:1.75;margin:0 0 14px}
+.ps-answer>img{width:100%;height:220px;object-fit:cover;border-radius:7px}
+.ps-answer-links{display:flex;flex-wrap:wrap;gap:8px}
+.ps-answer-links a{display:inline-block;border:1px solid #dfd9d3;border-radius:6px;background:#fff;padding:9px 12px;color:#8c3900;font-size:13px;font-weight:650}
+.ps-answer-links a:last-child{background:#212325;color:#fff;border-color:#212325}
+.ps-home .hero-buttons .ps-hero-catalog{border:0!important;color:#ffac6b!important;background:transparent!important;text-decoration:underline;text-underline-offset:4px;padding-left:0!important}
+.product-photo.ps-missing{display:none!important}
+.ps-photo-unavailable{display:grid;place-items:center;text-align:center;min-height:150px;padding:15px;background:#f3f1ed;color:#575451;border:1px solid #ddd8d2;border-radius:7px;font-size:13px}
+@media(max-width:680px){.ps-answer:has(>img){grid-template-columns:1fr}.ps-answer{padding:16px}.ps-answer>img{height:180px}.ps-answer-links a{flex:1 1 125px;text-align:center}}
+.ps-visual-product img.ps-missing{display:none!important}

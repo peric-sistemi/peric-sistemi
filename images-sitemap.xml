@@ -1,6 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
- xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<?xml version='1.0' encoding='UTF-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 <url>
 <loc>https://pericsistemi.rs/galerija.html</loc>
 <image:image><image:loc>https://pericsistemi.rs/images/ugradnja-motora-za-kliznu-kapiju-peric-sistemi-1.webp</image:loc><image:title>Ugradnja motora za kliznu kapiju – Perić Sistemi</image:title></image:image>
@@ -13,7 +12,7 @@
 <image:image><image:loc>https://pericsistemi.rs/images/nice-radio-prijemnik-automatika-kapije-peric-sistemi.webp</image:loc><image:title>Nice radio prijemnik automatike za kapije</image:title></image:image>
 <image:image><image:loc>https://pericsistemi.rs/images/cardin-fotocelija-automatika-kapije-peric-sistemi.webp</image:loc><image:title>Cardin fotocelija automatike za kapije</image:title></image:image>
 <image:image><image:loc>https://pericsistemi.rs/images/instalacija-opreme-za-kapiju-peric-sistemi.webp</image:loc><image:title>Instalacija opreme za kapiju</image:title></image:image>
-</url>
+<image:image><image:loc>https://pericsistemi.rs/images/bf050294-317d-4da5-a86b-b8349b5a92e2.webp</image:loc></image:image><image:image><image:loc>https://pericsistemi.rs/images/d0f37aa9-c9fb-4ca6-a386-d2035600b6b5.webp</image:loc></image:image></url>
 <url>
 <loc>https://pericsistemi.rs/</loc>
 <image:image><image:loc>https://pericsistemi.rs/images/logo.webp</image:loc><image:title>Perić Sistemi – originalni logo</image:title></image:image>

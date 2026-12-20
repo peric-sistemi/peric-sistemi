@@ -146,6 +146,19 @@
     img.addEventListener('error', fail);
     if (img.complete && !img.naturalWidth) fail();
   });
+  // External product photos may be blocked by the original server. Keep product details usable.
+  document.querySelectorAll('img.product-photo').forEach(img => {
+    const fail = () => {
+      if (img.classList.contains('ps-missing')) return;
+      img.classList.add('ps-missing');
+      const placeholder = document.createElement('div');
+      placeholder.className = 'ps-photo-unavailable';
+      placeholder.textContent = 'Fotografija trenutno nije dostupna. Pogledajte detalje i dokumentaciju modela.';
+      img.after(placeholder);
+    };
+    img.addEventListener('error', fail);
+    if (img.complete && !img.naturalWidth) fail();
+  });
   // Accessible full-size gallery preview; original image links and captions remain available.
   if (document.body.classList.contains('ps-gallery-page') && typeof HTMLDialogElement !== 'undefined') {
     const dialog = document.createElement('dialog');
@@ -310,3 +323,20 @@
   }
 })();
 
+
+// An unavailable third-party product image must not leave a broken icon.
+document.querySelectorAll('img.product-photo, .ps-visual-product img').forEach(img => {
+  function fallback() {
+    if (img.classList.contains('ps-missing')) return;
+    img.classList.add('ps-missing');
+    img.hidden = true;
+    if (img.classList.contains('product-photo')) {
+      const label = document.createElement('div');
+      label.className = 'ps-photo-unavailable';
+      label.textContent = 'Fotografija trenutno nije dostupna';
+      img.after(label);
+    }
+  }
+  img.addEventListener('error', fallback, { once: true });
+  if (img.complete && !img.naturalWidth) fallback();
+});
