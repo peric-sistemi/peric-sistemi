@@ -1439,3 +1439,24 @@ header .logo img{
 .ps-demo-content a{color:#ffba7c!important;text-decoration:underline}
 .ps-demo-player iframe{display:block;width:min(100%,540px);height: min(700px,78vh);min-height:320px;margin:14px auto;border:0;border-radius:10px;background:#fff}
 @media(prefers-reduced-motion:reduce){.ps-demo-content{animation:none!important}.ps-demo summary:hover .ps-demo-play{transform:none}}
+
+/* Dropdown contrast: override the light-header navigation colors only inside the dark menu. */
+nav#main-nav .ps-menu-panel a,
+nav#main-nav .ps-menu-panel a:visited {
+  color:#f4f5f7 !important;
+}
+nav#main-nav .ps-menu-panel a:hover,
+nav#main-nav .ps-menu-panel a:focus-visible {
+  color:#ffba7c !important;
+  background:#ffffff12;
+}
+nav#main-nav .ps-menu-panel strong {
+  color:#ffba7c !important;
+}
+nav#main-nav .ps-menu-panel a:focus-visible {
+  outline:2px solid #ffba7c;
+  outline-offset:2px;
+}
+@media(max-width:1050px){
+  nav#main-nav .ps-menu-panel a {border-bottom-color:#ffffff20}
+}
