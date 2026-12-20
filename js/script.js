@@ -172,11 +172,11 @@
       heading: (card.querySelector("h2")?.textContent || "").toLocaleLowerCase("sr-Latn"),
       items: [...card.querySelectorAll(".model-list > li")]
     }));
-    const valid = new Set(["all", ...entries.map(e => e.category)]);
+    const valid = new Set(["overview", "all", ...entries.map(e => e.category)]);
     const normalize = (str) => str.toLocaleLowerCase("sr-Latn").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "dj");
     const categoryFromURL = () => {
-      const key = new URLSearchParams(location.search).get("kat") || "all";
-      return valid.has(key) ? key : "all";
+      const key = new URLSearchParams(location.search).get("kat") || "overview";
+      return valid.has(key) ? key : "overview";
     };
     let selected = categoryFromURL();
     const showSelectedDemo = () => {
@@ -196,7 +196,7 @@
           total++;
           const searchable = normalize(item.textContent || "");
           const name = normalize(item.dataset.productName || searchable);
-          const matches = (selected === "all" || selected === category) &&
+          const matches = (selected === "all" || selected === category || (selected === "overview" && Boolean(query || brand))) &&
             (!brand || name.includes(brand)) &&
             (!query || query.split(/\s+/).every(term => (normalize(heading) + " " + searchable).includes(term)));
           item.hidden = !matches;
@@ -208,15 +208,16 @@
         if (a.dataset.catalogCategory === selected) a.setAttribute("aria-current", "true");
         else a.removeAttribute("aria-current");
       });
-      if (catalogStatus) catalogStatus.textContent = "Prikazano " + visible + " od " + total + " stavki iz kataloga.";
-      if (catalogEmpty) catalogEmpty.hidden = visible !== 0;
+      const overview = selected === "overview" && !query && !brand;
+      if (catalogStatus) catalogStatus.textContent = overview ? "Izaberite kategoriju ili pretražite svih " + total + " stavki." : "Prikazano " + visible + " od " + total + " stavki iz kataloga.";
+      if (catalogEmpty) catalogEmpty.hidden = overview || visible !== 0;
     };
     categoryLinks.forEach(a => a.addEventListener("click", e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
       selected = a.dataset.catalogCategory;
       const url = new URL(location.href);
-      if (selected === "all") url.searchParams.delete("kat"); else url.searchParams.set("kat", selected);
+      if (selected === "overview") url.searchParams.delete("kat"); else url.searchParams.set("kat", selected);
       url.hash = "catalog-products";
       history.pushState(null, "", url);
       showSelectedDemo();
