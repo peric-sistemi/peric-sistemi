@@ -340,3 +340,149 @@ document.querySelectorAll('img.product-photo, .ps-visual-product img').forEach(i
   img.addEventListener('error', fallback, { once: true });
   if (img.complete && !img.naturalWidth) fallback();
 });
+
+// Optional first-party consent for GA4. No Google Analytics tag loads before consent.
+(() => {
+  "use strict";
+  if (location.hostname !== "pericsistemi.rs" && location.hostname !== "www.pericsistemi.rs") return;
+  const ID = "G-E38RH8X79S";
+  const KEY = "ps-analytics-consent-v1";
+  const MAX_AGE = 180 * 24 * 60 * 60 * 1000;
+  const disabled = "ga-disable-" + ID;
+  let state = "";
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && (saved.choice === "yes" || saved.choice === "no") && Date.now() - saved.time < MAX_AGE) state = saved.choice;
+  } catch (_) { /* Fail closed if storage is unavailable. */ }
+  window[disabled] = true;
+  let started = false;
+  const consent = analytics => ({
+    analytics_storage: analytics, ad_storage: "denied",
+    ad_user_data: "denied", ad_personalization: "denied"
+  });
+  // Only canonical public paths and the fixed Business Profile campaign are reported.
+  const page = new URL(location.origin + location.pathname);
+  const query = new URLSearchParams(location.search);
+  if (query.get("utm_source") === "google" && query.get("utm_medium") === "organic" &&
+      query.get("utm_campaign") === "business_profile") {
+    page.search = "utm_source=google&utm_medium=organic&utm_campaign=business_profile";
+  }
+  const pageLocation = page.href;
+  let pageReferrer = "";
+  try {
+    const ref = new URL(document.referrer);
+    if (/^https?:$/.test(ref.protocol)) pageReferrer = ref.origin + "/";
+  } catch (_) { /* No referrer. */ }
+  const pageFields = {page_location: pageLocation, page_referrer: pageReferrer};
+  const track = name => {
+    if (state === "yes" && started) window.gtag("event", name, pageFields);
+  };
+  const start = () => {
+    if (started || state !== "yes") return;
+    started = true;
+    window[disabled] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("consent", "default", consent("denied"));
+    window.gtag("consent", "update", consent("granted"));
+    window.gtag("js", new Date());
+    window.gtag("config", ID, {...pageFields, send_page_view: false,
+      allow_google_signals: false, allow_ad_personalization_signals: false});
+    window.gtag("event", "page_view", pageFields);
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
+    script.referrerPolicy = "strict-origin";
+    document.head.append(script);
+  };
+  const removeAnalyticsCookies = () => {
+    document.cookie.split(";").map(c => c.split("=")[0].trim())
+      .filter(n => /^_ga(?:_|$)/.test(n)).forEach(n => {
+        for (const domain of ["", "; domain=" + location.hostname, "; domain=.pericsistemi.rs"]) {
+          document.cookie = n + "=; Max-Age=0; path=/" + domain + "; SameSite=Lax; Secure";
+        }
+      });
+  };
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #ps-analytics-choice{position:fixed;z-index:10001;left:16px;bottom:16px;max-width:420px;width:calc(100% - 32px);box-sizing:border-box;padding:18px;background:#17191b;color:#fff;border:1px solid #4d4d4d;border-radius:14px;box-shadow:0 8px 36px #0005;font-family:inherit;font-size:14px;line-height:1.45;max-height:calc(100dvh - 32px);overflow:auto}
+    #ps-analytics-choice[hidden]{display:none!important}
+    #ps-analytics-choice strong{display:block;font-size:17px;margin-bottom:6px;color:#fff}
+    #ps-analytics-choice p{margin:0 0 12px;color:#ececec;font-size:13px}
+    #ps-analytics-choice a{color:#ffad69;text-decoration:underline}
+    #ps-analytics-choice .ps-consent-actions{display:flex;flex-wrap:wrap;gap:8px}
+    #ps-analytics-choice button{flex:1;min-width:115px;margin:0;padding:10px 14px;border:1px solid #ff923b;border-radius:8px;background:#292b2e;color:white;font:inherit;font-weight:650;cursor:pointer}
+    #ps-analytics-choice button:hover,#ps-analytics-choice button:focus-visible{background:#51351f;outline:2px solid #ffad69;outline-offset:2px}
+    .ps-consent-settings{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:8px 0}
+    @media(max-width:480px){#ps-analytics-choice{left:8px;bottom:8px;width:calc(100% - 16px);padding:14px}}
+  `;
+  document.head.append(style);
+  const panel = document.createElement("section");
+  panel.id = "ps-analytics-choice";
+  panel.setAttribute("aria-labelledby", "ps-consent-title");
+  panel.innerHTML = '<strong id="ps-consent-title">Podešavanja privatnosti</strong><p>Opcioni analitički kolačići pomažu nam da unapredimo sajt. Bez vašeg pristanka ne pokrećemo Google Analytics. <a href="/politika-privatnosti.html">Politika privatnosti</a>.</p><div class="ps-consent-actions"><button type="button" data-choice="no">Odbij analitiku</button><button type="button" data-choice="yes">Prihvati analitiku</button></div>';
+  document.body.append(panel);
+  const settings = document.createElement("button");
+  settings.type = "button";
+  settings.className = "ps-consent-settings";
+  settings.textContent = "Podešavanja analitike";
+  settings.setAttribute("aria-controls", panel.id);
+  (document.querySelector("footer .copyright") || document.querySelector("footer") || document.body).append(document.createElement("br"), settings);
+  const show = open => {
+    panel.hidden = !open;
+    settings.setAttribute("aria-expanded", String(open));
+  };
+  show(!state);
+  settings.addEventListener("click", () => {
+    show(true);
+    panel.querySelector("button").focus();
+  });
+  panel.addEventListener("click", e => {
+    const button = e.target.closest("button[data-choice]");
+    if (!button) return;
+    const next = button.dataset.choice;
+    try { localStorage.setItem(KEY, JSON.stringify({choice: next, time: Date.now()})); } catch (_) {}
+    state = next;
+    show(false);
+    if (next === "yes") start();
+    else {
+      window[disabled] = true;
+      removeAnalyticsCookies();
+      // Reload to remove the already-loaded tag; no rejected-consent pings.
+      if (started) location.reload();
+    }
+  });
+  if (state === "yes") start();
+  else removeAnalyticsCookies();
+  // Events contain only a fixed event name and sanitized page metadata, never form values or link destinations.
+  document.addEventListener("click", e => {
+    const target = e.target instanceof Element ? e.target : null;
+    const a = target?.closest("a[href]");
+    if (a) {
+      const href = a.getAttribute("href") || "";
+      if (/^tel:/i.test(href)) track("contact_phone_click");
+      else if (/^mailto:/i.test(href)) track("contact_email_click");
+      else {
+        try {
+          const url = new URL(href, location.origin);
+          if (["wa.me", "api.whatsapp.com", "web.whatsapp.com"].includes(url.hostname)) track("contact_whatsapp_click");
+        } catch (_) {}
+      }
+    }
+    if (target?.closest("#send-whatsapp")) track("contact_whatsapp_click");
+    if (target?.closest(".selector-action")) track("calculator_use");
+  }, true);
+  document.addEventListener("submit", e => {
+    if (e.target.id === "equipment-calculator") track("calculator_use");
+    if (e.target.id === "estimate-form") track("estimate_whatsapp_click");
+  }, true);
+  window.addEventListener("storage", e => {
+    if (e.key === KEY && started) {
+      try {
+        if (JSON.parse(e.newValue || "null")?.choice === "yes") return;
+      } catch (_) {}
+      window[disabled] = true; removeAnalyticsCookies(); location.reload();
+    }
+  });
+})();
