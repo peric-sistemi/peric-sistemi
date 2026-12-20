@@ -49,6 +49,59 @@
     }
   }
 
+
+  // Keep the existing navigation and add a progressively enhanced product menu.
+  if (mainNav) {
+    const equipment = mainNav.querySelector('a[href="/oprema.html"], a[href="oprema.html"]');
+    if (equipment) {
+      const parent = equipment.closest("li");
+      parent.classList.add("ps-menu-parent");
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "ps-menu-toggle";
+      toggle.setAttribute("aria-label", "Otvori kategorije opreme");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-controls", "ps-equipment-menu");
+      toggle.textContent = "▾";
+      const panel = document.createElement("div");
+      panel.id = "ps-equipment-menu";
+      panel.className = "ps-menu-panel";
+      panel.hidden = true;
+      const groups = [
+        ["Motori i rampe", [["klizne","Motori za klizne kapije"],["dvokrilne","Motori za dvokrilne kapije"],["rampe","Parking rampe"],["garazna","Motori za garažna vrata"]]],
+        ["Dodatna oprema", [["daljinci","Daljinski upravljači"],["senzori","Fotoćelije i senzori"],["centrale","Upravljačke centrale"],["prijemnici","Radio-prijemnici"],["letve","Zupčaste letve"],["ostalo","Signalizacija, brave i moduli"]]]
+      ];
+      groups.forEach(([title, links]) => {
+        const group = document.createElement("div");
+        const label = document.createElement("strong");
+        label.textContent = title;
+        group.append(label);
+        links.forEach(([key, name]) => {
+          const a = document.createElement("a");
+          a.href = "/oprema.html?kat=" + key + "#catalog-products";
+          a.textContent = name;
+          group.append(a);
+        });
+        panel.append(group);
+      });
+      const full = document.createElement("a");
+      full.href = "/oprema.html";
+      full.className = "ps-menu-all";
+      full.textContent = "Pregled kompletnog kataloga →";
+      panel.append(full);
+      parent.append(toggle, panel);
+      const setOpen = (open) => {
+        panel.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Zatvori kategorije opreme" : "Otvori kategorije opreme");
+      };
+      toggle.addEventListener("click", () => setOpen(panel.hidden));
+      document.addEventListener("click", (e) => { if (!parent.contains(e.target)) setOpen(false); });
+      parent.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { setOpen(false); toggle.focus(); } });
+      if (navToggle) navToggle.addEventListener("click", () => setOpen(false));
+    }
+  }
+
   // Mirror the video portfolio link in the footer wherever the photo gallery is listed.
   const footer = document.querySelector("footer");
   if (footer && !footer.querySelector('a[href="/video-radovi.html"], a[href="video-radovi.html"]')) {
@@ -90,37 +143,59 @@
   const catalogEmpty = document.getElementById("catalog-search-empty");
   if (catalogInput) {
     const cards = [...document.querySelectorAll(".catalog-grid .catalog-card")];
+    const categoryLinks = [...document.querySelectorAll("[data-catalog-category]")];
+    const brandSelect = document.getElementById("ps-brand");
     const entries = cards.map((card) => ({
       card,
+      category: card.dataset.category || "",
       heading: (card.querySelector("h2")?.textContent || "").toLocaleLowerCase("sr-Latn"),
       items: [...card.querySelectorAll(".model-list > li")]
     }));
+    const valid = new Set(["all", ...entries.map(e => e.category)]);
+    const normalize = (str) => str.toLocaleLowerCase("sr-Latn").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "dj");
+    const categoryFromURL = () => {
+      const key = new URLSearchParams(location.search).get("kat") || "all";
+      return valid.has(key) ? key : "all";
+    };
+    let selected = categoryFromURL();
     const filterCatalog = () => {
-      const query = catalogInput.value.trim().toLocaleLowerCase("sr-Latn");
-      let visible = 0;
-      let total = 0;
-      entries.forEach(({ card, heading, items }) => {
+      const query = normalize(catalogInput.value.trim());
+      const brand = normalize(brandSelect?.value || "");
+      let visible = 0, total = 0;
+      entries.forEach(({ card, category, heading, items }) => {
         let cardVisible = 0;
         items.forEach((item) => {
-          total += 1;
-          const searchable = (item.textContent || "").toLocaleLowerCase("sr-Latn");
-          const matches = !query || heading.includes(query) || searchable.includes(query);
+          total++;
+          const searchable = normalize(item.textContent || "");
+          const name = normalize(item.dataset.productName || searchable);
+          const matches = (selected === "all" || selected === category) &&
+            (!brand || name.includes(brand)) &&
+            (!query || query.split(/\s+/).every(term => (normalize(heading) + " " + searchable).includes(term)));
           item.hidden = !matches;
-          if (matches) {
-            visible += 1;
-            cardVisible += 1;
-          }
+          if (matches) { visible++; cardVisible++; }
         });
         card.hidden = items.length > 0 && cardVisible === 0;
       });
-      if (catalogStatus) {
-        catalogStatus.textContent = query
-          ? `${visible} od ${total} prikazanih stavki odgovara pretrazi.`
-          : `Prikazano ${total} stavki iz kataloga.`;
-      }
+      categoryLinks.forEach(a => {
+        if (a.dataset.catalogCategory === selected) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+      if (catalogStatus) catalogStatus.textContent = "Prikazano " + visible + " od " + total + " stavki iz kataloga.";
       if (catalogEmpty) catalogEmpty.hidden = visible !== 0;
     };
+    categoryLinks.forEach(a => a.addEventListener("click", e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      selected = a.dataset.catalogCategory;
+      const url = new URL(location.href);
+      if (selected === "all") url.searchParams.delete("kat"); else url.searchParams.set("kat", selected);
+      url.hash = "catalog-products";
+      history.pushState(null, "", url);
+      filterCatalog();
+    }));
+    window.addEventListener("popstate", () => { selected = categoryFromURL(); filterCatalog(); });
     catalogInput.addEventListener("input", filterCatalog);
+    brandSelect?.addEventListener("change", filterCatalog);
     filterCatalog();
   }
 
@@ -132,7 +207,7 @@
       const target = document.getElementById(decodeURIComponent(href.slice(1)));
       if (!target) return;
       event.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      target.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     });
   });
 
