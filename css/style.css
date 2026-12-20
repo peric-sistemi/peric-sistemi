@@ -1420,3 +1420,22 @@ header .logo img{
 @media(max-width:1000px){.catalog-grid .catalog-card .model-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.catalog-grid .catalog-card .model-list{grid-template-columns:minmax(0,1fr)}.ps-category-links a{flex:1 1 135px;justify-content:center;text-align:center}}
 @media(prefers-reduced-motion:reduce){#main-nav .ps-menu-panel,.catalog-grid .model-list>li{animation:none!important}.catalog-grid .model-list>li:hover,.catalog-grid .model-list>li:hover .product-photo,.ps-category-links a:hover{transform:none}}
+
+/* Real-footage panels from the existing portfolio, loaded only on request. */
+.catalog-intro.ps-catalog-wide{max-width:none}
+.catalog-card[id^="katalog-"]{scroll-margin-top:120px}
+.ps-catalog-estimate a{display:inline-block;color:#a64900;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ps-demo{margin:18px 0;background:linear-gradient(125deg,#10151c,#26313e);color:#fff;border-radius:15px;overflow:hidden;border:1px solid #394553}
+.ps-demo summary{display:flex;gap:14px;align-items:center;cursor:pointer;padding:20px;list-style:none}
+.ps-demo summary::-webkit-details-marker{display:none}
+.ps-demo summary>span:last-child{display:flex;flex-direction:column;gap:5px}
+.ps-demo summary small{color:#ffb66f!important;font-size:.72rem;letter-spacing:.12em;font-weight:700}
+.ps-demo summary strong{color:#fff!important;font-size:1.08rem}
+.ps-demo summary>span:last-child>span{color:#d9dfe6!important;font-size:.85rem}
+.ps-demo-play{display:grid;place-items:center;flex:0 0 48px;height:48px;border-radius:50%;background:#c75f00;color:#fff!important;transition:transform .2s}
+.ps-demo summary:hover .ps-demo-play{transform:scale(1.08)}
+.ps-demo-content{padding:0 20px 20px;animation:ps-card-in .22s ease-out}
+.catalog-card .ps-demo-content p{color:#e5e9ef!important;font-size:.86rem}
+.ps-demo-content a{color:#ffba7c!important;text-decoration:underline}
+.ps-demo-player iframe{display:block;width:min(100%,540px);height: min(700px,78vh);min-height:320px;margin:14px auto;border:0;border-radius:10px;background:#fff}
+@media(prefers-reduced-motion:reduce){.ps-demo-content{animation:none!important}.ps-demo summary:hover .ps-demo-play{transform:none}}
