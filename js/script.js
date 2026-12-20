@@ -88,7 +88,11 @@
       full.href = "/oprema.html";
       full.className = "ps-menu-all";
       full.textContent = "Pregled kompletnog kataloga →";
-      panel.append(full);
+      const calculator = document.createElement("a");
+      calculator.href = "/kalkulator-opreme.html";
+      calculator.className = "ps-menu-all";
+      calculator.textContent = "Kalkulator – izbor motora i rampe →";
+      panel.append(full, calculator);
       parent.append(toggle, panel);
       const setOpen = (open) => {
         panel.hidden = !open;
@@ -137,6 +141,23 @@
     });
   }
 
+  // Reuse existing portfolio footage; don't download or autoplay third-party reels.
+  document.querySelectorAll(".ps-demo[data-reel]").forEach(demo => {
+    demo.addEventListener("toggle", () => {
+      const player = demo.querySelector(".ps-demo-player");
+      if (!player) return;
+      if (!demo.open) { player.replaceChildren(); return; }
+      if (player.firstChild || !/^[A-Za-z0-9_-]+$/.test(demo.dataset.reel)) return;
+      const iframe = document.createElement("iframe");
+      iframe.src = "https://www.instagram.com/reel/" + demo.dataset.reel + "/embed/";
+      iframe.title = "Video primer – " + (demo.querySelector("summary strong")?.textContent || "Perić Sistemi");
+      iframe.loading = "lazy";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      player.append(iframe);
+    });
+  });
+
   // Client-side product catalogue search (does not send or store query data).
   const catalogInput = document.getElementById("catalog-search-input");
   const catalogStatus = document.getElementById("catalog-search-status");
@@ -158,6 +179,13 @@
       return valid.has(key) ? key : "all";
     };
     let selected = categoryFromURL();
+    const showSelectedDemo = () => {
+      entries.forEach(({card, category}) => {
+        const demo = card.querySelector(".ps-demo");
+        if (demo && demo.open && category !== selected) demo.open = false;
+      });
+      // The visible video preview stays available without forced third-party loading.
+    };
     const filterCatalog = () => {
       const query = normalize(catalogInput.value.trim());
       const brand = normalize(brandSelect?.value || "");
@@ -191,9 +219,10 @@
       if (selected === "all") url.searchParams.delete("kat"); else url.searchParams.set("kat", selected);
       url.hash = "catalog-products";
       history.pushState(null, "", url);
+      showSelectedDemo();
       filterCatalog();
     }));
-    window.addEventListener("popstate", () => { selected = categoryFromURL(); filterCatalog(); });
+    window.addEventListener("popstate", () => { selected = categoryFromURL(); showSelectedDemo(); filterCatalog(); });
     catalogInput.addEventListener("input", filterCatalog);
     brandSelect?.addEventListener("change", filterCatalog);
     filterCatalog();
