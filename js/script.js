@@ -106,6 +106,80 @@
     }
   }
 
+  // Compact navigation: all secondary destinations remain available behind one disclosure.
+  if (mainNav) {
+    const logo = header?.querySelector('.logo');
+    if (logo && !logo.querySelector('.ps-wordmark')) {
+      const mark = document.createElement('span');
+      mark.className = 'ps-wordmark';
+      mark.innerHTML = '<strong>PERIĆ SISTEMI</strong><small>Automatika i elektroinstalacije</small>';
+      logo.append(mark);
+    }
+    const list = mainNav.querySelector('ul');
+    const secondary = ['Područje rada','O nama','Video radovi','Vodiči'];
+    if (list) {
+      const items = [...list.children].filter(li => secondary.includes(li.querySelector('a')?.textContent.trim()));
+      if (items.length) {
+        const li = document.createElement('li');
+        li.className = 'ps-more';
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = 'Više ▾';
+        const panel = document.createElement('div');
+        panel.className = 'ps-more-panel';
+        items.forEach(item => { panel.append(item.querySelector('a')); item.remove(); });
+        details.append(summary, panel); li.append(details); list.append(li);
+        document.addEventListener('click', e => { if (!li.contains(e.target)) details.open = false; });
+        details.addEventListener('keydown', e => { if (e.key === 'Escape') { details.open = false; summary.focus(); } });
+      }
+    }
+    mainNav.querySelectorAll('a').forEach(a => {
+      const url = new URL(a.href, location.href);
+      if (url.origin === location.origin && url.pathname === location.pathname && !url.search && !url.hash) a.setAttribute('aria-current','page');
+    });
+    const equipmentToggle = mainNav.querySelector('.ps-menu-toggle');
+    if (equipmentToggle) equipmentToggle.addEventListener('click', () => mainNav.querySelectorAll('.ps-more details').forEach(d => d.open = false));
+  }
+  // Provide a stable fallback for category imagery without replacing original product media.
+  document.querySelectorAll('.ps-visual img').forEach(img => {
+    const fail = () => img.classList.add('ps-missing');
+    img.addEventListener('error', fail);
+    if (img.complete && !img.naturalWidth) fail();
+  });
+  // External product photos may be blocked by the original server. Keep product details usable.
+  document.querySelectorAll('img.product-photo').forEach(img => {
+    const fail = () => {
+      if (img.classList.contains('ps-missing')) return;
+      img.classList.add('ps-missing');
+      const placeholder = document.createElement('div');
+      placeholder.className = 'ps-photo-unavailable';
+      placeholder.textContent = 'Fotografija trenutno nije dostupna. Pogledajte detalje i dokumentaciju modela.';
+      img.after(placeholder);
+    };
+    img.addEventListener('error', fail);
+    if (img.complete && !img.naturalWidth) fail();
+  });
+  // Accessible full-size gallery preview; original image links and captions remain available.
+  if (document.body.classList.contains('ps-gallery-page') && typeof HTMLDialogElement !== 'undefined') {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'ps-img-dialog';
+    dialog.innerHTML = '<button type="button" aria-label="Zatvori fotografiju">Zatvori ×</button><img alt=""><p></p>';
+    document.body.append(dialog);
+    dialog.querySelector('button').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+    document.querySelectorAll('.gallery .item img').forEach(img => {
+      const enlarge = () => {
+        dialog.querySelector('img').src = img.currentSrc || img.src;
+        dialog.querySelector('img').alt = img.alt;
+        dialog.querySelector('p').textContent = img.closest('figure')?.querySelector('figcaption')?.textContent || img.alt;
+        dialog.showModal();
+      };
+      img.tabIndex = 0; img.setAttribute('role','button'); img.setAttribute('aria-label','Uvećaj fotografiju: '+img.alt);
+      img.addEventListener('click', enlarge);
+      img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enlarge(); } });
+    });
+  }
+
   // Mirror the video portfolio link in the footer wherever the photo gallery is listed.
   const footer = document.querySelector("footer");
   if (footer && !footer.querySelector('a[href="/video-radovi.html"], a[href="video-radovi.html"]')) {
@@ -222,6 +296,7 @@
       history.pushState(null, "", url);
       showSelectedDemo();
       filterCatalog();
+      if (selected !== "overview") document.querySelector(".catalog-grid")?.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
     }));
     window.addEventListener("popstate", () => { selected = categoryFromURL(); showSelectedDemo(); filterCatalog(); });
     catalogInput.addEventListener("input", filterCatalog);
@@ -247,3 +322,21 @@
     copyright.textContent = `© ${new Date().getFullYear()} Perić Sistemi. Sva prava zadržana.`;
   }
 })();
+
+
+// An unavailable third-party product image must not leave a broken icon.
+document.querySelectorAll('img.product-photo, .ps-visual-product img').forEach(img => {
+  function fallback() {
+    if (img.classList.contains('ps-missing')) return;
+    img.classList.add('ps-missing');
+    img.hidden = true;
+    if (img.classList.contains('product-photo')) {
+      const label = document.createElement('div');
+      label.className = 'ps-photo-unavailable';
+      label.textContent = 'Fotografija trenutno nije dostupna';
+      img.after(label);
+    }
+  }
+  img.addEventListener('error', fallback, { once: true });
+  if (img.complete && !img.naturalWidth) fallback();
+});
