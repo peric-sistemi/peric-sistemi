@@ -360,12 +360,24 @@ document.querySelectorAll('img.product-photo, .ps-visual-product img').forEach(i
     analytics_storage: analytics, ad_storage: "denied",
     ad_user_data: "denied", ad_personalization: "denied"
   });
-  // Only canonical public paths and the fixed Business Profile campaign are reported.
-  const page = new URL(location.origin + location.pathname);
+  // Keep only exact, public campaign labels; never transmit arbitrary query or form values.
+  const canonicalPath = location.pathname === "/index.html" ? "/" : location.pathname;
+  const page = new URL(location.origin + canonicalPath);
   const query = new URLSearchParams(location.search);
-  if (query.get("utm_source") === "google" && query.get("utm_medium") === "organic" &&
-      query.get("utm_campaign") === "business_profile") {
-    page.search = "utm_source=google&utm_medium=organic&utm_campaign=business_profile";
+  const knownCampaigns = [
+    ["google", "organic", "business_profile"],
+    ["youtube", "social", "profile"],
+    ["instagram", "social", "profile"],
+    ["facebook", "social", "profile"],
+    ["linkedin", "social", "profile"],
+    ["bing", "organic", "business_profile"],
+    ["apple", "organic", "business_profile"]
+  ];
+  const campaign = knownCampaigns.find(([s,m,c]) =>
+    query.get("utm_source") === s && query.get("utm_medium") === m && query.get("utm_campaign") === c);
+  if (campaign) {
+    const [s,m,c] = campaign;
+    page.search = new URLSearchParams({utm_source:s,utm_medium:m,utm_campaign:c}).toString();
   }
   const pageLocation = page.href;
   let pageReferrer = "";
@@ -467,6 +479,9 @@ document.querySelectorAll('img.product-photo, .ps-visual-product img').forEach(i
         try {
           const url = new URL(href, location.origin);
           if (["wa.me", "api.whatsapp.com", "web.whatsapp.com"].includes(url.hostname)) track("contact_whatsapp_click");
+          else if (["instagram.com", "www.instagram.com"].includes(url.hostname)) track("instagram_click");
+          else if (["youtube.com", "www.youtube.com", "youtu.be"].includes(url.hostname)) track("youtube_click");
+          else if (["facebook.com", "www.facebook.com", "fb.com"].includes(url.hostname)) track("facebook_click");
         } catch (_) {}
       }
     }
