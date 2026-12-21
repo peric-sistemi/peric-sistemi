@@ -1,0 +1,63 @@
+name: One-time verified catalog image import
+on:
+  push:
+    branches:
+      - catalog/stilmatik-model-verification
+    paths:
+      - '.github/workflows/catalog-image-import.yml'
+permissions:
+  contents: write
+jobs:
+  import-images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image validator
+        run: python -m pip install 'Pillow>=11,<13'
+      - name: Download and validate approved supplier images
+        shell: bash
+        run: |
+          python - <<'PY'
+          import io, json, hashlib, pathlib, urllib.request, urllib.parse
+          from PIL import Image, ImageOps
+          images = json.loads("[{\"model\":\"TO4024\",\"slug\":\"nice-toona-to4024\",\"source\":\"https://stilmatik.rs/proizvod/elektromehanicki-motor-za-krilnu-kapiju-do-3m-toona\",\"original\":\"https://stilmatik.rs/assets/uploads/products/elektromehanicki-motor-krilna-kapija-3m-toona.jpg?v=1783998229\",\"width\":2000,\"height\":2000},{\"model\":\"400 CBAC\",\"slug\":\"faac-400-cbac\",\"source\":\"https://stilmatik.rs/proizvod/hidraulicni-motor-za-krilnu-kapiju-sa-zakljucavanjem\",\"original\":\"https://stilmatik.rs/assets/uploads/products/hidraulicni-motor-krilna-kapija-zakljucavanje-400-cbac.webp?v=1783998229\",\"width\":2000,\"height\":2000},{\"model\":\"SLX624CB\",\"slug\":\"cardin-slx624cb\",\"source\":\"https://stilmatik.rs/proizvod/motor-klizna-kapija-600kg-bluetooth-slx624cb\",\"original\":\"https://stilmatik.rs/assets/uploads/products/motor-klizna-kapija-600kg-bluetooth-slx624cb.jpg?v=1783998229\",\"width\":800,\"height\":800},{\"model\":\"Barrier 6-8m\",\"slug\":\"cardin-barrier-6-8m\",\"source\":\"https://stilmatik.rs/proizvod/elektromehanicka-rampa-8m-tamno-siva-cardin\",\"original\":\"https://stilmatik.rs/assets/uploads/products/elektromehanicka-rampa-8m-tamno-siva-cardin.jpg?v=1783998229\",\"width\":660,\"height\":660},{\"model\":\"SPIDO600\",\"slug\":\"nice-spido-600\",\"source\":\"https://stilmatik.rs/proizvod/motor-za-garazna-vrata-do-9-6m2-sekcijona-i-uspinjuca\",\"original\":\"https://stilmatik.rs/assets/uploads/products/motor-garazna-vrata-9-6m2-sekcijona-uspinjuca-spido600.jpg?v=1784071280\",\"width\":1000,\"height\":1000},{\"model\":\"C721\",\"slug\":\"faac-c721\",\"source\":\"https://stilmatik.rs/proizvod/niskonaponski-motor-klizna-kapija-800kg-c721\",\"original\":\"https://stilmatik.rs/assets/uploads/products/niskonaponski-motor-klizna-kapija-800kg-c721.png?v=1784071280\",\"width\":434,\"height\":494},{\"model\":\"TO5024\",\"slug\":\"nice-toona-to5024\",\"source\":\"https://stilmatik.rs/proizvod/elektromehanicki-motor-za-krilnu-kapiju-do-5m-toona-5\",\"original\":\"https://stilmatik.rs/assets/uploads/products/elektromehanicki-motor-krilna-kapija-5m-toona-5.jpg?v=1784234257\",\"width\":700,\"height\":700},{\"model\":\"SUN 5024\",\"slug\":\"key-sun-5024\",\"source\":\"https://stilmatik.rs/proizvod/motor-za-kliznu-kapiju-do-500kg-24v\",\"original\":\"https://stilmatik.rs/assets/uploads/products/1f949c625109e6ad488066f9.png?v=1785495382\",\"width\":800,\"height\":725},{\"model\":\"615\",\"slug\":\"faac-615\",\"source\":\"https://stilmatik.rs/proizvod/hidraulicna-rampa-za-krac-od-2-do-4m\",\"original\":\"https://stilmatik.rs/assets/uploads/products/9667d692fdce1c73a3bfe25c.jpg?v=1785494447\",\"width\":596,\"height\":335},{\"model\":\"XP20D\",\"slug\":\"faac-xp20d\",\"source\":\"https://stilmatik.rs/proizvod/podesive-fotoceije-za-kapije-domet-20m\",\"original\":\"https://stilmatik.rs/assets/uploads/products/podesive-fotocelije-kapije-domet-20m-xp20d.webp?v=1783998229\",\"width\":986,\"height\":1099}]")
+          root = pathlib.Path('images/catalog')
+          root.mkdir(parents=True, exist_ok=True)
+          result = []
+          for entry in images:
+              url = entry['original']
+              u = urllib.parse.urlparse(url)
+              assert u.scheme == 'https' and u.hostname == 'stilmatik.rs' and u.path.startswith('/assets/uploads/products/')
+              req = urllib.request.Request(url, headers={'User-Agent':'PericSistemi-Catalog-Asset-Import/1.0'})
+              with urllib.request.urlopen(req, timeout=15) as response:
+                  assert urllib.parse.urlparse(response.geturl()).hostname == 'stilmatik.rs'
+                  assert response.headers.get_content_type().startswith('image/')
+                  data = response.read(12_000_001)
+              assert len(data) <= 12_000_000
+              with Image.open(io.BytesIO(data)) as original:
+                  original.load()
+                  assert original.format in ('JPEG','PNG','WEBP')
+                  assert original.size == (entry['width'], entry['height']), (entry['model'], original.size)
+                  pic = ImageOps.exif_transpose(original).convert('RGBA')
+                  background = Image.new('RGBA', pic.size, '#ffffff')
+                  background.alpha_composite(pic)
+                  pic = background.convert('RGB')
+                  pic.thumbnail((1200,1200), Image.Resampling.LANCZOS)
+                  dest = root / (entry['slug'] + '.webp')
+                  pic.save(dest, 'WEBP', quality=88, method=6)
+                  result.append({**entry, 'file':str(dest), 'output_width':pic.width,'output_height':pic.height,'sha256':hashlib.sha256(data).hexdigest(),'bytes':dest.stat().st_size})
+                  print(entry['model'], pic.size, dest.stat().st_size)
+          pathlib.Path('.github/catalog-image-sources.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          PY
+      - name: Save validated assets on catalog review branch
+        run: |
+          test "${GITHUB_REF_NAME}" = "catalog/stilmatik-model-verification"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add images/catalog .github/catalog-image-sources.json
+          git diff --cached --quiet || git commit -m "Import validated product images as optimized WebP"
+          git push origin HEAD:refs/heads/catalog/stilmatik-model-verification
