@@ -4,7 +4,7 @@ on:
     branches: [catalog/stilmatik-model-verification]
     paths: ['.github/workflows/catalog-image-import.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   qa:
     runs-on: ubuntu-latest
@@ -15,6 +15,49 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install playwright pillow
+      - name: Import confirmed model photos
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.parse, io, json, pathlib, re, html, hashlib
+          from PIL import Image, ImageOps
+          from xml.etree import ElementTree as ET
+          items=json.loads("[[\"Nice Spider 1200BLW\",\"nice-spider-1200blw\",\"https://www.glfautomatismi.it/prodotti/NICSPIDER1200BLWKLT\",\"https://www.glfautomatismi.it/images/products/NICSPIDER1200BLWKLT.jpg\",\"Nice Spider 1200BLW – motor sa bežičnim upravljanjem i priborom u kompletu\",\"Nice Spider 1200BLW – primer fabričkog kompleta\"],[\"Nice Era One ON4E / ON4EFM\",\"nice-era-on4e\",\"https://www.zenderservice.be/products/nice-era-on4e-afstandsbediening\",\"https://www.zenderservice.be/cdn/shop/products/nice_on4e_afstandsbediening_zenderservice.jpg?v=1655798699\",\"Nice Era One ON4E – četvorokanalni predajnik 433,92 MHz\",\"Nice ON4E 433,92 MHz – izgled FM varijante potvrditi po oznaci\"],[\"Cardin S449 – 4 kanala\",\"cardin-s449-front\",\"https://securgateshop.com/de/startseite/3852-original-4-kanal-cardin-s449-txq449400-funksender-fernbedienung.html\",\"https://securgateshop.com/4529-large_default/original-4-kanal-cardin-s449-txq449400-funksender-fernbedienung.jpg\",\"Cardin S449 TXQ449400 – prednja strana četvorokanalnog daljinca\",\"Cardin S449 TXQ449400 – prednji prikaz\"]]")
+          p=pathlib.Path('oprema.html'); s=p.read_text()
+          provenance=pathlib.Path('.github/catalog-image-sources.json'); data=json.loads(provenance.read_text())
+          ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','i':'http://www.google.com/schemas/sitemap-image/1.1'}
+          ET.register_namespace('',ns['s']);ET.register_namespace('image',ns['i'])
+          tree=ET.parse('images-sitemap.xml');node=next(x for x in tree.getroot() if x.find('s:loc',ns).text.endswith('/oprema.html'))
+          for name,slug,source,url,alt,label in items:
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=20) as res:
+                      assert res.headers.get_content_type().startswith('image/')
+                      assert urllib.parse.urlparse(res.geturl()).hostname==urllib.parse.urlparse(url).hostname
+                      raw=res.read(12000001)
+                  assert len(raw)<=12000000
+                  im=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGBA'); im.load()
+                  bg=Image.new('RGBA',im.size,'white');bg.alpha_composite(im);im=bg.convert('RGB');im.thumbnail((1200,1200))
+                  path='images/catalog/'+slug+'.webp';im.save(path,'WEBP',quality=87,method=6)
+                  img=f'<img class="product-photo" src="/{path}" alt="{html.escape(alt)}" width="{im.width}" height="{im.height}" loading="lazy" decoding="async"><div class="product-photo-label">{html.escape(label)}</div>'
+                  pat=r'(<li data-product-name="'+re.escape(name)+r'">)(.*?)(</li>)'
+                  def replace(m):
+                      body=re.sub(r'<img class="product-photo"[^>]*>\s*(?:<div class="product-photo-label">.*?</div>)?', '',m[2],count=1,flags=re.S)
+                      return m[1]+img+body+m[3]
+                  s,n=re.subn(pat,replace,s,flags=re.S);assert n==1
+                  data.append({'model':name,'slug':slug,'source':source,'original':url,'file':path,'output_width':im.width,'output_height':im.height,'bytes':pathlib.Path(path).stat().st_size,'sha256':hashlib.sha256(raw).hexdigest(),'note':'Dealer-model photo, exact variant/kit indicated in caption'})
+                  loc='https://pericsistemi.rs/'+path
+                  if loc not in {x.text for x in node.findall('i:image/i:loc',ns)}:ET.SubElement(ET.SubElement(node,'{'+ns['i']+'}image'),'{'+ns['i']+'}loc').text=loc
+                  print('Imported',name,im.size)
+              except Exception as e:print('Could not validate',name,str(e))
+          p.write_text(s);provenance.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n');ET.indent(tree,space='  ');tree.write('images-sitemap.xml',encoding='UTF-8',xml_declaration=True)
+          PY
+      - name: Save verified photos
+        run: |
+          test "$GITHUB_REF_NAME" = "catalog/stilmatik-model-verification"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add images/catalog oprema.html images-sitemap.xml .github/catalog-image-sources.json
+          git diff --cached --quiet || git commit -m "Add exact Spider, ON4E and S449 model photos where verified"
+          git push origin HEAD:refs/heads/catalog/stilmatik-model-verification
       - run: python -m playwright install --with-deps chromium
       - name: Test catalogue desktop and mobile
         run: |
