@@ -174,9 +174,6 @@
       <image:loc>https://pericsistemi.rs/images/catalog/cardin-dks-1000.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://pericsistemi.rs/images/catalog/cardin-s449.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/cardin-s504.webp</image:loc>
     </image:image>
     <image:image>
@@ -226,9 +223,6 @@
     </image:image>
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/nice-on2e.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://pericsistemi.rs/images/catalog/nice-on4e.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/nice-rb400.webp</image:loc>
@@ -293,6 +287,15 @@
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/cardin-slx624cb.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/cardin-cdr999.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/cardin-dks-1000.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/cardin-sl524cb.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pericsistemi.rs/automatske-rampe.html</loc>
@@ -304,6 +307,30 @@
     <loc>https://pericsistemi.rs/fotocelije-za-kapije.html</loc>
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/faac-xp20d.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pericsistemi.rs/nice-automatika.html</loc>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/nice-epmb.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/nice-etp.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/nice-road-rd400.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pericsistemi.rs/faac-automatika.html</loc>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/faac-884-mc-3ph.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/faac-e045.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/faac-j275ha.webp</image:loc>
     </image:image>
   </url>
 </urlset>
