@@ -93,6 +93,23 @@
       calculator.className = "ps-menu-all";
       calculator.textContent = "Kalkulator – izbor motora i rampe →";
       panel.append(full, calculator);
+      const technicalTools = document.createElement("div");
+      technicalTools.className = "ps-menu-all";
+      const techLabel = document.createElement("strong");
+      techLabel.textContent = "Tehnički alati";
+      technicalTools.append(techLabel);
+      [
+        ["/uporedi-motore-za-kapije.html", "Poređenje motora i rampi"],
+        ["/kalkulator-ab-kota.html", "Kalkulator A/B kota"],
+        ["/kompatibilnost-daljinaca.html", "Kompatibilnost daljinaca"],
+        ["/biblioteka-uputstava.html", "Biblioteka originalnih uputstava"]
+      ].forEach(([url, name]) => {
+        const link = document.createElement("a");
+        link.href = url;
+        link.textContent = name;
+        technicalTools.append(link);
+      });
+      panel.append(technicalTools);
       parent.append(toggle, panel);
       const setOpen = (open) => {
         panel.hidden = !open;
@@ -103,6 +120,32 @@
       document.addEventListener("click", (e) => { if (!parent.contains(e.target)) setOpen(false); });
       parent.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { setOpen(false); toggle.focus(); } });
       if (navToggle) navToggle.addEventListener("click", () => setOpen(false));
+    }
+  }
+
+
+  // Model-specific deep links to the independent tools.
+  const detailProduct = document.querySelector(".ps-detail-main");
+  if (detailProduct) {
+    const catalogTools = {"nice-robus-rbs400.html":["nice-robus-rbs400-2025","sliding","Nice Robus RBS400 (2025)"],"nice-robus-rbs600.html":["nice-robus-rbs600-2025","sliding","Nice Robus RBS600 (2025)"],"nice-robus-800.html":["nice-robus-rbs800-2025","sliding","Nice Robus RBS800 (2025)"],"proizvod-faac-c721.html":["faac-c721","sliding","FAAC C721"],"faac-740.html":["faac-740-c-740-e","sliding","FAAC 740 C / 740 E"],"faac-741.html":["faac-741-c-741-e","sliding","FAAC 741 C / 741 E"],"proizvod-faac-746-c.html":["faac-746-c","sliding","FAAC 746 C"],"proizvod-faac-844-c.html":["faac-844-c","sliding","FAAC 844 C"],"faac-884-mc-3ph.html":["faac-884-mc-3ph","sliding","FAAC 884 MC 3PH"],"proizvod-key-automation-turbo-s-tus6324.html":["key-automation-turbo-s-tus6324","sliding","Key Automation TURBO S TUS6324"],"proizvod-key-automation-sun-5024.html":["key-automation-sun-5024","sliding","Key Automation SUN 5024"],"proizvod-cardin-slx624cb.html":["cardin-slx624cb","sliding","Cardin SLX624CB"],"cardin-sl524.html":["cardin-sl524cb","sliding","Cardin SL524CB"],"proizvod-faac-844-er.html":["faac-844-er","sliding","FAAC 844 ER"],"proizvod-nice-robus-rb400.html":["nice-robus-rb400","sliding","Nice Robus RB400"],"nice-road-400.html":["nice-road-rd400","sliding","Nice Road RD400"],"nice-robo-600.html":["nice-robo-600-ro600","sliding","Nice Robo 600 (RO600)"],"proizvod-faac-c720.html":["faac-c720","sliding","FAAC C720"],"cardin-slx824.html":["cardin-slx824-slx824cb","sliding","Cardin SLX824 / SLX824CB"],"cardin-slx1524.html":["cardin-slx1524-slx1524cb","sliding","Cardin SLX1524 / SLX1524CB"],"cardin-acefast.html":["cardin-sl-acefast-fast","sliding","Cardin SL ACEFAST (FAST)"],"proizvod-nice-toona-to4024.html":["nice-toona-to4024","swing","Nice Toona TO4024"],"proizvod-nice-toona-to5024.html":["nice-toona-to5024","swing","Nice Toona TO5024"],"faac-400-cbac.html":["faac-400-cbac","swing","FAAC 400 CBAC"],"faac-392-c.html":["faac-392-c","swing","FAAC 392 C"],"faac-415-l.html":["faac-415-l","swing","FAAC 415 L"],"key-star-kstar3224es.html":["key-automation-star-kstar3224es","swing","Key Automation STAR KSTAR3224ES"],"proizvod-nice-hyppo-hy7024.html":["nice-hyppo-hy7024","swing","Nice Hyppo HY7024"],"proizvod-nice-too3024.html":["nice-too3024","swing","Nice TOO3024"],"proizvod-nice-too4500-too4524.html":["nice-too4500-too4524","swing","Nice TOO4500 / TOO4524"],"proizvod-genius-g-bat-400-424-faac.html":["genius-g-bat-400-424-faac","swing","Genius G-BAT 400 / 424 (FAAC)"],"cardin-bl824.html":["cardin-bl824","swing","Cardin BL824"],"proizvod-genius-g-bat-300-324-faac.html":["genius-g-bat-300-324-faac","swing","Genius G-BAT 300 / 324 (FAAC)"],"proizvod-faac-615.html":["faac-615","barrier","FAAC 615"],"faac-615bpr.html":["faac-615-bpr","barrier","FAAC 615 BPR"],"faac-b680h.html":["faac-b680h","barrier","FAAC B680H"],"proizvod-cardin-barrier-68m.html":["cardin-barrier-68m","barrier","Cardin Barrier 6–8m"],"proizvod-faac-j275-ha.html":["faac-j275-ha","barrier","FAAC J275 HA"],"faac-b614.html":["faac-b614","barrier","FAAC B614"],"faac-620.html":["faac-620-standard-rapid","barrier","FAAC 620 Standard / Rapid"],"nice-sbar.html":["nice-s4bar-s-bar","barrier","Nice S4BAR (S-BAR)"],"proizvod-nice-m-bar-m3bar-m5bar-m7bar.html":["nice-m-bar-m3bar-m5bar-m7bar","barrier","Nice M-BAR (M3BAR / M5BAR / M7BAR)"],"proizvod-nice-l9bar-l-bar.html":["nice-l9bar-l-bar","barrier","Nice L9BAR (L-BAR)"],"proizvod-nice-spido-600.html":["nice-spido-600","garage","Nice Spido 600"],"proizvod-nice-spider-800-800w.html":["nice-spider-800-800w","garage","Nice Spider 800 / 800W"],"proizvod-nice-spider-1200blw.html":["nice-spider-1200blw","garage","Nice Spider 1200BLW"],"proizvod-faac-d600.html":["faac-d600","garage","FAAC D600"],"proizvod-faac-xp-20-d-xp-20b-d-lc.html":["faac-xp-20-d-xp-20b-d-lc","senzori","FAAC XP 20 D / XP 20B D LC"],"proizvod-faac-xp-20w-d.html":["faac-xp-20w-d","senzori","FAAC XP 20W D"],"proizvod-nice-epmb.html":["nice-epmb","senzori","Nice EPMB"],"proizvod-cardin-cdr999.html":["cardin-cdr999","senzori","Cardin CDR999"],"proizvod-faac-xp-20-b-bus-2easy.html":["faac-xp-20-b-bus-2easy","senzori","FAAC XP 20 B / BUS 2easy"],"proizvod-nice-era-eps.html":["nice-era-eps","senzori","Nice Era EPS"],"proizvod-faac-xt2-fds-xt4-fds-433868.html":["faac-xt2-fds-xt4-fds-433868","daljinci","FAAC XT2 FDS / XT4 FDS 433–868"],"proizvod-nice-era-one-on2e.html":["nice-era-one-on2e","daljinci","Nice Era One ON2E"],"proizvod-nice-era-one-on4e-on4efm.html":["nice-era-one-on4e-on4efm","daljinci","Nice Era One ON4E / ON4EFM"],"proizvod-cardin-s504-s508-4-kanala.html":["cardin-s504-s508-4-kanala","daljinci","Cardin S504 / S508 – 4 kanala"],"proizvod-cardin-txq504c2.html":["cardin-txq504c2","daljinci","Cardin TXQ504C2"],"proizvod-cardin-s449-4-kanala.html":["cardin-s449-4-kanala","daljinci","Cardin S449 – 4 kanala"],"proizvod-nice-era-inti2.html":["nice-era-inti2","daljinci","Nice Era INTI2"],"proizvod-faac-xr2n-xr4n.html":["faac-xr2n-xr4n","prijemnici","FAAC XR2N / XR4N"],"proizvod-faac-xr4-868-c.html":["faac-xr4-868-c","prijemnici","FAAC XR4 868 C"],"proizvod-nice-oxi.html":["nice-oxi","prijemnici","Nice OXI"],"proizvod-nice-oxibd.html":["nice-oxibd","prijemnici","Nice OXIBD"],"proizvod-key-automation-crem-12-celicna-zupcasta-letva.html":["key-automation-crem-12-celicna-zupcasta-letva","letve","Key Automation CREM-12 – čelična zupčasta letva"],"proizvod-key-automation-rn800-najlonska-zupcasta-letva.html":["key-automation-rn800-najlonska-zupcasta-letva","letve","Key Automation RN800 – najlonska zupčasta letva"],"proizvod-faac-e781s-lc-740d-e034-e721.html":["faac-e781s-lc-740d-e034-e721","centrale","FAAC E781S LC / 740D / E034 / E721"],"proizvod-faac-e045.html":["faac-e045","centrale","FAAC E045"],"proizvod-nice-moonclever-mc824h.html":["nice-moonclever-mc824h","centrale","Nice MoonClever MC824H"],"proizvod-faac-xled-signalna-lampa.html":["faac-xled-signalna-lampa","ostalo","FAAC XLED signalna lampa"],"proizvod-faac-elektricna-brava-12-v-ac.html":["faac-elektricna-brava-12-v-ac","ostalo","FAAC električna brava 12 V AC"],"proizvod-gsm-modul-xmbx4-wifi-i-lan-modul-xwbl.html":["gsm-modul-xmbx4-wifi-i-lan-modul-xwbl","ostalo","GSM modul XMBX4 / Wi‑Fi i LAN modul XWBL"],"proizvod-nice-era-eldc.html":["nice-era-eldc","ostalo","Nice Era ELDC"],"proizvod-cardin-dks-1000.html":["cardin-dks-1000","ostalo","Cardin DKS-1000"],"proizvod-nice-era-etp.html":["nice-era-etp","ostalo","Nice Era ETP"],"proizvod-nice-bidi-wifi.html":["nice-bidi-wifi","ostalo","Nice BiDi-WiFi"]};
+    const model = catalogTools[location.pathname.split("/").pop()];
+    const section = [...detailProduct.querySelectorAll("section")].find(s => /Dokumentacija i povezani vodiči/.test(s.querySelector("h2")?.textContent || ""));
+    if (model && section) {
+      const [id, group, name] = model;
+      const box = document.createElement("p");
+      box.className = "ps-detail-note";
+      const destinations = [["/biblioteka-uputstava.html?q=" + encodeURIComponent(id), "Pronađi originalno uputstvo"]];
+      if (["sliding","swing","barrier","garage"].includes(group)) destinations.push(["/uporedi-motore-za-kapije.html?model=" + encodeURIComponent(id), "Uporedi ovaj model"]);
+      if (group === "swing") destinations.push(["/kalkulator-ab-kota.html", "Izračunaj A/B kote"]);
+      if (["sliding","swing","barrier","garage","daljinci","prijemnici","centrale"].includes(group)) destinations.push(["/kompatibilnost-daljinaca.html?q=" + encodeURIComponent(id), "Proveri kompatibilnost"]);
+      destinations.forEach(([url, title], index) => {
+        if (index) box.append(document.createTextNode(" · "));
+        const a = document.createElement("a");
+        a.href = url;
+        a.textContent = title;
+        box.append(a);
+      });
+      section.append(box);
     }
   }
 
