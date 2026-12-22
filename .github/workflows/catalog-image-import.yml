@@ -1,14 +1,12 @@
-name: One-time verified catalog image import
+name: Review remaining catalogue images and browser checks
 on:
   push:
-    branches:
-      - catalog/stilmatik-model-verification
-    paths:
-      - '.github/workflows/catalog-image-import.yml'
+    branches: [catalog/stilmatik-model-verification]
+    paths: ['.github/workflows/catalog-image-import.yml']
 permissions:
   contents: write
 jobs:
-  import-images:
+  review:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -16,50 +14,72 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install image validator
-        run: python -m pip install 'Pillow>=11,<13'
-      - name: Download and validate approved supplier images
-        shell: bash
+      - run: python -m pip install pymupdf pillow playwright
+      - name: Extract candidate original product photos from published manufacturer brochures
         run: |
           python - <<'PY'
-          import io, json, hashlib, pathlib, urllib.request, urllib.parse
-          from PIL import Image, ImageOps
-          images = json.loads("[{\"model\":\"EPMB\",\"slug\":\"nice-epmb\",\"source\":\"https://stilmatik.rs/proizvod/par-fotoceija-sa-bluebus-tehnologijom\",\"original\":\"https://stilmatik.rs/assets/uploads/products/par-fotocelija-bluebus-tehnologija-epmb.jpg?v=1783998229\",\"width\":387,\"height\":600},{\"model\":\"ELDC\",\"slug\":\"nice-eldc\",\"source\":\"https://stilmatik.rs/proizvod/led-blink-lampa-za-kapije-24v\",\"original\":\"https://stilmatik.rs/assets/uploads/products/led-trepcuce-svetlo-kapije-24v-eldc.jpg?v=1783998229\",\"width\":346,\"height\":373},{\"model\":\"ON2E\",\"slug\":\"nice-on2e\",\"source\":\"https://stilmatik.rs/proizvod/daljinski-upravljac-sa-2-kanala-rolling-code\",\"original\":\"https://stilmatik.rs/assets/uploads/products/daljinski-upravljac-2-kanala-rolling-code-era-one.jpg?v=1783998229\",\"width\":225,\"height\":225},{\"model\":\"844 ER\",\"slug\":\"faac-844-er\",\"source\":\"https://stilmatik.rs/proizvod/motor-klizne-kapije-industrijska-upotreba-1800kg-844\",\"original\":\"https://stilmatik.rs/assets/uploads/products/motor-klizne-kapije-industrijska-upotreba-1800kg-844.jpg?v=1783998229\",\"width\":455,\"height\":455},{\"model\":\"CDR999\",\"slug\":\"cardin-cdr999\",\"source\":\"https://stilmatik.rs/proizvod/par-fotoceija-za-nadgradnu-montazu-domet-10m\",\"original\":\"https://stilmatik.rs/assets/uploads/products/par-fotocelija-nadgradna-montaza-domet-10m-cdr999.jpg?v=1783998229\",\"width\":800,\"height\":800},{\"model\":\"E045\",\"slug\":\"faac-e045\",\"source\":\"https://stilmatik.rs/proizvod/kontrolna-ploca-za-krilne-kapije-230v-do-800w\",\"original\":\"https://stilmatik.rs/assets/uploads/products/kontrolna-ploca-krilne-kapije-230v-800w-e045.jpg?v=1783998229\",\"width\":800,\"height\":800},{\"model\":\"J275HA\",\"slug\":\"faac-j275ha\",\"source\":\"https://stilmatik.rs/proizvod/faac-j275ha\",\"original\":\"https://stilmatik.rs/assets/uploads/products/80247968301b3518a02227eb.jpg?v=1786622423\",\"width\":434,\"height\":494},{\"model\":\"RB400\",\"slug\":\"nice-rb400\",\"source\":\"https://stilmatik.rs/proizvod/elektromehanicki-motor-za-kliznu-kapiju-do-400kg-robus\",\"original\":\"https://stilmatik.rs/assets/uploads/products/elektromehanicki-motor-klizna-kapija-400kg-robus-rb400.jpg?v=1784071280\",\"width\":659,\"height\":466},{\"model\":\"B680H\",\"slug\":\"faac-b680h\",\"source\":\"https://stilmatik.rs/proizvod/hibridna-automatska-rampa-8m-b680h\",\"original\":\"https://stilmatik.rs/assets/uploads/products/hibridna-automatska-rampa-8m-b680h.jpg?v=1784071280\",\"width\":447,\"height\":447},{\"model\":\"MC824H\",\"slug\":\"nice-mc824h\",\"source\":\"https://stilmatik.rs/proizvod/kontrolna-jedinica-za-jedan-ili-dva-motora-krilnih-kapija\",\"original\":\"https://stilmatik.rs/assets/uploads/products/kontrolna-jedinica-jedan-dva-motora-krilne-kapije-mc824h.jpg?v=1784148816\",\"width\":447,\"height\":447},{\"model\":\"D600\",\"slug\":\"faac-d600\",\"source\":\"https://stilmatik.rs/proizvod/motor-za-sekcijona-garazna-vrata-rezidencijalna-upotreba\",\"original\":\"https://stilmatik.rs/assets/uploads/products/motor-sekcijona-garazna-vrata-rezidencijalna-d600.jpg?v=1784148816\",\"width\":1800,\"height\":1500},{\"model\":\"S504\",\"slug\":\"cardin-s504\",\"source\":\"https://stilmatik.rs/proizvod/daljinski-upravljac-4-kanala-rolling-code-868-3mhz\",\"original\":\"https://stilmatik.rs/assets/uploads/products/1345bcc53091199ef105fbdf.jpg?v=1785495148\",\"width\":268,\"height\":350},{\"model\":\"HY7024\",\"slug\":\"nice-hy7024\",\"source\":\"https://stilmatik.rs/proizvod/motor-za-krilnu-kapiju-do-3m-sa-artikulisanom-rukom-24v\",\"original\":\"https://stilmatik.rs/assets/uploads/products/motor-krilna-kapija-3m-artikulisana-ruka-24v-hyppo.png?v=1784234258\",\"width\":500,\"height\":500},{\"model\":\"415 L\",\"slug\":\"faac-415-l\",\"source\":\"https://stilmatik.rs/proizvod/linearni-motor-za-krilnu-kapiju-do-4m-24v-dc\",\"original\":\"https://stilmatik.rs/assets/uploads/products/linearni-motor-krilna-kapija-4m-24v-415l.jpg?v=1784234257\",\"width\":434,\"height\":494},{\"model\":\"TXQ504C2\",\"slug\":\"cardin-txq504c2\",\"source\":\"https://stilmatik.rs/proizvod/daljinski-upravljac-2-kanala-sa-rolling-code-433mhz\",\"original\":\"https://stilmatik.rs/assets/uploads/products/daljinski-upravljac-2-kanala-rolling-code-433mhz-txq504c2.jpg?v=1783998229\",\"width\":300,\"height\":300},{\"model\":\"DKS-1000\",\"slug\":\"cardin-dks-1000\",\"source\":\"https://stilmatik.rs/proizvod/zicani-sistem-kontrole-pristupa-tastatura-interfejs-dks1000\",\"original\":\"https://stilmatik.rs/assets/uploads/products/zicani-sistem-kontrole-pristupa-tastatura-interfejs-dks1000.jpg?v=1783998229\",\"width\":800,\"height\":800},{\"model\":\"XR4 868 C\",\"slug\":\"faac-xr4-868-c\",\"source\":\"https://stilmatik.rs/proizvod/spoljni-radio-prijemnik-4-kanala-868mhz-xr4\",\"original\":\"https://stilmatik.rs/assets/uploads/products/spoljni-radio-prijemnik-4-kanala-868mhz-xr4.jpg?v=1783998229\",\"width\":800,\"height\":800},{\"model\":\"ON4E\",\"slug\":\"nice-on4e\",\"source\":\"https://stilmatik.rs/proizvod/daljinski-upravljac-sa-4-kanala-fm-rolling-code\",\"original\":\"https://stilmatik.rs/assets/uploads/products/daljinski-upravljac-4-kanala-fm-rolling-code-era-one.png?v=1784071280\",\"width\":2736,\"height\":2736},{\"model\":\"XP 20 B\",\"slug\":\"faac-xp-20-b\",\"source\":\"https://stilmatik.rs/proizvod/fotoceije-za-stubnu-montazu-sa-bus-2easy-povezivanjem\",\"original\":\"https://stilmatik.rs/assets/uploads/products/de2c20add9995eb98937f209.jpg?v=1795162096\",\"width\":449,\"height\":445},{\"model\":\"EPS\",\"slug\":\"nice-eps\",\"source\":\"https://stilmatik.rs/proizvod/par-tankih-slim-fotoceija-za-spoljnu-montazu\",\"original\":\"https://stilmatik.rs/assets/uploads/products/par-tankih-slim-fotocelija-spoljnu-montazu-eps.png?v=1784148816\",\"width\":3072,\"height\":3309},{\"model\":\"ETP\",\"slug\":\"nice-etp\",\"source\":\"https://stilmatik.rs/proizvod/proximity-citac-transponder-kartice-privesci-etp\",\"original\":\"https://stilmatik.rs/assets/uploads/products/proximity-citac-transponder-kartice-privesci-etp.png?v=1784234258\",\"width\":3072,\"height\":3309},{\"model\":\"S449\",\"slug\":\"cardin-s449\",\"source\":\"https://stilmatik.rs/proizvod/daljinski-upravljac-4-kanala-rolling-code-433mhz-kvarcni\",\"original\":\"https://stilmatik.rs/assets/uploads/products/daljinski-upravljac-4-kanala-rolling-code-433mhz-kvarcni-s449.jpg?v=1784234257\",\"width\":800,\"height\":800}]")
-          root = pathlib.Path('images/catalog')
-          root.mkdir(parents=True, exist_ok=True)
-          provenance = pathlib.Path('.github/catalog-image-sources.json')
-          result = json.loads(provenance.read_text()) if provenance.exists() else []
-          result = [item for item in result if item['slug'] not in {new['slug'] for new in images}]
-          for entry in images:
-              url = entry['original']
-              u = urllib.parse.urlparse(url)
-              assert u.scheme == 'https' and u.hostname == 'stilmatik.rs' and u.path.startswith('/assets/uploads/products/')
-              req = urllib.request.Request(url, headers={'User-Agent':'PericSistemi-Catalog-Asset-Import/1.0'})
-              with urllib.request.urlopen(req, timeout=15) as response:
-                  assert urllib.parse.urlparse(response.geturl()).hostname == 'stilmatik.rs'
-                  assert response.headers.get_content_type().startswith('image/')
-                  data = response.read(12_000_001)
-              assert len(data) <= 12_000_000
-              with Image.open(io.BytesIO(data)) as original:
-                  original.load()
-                  assert original.format in ('JPEG','PNG','WEBP')
-                  assert original.size == (entry['width'], entry['height']), (entry['model'], original.size)
-                  pic = ImageOps.exif_transpose(original).convert('RGBA')
-                  background = Image.new('RGBA', pic.size, '#ffffff')
-                  background.alpha_composite(pic)
-                  pic = background.convert('RGB')
-                  pic.thumbnail((1200,1200), Image.Resampling.LANCZOS)
-                  dest = root / (entry['slug'] + '.webp')
-                  pic.save(dest, 'WEBP', quality=88, method=6)
-                  result.append({**entry, 'file':str(dest), 'output_width':pic.width,'output_height':pic.height,'sha256':hashlib.sha256(data).hexdigest(),'bytes':dest.stat().st_size})
-                  print(entry['model'], pic.size, dest.stat().st_size)
-          pathlib.Path('.github/catalog-image-sources.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          import urllib.request, fitz, pathlib, io
+          from PIL import Image, ImageDraw
+          sources=[
+            ('faac-884','https://www.faac.biz/hubfs/FAAC.BIZ/HubDB/Prodotti/884_MC_3PH.pdf',0),
+            ('cardin-sl524','https://cctv.rs/wp-content/uploads/2019/08/Cardin-motor-za-klizne-kapije.pdf',8),
+            ('nice-spider1200','https://www.niceforyou.com/sites/default/files/upload/catalogues-brochures/Nice_Brochure_Spido_Spider_EN.pdf',5),
+            ('nice-road400','https://www.sec-pro.com.au/files/Road-400.pdf',0)]
+          root=pathlib.Path('catalog-review');root.mkdir(exist_ok=True)
+          for name,url,page in sources:
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=30) as response:
+                      data=response.read(30000001)
+                  assert len(data)<=30000000
+                  doc=fitz.open(stream=data,filetype='pdf'); p=doc[page]
+                  pix=p.get_pixmap(matrix=fitz.Matrix(1.3,1.3),alpha=False); full=Image.open(io.BytesIO(pix.tobytes('png')));full.thumbnail((900,1100));full.save(root/(name+'-page.webp'),'WEBP',quality=85)
+                  info=p.get_image_info(xrefs=True)
+                  for i,x in enumerate(info):
+                      r=fitz.Rect(x['bbox']) & p.rect
+                      if r.width<35 or r.height<35:continue
+                      pix=p.get_pixmap(matrix=fitz.Matrix(3,3),clip=r,alpha=False)
+                      im=Image.open(io.BytesIO(pix.tobytes('png')));im.thumbnail((1200,1200));im.save(root/(name+'-'+str(i)+'.webp'),'WEBP',quality=88)
+              except Exception as e: print(name, str(e))
           PY
-      - name: Save validated assets on catalog review branch
+      - name: Save review candidates to branch
         run: |
-          test "${GITHUB_REF_NAME}" = "catalog/stilmatik-model-verification"
+          test "$GITHUB_REF_NAME" = "catalog/stilmatik-model-verification"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add images/catalog .github/catalog-image-sources.json
-          git diff --cached --quiet || git commit -m "Import validated product images as optimized WebP"
+          git add catalog-review
+          git diff --cached --quiet || git commit -m "Extract candidate photos from published product brochures for review"
           git push origin HEAD:refs/heads/catalog/stilmatik-model-verification
+      - name: Install browser
+        run: python -m playwright install --with-deps chromium
+      - name: Test catalogue at desktop and mobile widths
+        run: |
+          python -m http.server 8765 > /tmp/site.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import pathlib
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for width,height in [(1440,900),(390,844)]:
+                  page=browser.new_page(viewport={'width':width,'height':height})
+                  page.goto('http://127.0.0.1:8765/oprema.html',wait_until='domcontentloaded')
+                  cards=page.locator('li[data-product-name]')
+                  assert cards.count()==56, cards.count()
+                  assert page.locator('li[data-product-name] .product-buy-link').count()==56
+                  assert page.locator('li[data-product-name] .product-email-link').count()==56
+                  for im in page.locator('li[data-product-name] img[src^="/images/catalog/"]').all():
+                      im.scroll_into_view_if_needed()
+                      im.evaluate('(el)=>el.decode()')
+                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
+                  page.locator('#ps-brand').select_option(label='Cardin')
+                  assert page.locator('li[data-product-name]:visible').count()>0
+                  page.locator('#ps-brand').select_option(value='')
+                  page.evaluate('scrollTo(0,0)')
+                  page.screenshot(path=f'/tmp/catalog-{width}.png')
+                  print(width,'passed')
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalog-visual-review
+          path: /tmp/catalog-*.png
