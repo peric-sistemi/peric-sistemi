@@ -1,0 +1,34 @@
+name: Gate tools browser tests
+on:
+  pull_request:
+    paths:
+      - 'dijagnostika-kapije.html'
+      - 'kompatibilnost-opreme.html'
+      - 'digitalni-projektant-kapije.html'
+      - 'js/gate-tools*.js'
+      - 'js/equipment-catalog.js'
+      - 'css/gate-tools.css'
+      - 'tests/gate-tools-*.cjs'
+      - '.github/workflows/gate-tools-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/gate-tools-logic.cjs
+      - run: npm install --no-save --ignore-scripts playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/gate-tools-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-tools-screenshots
+          path: tests/*.png
+          if-no-files-found: ignore
