@@ -380,6 +380,7 @@
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/key-sun-5024.webp</image:loc>
     </image:image>
+      <image:image><image:loc>https://pericsistemi.rs/images/catalog/verified-key-automation-turbo-s-tus6324.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://pericsistemi.rs/motori-za-garazna-vrata.html</loc>
@@ -522,4 +523,17 @@
     <loc>https://pericsistemi.rs/nice-too-3024-4500-4524.html</loc>
     <image:image><image:loc>https://pericsistemi.rs/images/catalog/verified-nice-too3024.webp</image:loc></image:image>
   </url>
+  <url><loc>https://pericsistemi.rs/nice-robus-rbs400.html</loc><image:image><image:loc>https://pericsistemi.rs/images/catalog/nice-robus-rbs400.webp</image:loc></image:image></url>
+  <url><loc>https://pericsistemi.rs/nice-robus-rbs600.html</loc><image:image><image:loc>https://pericsistemi.rs/images/catalog/nice-robus-rbs600.webp</image:loc></image:image></url>
+  <url><loc>https://pericsistemi.rs/faac-884-mc-3ph.html</loc><image:image><image:loc>https://pericsistemi.rs/images/catalog/faac-884-mc-3ph.webp</image:loc></image:image></url>
+  <url><loc>https://pericsistemi.rs/faac-415-l.html</loc><image:image><image:loc>https://pericsistemi.rs/images/catalog/faac-415-l.webp</image:loc></image:image></url>
+  <url><loc>https://pericsistemi.rs/faac-400-cbac.html</loc><image:image><image:loc>https://pericsistemi.rs/images/catalog/faac-400-cbac.webp</image:loc></image:image></url>
+  <url><loc>https://pericsistemi.rs/key-star-kstar3224es.html</loc><image:image><image:loc>https://pericsistemi.rs/images/catalog/verified-key-automation-star-kstar3224es.webp</image:loc></image:image></url>
+  <url><loc>https://pericsistemi.rs/nice-robus-800.html</loc><image:image><image:loc>https://pericsistemi.rs/images/catalog/nice-robus-rbs800.webp</image:loc></image:image></url>
+  <url><loc>https://pericsistemi.rs/faac-740.html</loc><image:image><image:loc>https://pericsistemi.rs/images/catalog/verified-faac-740-c-740-e.webp</image:loc></image:image></url>
+  <url><loc>https://pericsistemi.rs/faac-741.html</loc><image:image><image:loc>https://pericsistemi.rs/images/catalog/verified-faac-740-c-740-e.webp</image:loc></image:image></url>
+  <url><loc>https://pericsistemi.rs/faac-615bpr.html</loc><image:image><image:loc>https://pericsistemi.rs/images/catalog/verified-faac-615-bpr.webp</image:loc></image:image></url>
+  <url><loc>https://pericsistemi.rs/faac-b680h.html</loc><image:image><image:loc>https://pericsistemi.rs/images/catalog/faac-b680h.webp</image:loc></image:image></url>
+  <url><loc>https://pericsistemi.rs/nice-road-400.html</loc><image:image><image:loc>https://pericsistemi.rs/images/catalog/nice-road-rd400.webp</image:loc></image:image></url>
+  <url><loc>https://pericsistemi.rs/cardin-sl524.html</loc><image:image><image:loc>https://pericsistemi.rs/images/catalog/cardin-sl524cb.webp</image:loc></image:image></url>
 </urlset>
