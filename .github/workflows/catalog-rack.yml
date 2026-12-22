@@ -18,7 +18,7 @@ jobs:
           import requests, re, json, io, pathlib, hashlib, urllib.parse
           from bs4 import BeautifulSoup
           from PIL import Image,ImageOps
-          sources=['https://bricohomeferramenta.it/en/collections/automazione/products/key-automation-cremagliera-m4-zincata-per-cancelli-scorrevoli-1-mt-900crem-12','https://ster-tronic.pl/produkt/crem-12-listwa-zebata-stalowa-ocynkowana-m4-30x12-mm-1-m/','https://aladinostore.eu/product/900crem-12-cremagliera-m4-zincata-30x12-mm-l1000-mm-key-automation-crem-12-automazione/']
+          sources=['https://ster-tronic.pl/produkt/crem-12-listwa-zebata-stalowa-ocynkowana-m4-30x12-mm-1-m/']
           headers={'User-Agent':'Mozilla/5.0'}
           found=None
           for source in sources:
@@ -45,9 +45,13 @@ jobs:
               except Exception as e:print('FAILED',source,str(e))
           assert found,'No verified source retrieved'
           path=pathlib.Path('oprema.html'); raw=path.read_text()
-          pattern=r'<img class="product-photo" src="https://keyautomation\.com/media/products/images/WEB/900CREM-12_WEB\.png"[^>]*>'
-          raw,n=re.subn(pattern,f'<img class="product-photo" src="/{found["file"]}" alt="Key Automation CREM-12 – pocinkovana čelična zupčasta letva M4, 30 × 12 mm" width="{found["output_width"]}" height="{found["output_height"]}" loading="lazy" decoding="async">',raw,count=1)
-          assert n==1
+          pattern=r'<img\b[^>]*src="https://keyautomation\.com/media/products/images/WEB/900CREM-12_WEB\.png"[^>]*>'
+          def replace(m):
+              t=m[0].replace('https://keyautomation.com/media/products/images/WEB/900CREM-12_WEB.png','/'+found['file'])
+              t=re.sub(r'\s(?:width|height)="[^"]*"','',t)
+              return t[:-1]+f' width="{found["output_width"]}" height="{found["output_height"]}">'
+          raw,n=re.subn(pattern,replace,raw)
+          assert n==2
           path.write_text(raw)
           manifest=pathlib.Path('.github/catalog-image-sources.json'); data=json.loads(manifest.read_text());data.append(found);manifest.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
           from xml.etree import ElementTree as ET
