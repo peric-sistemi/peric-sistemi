@@ -249,7 +249,8 @@
     const valid = new Set(["overview", "all", ...entries.map(e => e.category)]);
     const normalize = (str) => str.toLocaleLowerCase("sr-Latn").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "dj");
     const categoryFromURL = () => {
-      const key = new URLSearchParams(location.search).get("kat") || "overview";
+      const anchor = location.hash.startsWith("#proizvod-") ? document.getElementById(location.hash.slice(1)) : null;
+      const key = new URLSearchParams(location.search).get("kat") || anchor?.closest(".catalog-card")?.dataset.category || "overview";
       return valid.has(key) ? key : "overview";
     };
     let selected = categoryFromURL();
@@ -302,6 +303,9 @@
     catalogInput.addEventListener("input", filterCatalog);
     brandSelect?.addEventListener("change", filterCatalog);
     filterCatalog();
+    if (location.hash.startsWith("#proizvod-")) {
+      requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({block:"center"}));
+    }
   }
 
   // Smooth-scroll only valid in-page anchors; ignore href="#" placeholders.
