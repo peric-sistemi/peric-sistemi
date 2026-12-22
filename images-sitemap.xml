@@ -267,6 +267,9 @@
       <image:loc>https://pericsistemi.rs/images/catalog/verified-cardin-slx824-slx824cb.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-faac-392-c.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/verified-faac-615-bpr.webp</image:loc>
     </image:image>
     <image:image>
@@ -303,16 +306,28 @@
       <image:loc>https://pericsistemi.rs/images/catalog/verified-faac-xt2-fds-xt4-fds-433868.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-genius-g-bat-300-324-faac.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/verified-genius-g-bat-400-424-faac.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/verified-gsm-modul-xmbx4-wifi-i-lan-modul-xwbl.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-key-automation-rn800-najlonska-zupcasta-letva.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/verified-nice-bidi-wifi.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/verified-nice-era-inti2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-nice-l9bar-l-bar.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-nice-m-bar-m3bar-m5bar-m7bar.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/verified-nice-oxi.webp</image:loc>
@@ -346,6 +361,9 @@
     <loc>https://pericsistemi.rs/faac-c720-c721.html</loc>
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/faac-c721.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-faac-c720.webp</image:loc>
     </image:image>
   </url>
   <url>
@@ -409,6 +427,54 @@
     </image:image>
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/faac-j275ha.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pericsistemi.rs/nice-robo-600.html</loc>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-nice-robo-600-ro600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pericsistemi.rs/cardin-slx824.html</loc>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-cardin-slx824-slx824cb.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pericsistemi.rs/cardin-slx1524.html</loc>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-cardin-slx1524-slx1524cb.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pericsistemi.rs/cardin-acefast.html</loc>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-cardin-sl-acefast-fast.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pericsistemi.rs/cardin-bl824.html</loc>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-cardin-bl824.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pericsistemi.rs/faac-b614.html</loc>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-faac-b614.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pericsistemi.rs/faac-620.html</loc>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-faac-620-standard-rapid.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://pericsistemi.rs/nice-sbar.html</loc>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-nice-s4bar-s-bar.webp</image:loc>
     </image:image>
   </url>
 </urlset>

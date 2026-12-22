@@ -854,5 +854,70 @@
     "output_height": 645,
     "sha256": "70b733a330eda16c2fc838a3f93f2c5afa62ddb390b92d92598758e0ba8c27ba",
     "bytes": 26670
+  },
+  {
+    "model": "FAAC 392 C",
+    "slug": "faac-392-c",
+    "source": "https://www.faac.biz/products/392c-electromechanical-operator-24v",
+    "original": "https://www.faac.biz/hs-fs/hubfs/FAAC.BIZ/FAAC_392C_Swing_Gate_Operator_Focus1.jpg?height=1405&name=FAAC_392C_Swing_Gate_Operator_Focus1.jpg&width=1850",
+    "file": "images/catalog/verified-faac-392-c.webp",
+    "width": 740,
+    "height": 562,
+    "output_width": 740,
+    "output_height": 562,
+    "sha256": "8c4629a2be46238bdb053eb4a136706bec570ea925de7a796201288d0a52a6ad",
+    "bytes": 11082
+  },
+  {
+    "model": "Key Automation RN800 – najlonska zupčasta letva",
+    "slug": "key-automation-rn800-najlonska-zupcasta-letva",
+    "source": "https://bricohomeferramenta.it/en/products/key-automation-cremagliera-in-nylon-rn800-m4-1000mm-cancelli-scorrevoli-fino-a-800-kg",
+    "original": "https://bricohomeferramenta.it/cdn/shop/files/Senzatitolo-1_91b1fd48-c9c5-4b19-a1e3-6fdb9124f3aa.png?v=1729507493&width=1500",
+    "file": "images/catalog/verified-key-automation-rn800-najlonska-zupcasta-letva.webp",
+    "width": 787,
+    "height": 787,
+    "output_width": 787,
+    "output_height": 787,
+    "sha256": "c4d6d529f6d150e87d2b69d3e0c41e864d94780c9b7199075d038746e8ac8569",
+    "bytes": 13010
+  },
+  {
+    "model": "Genius G-BAT 300 / 324 (FAAC)",
+    "slug": "genius-g-bat-300-324-faac",
+    "source": "https://alertkam.pl/naped-do-bramy-skrzydlowej-genius-gbat-300kit-zestaw-do-bramy-dwuskrzydlowej-faac-p-5700.html",
+    "original": "https://alertkam.pl/images/MAGAZYN_DELTA/GENIUS-GBAT-300KIT/obrazki3/genius-gbat-300_kit_img1_d.jpg",
+    "file": "images/catalog/verified-genius-g-bat-300-324-faac.webp",
+    "width": 1500,
+    "height": 953,
+    "output_width": 1200,
+    "output_height": 762,
+    "sha256": "a6feda48e706e3332f6573322a644ae78d959ad125f85297bd58b010ce4b9bd9",
+    "bytes": 27480
+  },
+  {
+    "model": "Nice M-BAR (M3BAR / M5BAR / M7BAR)",
+    "slug": "nice-m-bar-m3bar-m5bar-m7bar",
+    "source": "https://www.eltrox.pl/p/34468-szlaban-nice-m5bar-zestaw-do-4-metrow",
+    "original": "https://www.eltrox.pl/227003-product_main_2x/szlaban-nice-m5bar-zestaw-do-4-metrow.jpg",
+    "file": "images/catalog/verified-nice-m-bar-m3bar-m5bar-m7bar.webp",
+    "width": 1440,
+    "height": 1440,
+    "output_width": 1200,
+    "output_height": 1200,
+    "sha256": "606646a666221bbeb948e5cb3c21dbbd49553da518d703c94d7e7125413ac18a",
+    "bytes": 26938
+  },
+  {
+    "model": "Nice L9BAR (L-BAR)",
+    "slug": "nice-l9bar-l-bar",
+    "source": "https://cambuy.de/nice-l9bar-elektrische-schranken-mit-einer-schrankenauslegerlaenge-von-7-bis-9-metern-antriebssystem-schrankenanlage-fuer-industrie",
+    "original": "https://cambuy.de/media/46/5a/bb/1733249899/NICE-030.jpg",
+    "file": "images/catalog/verified-nice-l9bar-l-bar.webp",
+    "width": 1980,
+    "height": 1980,
+    "output_width": 1200,
+    "output_height": 1200,
+    "sha256": "24f37592313ae720cdd2b2ead5763b2fdfc85f1525531e453253e788800724ad",
+    "bytes": 15414
   }
 ]
