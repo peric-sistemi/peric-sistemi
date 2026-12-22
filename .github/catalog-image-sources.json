@@ -919,5 +919,31 @@
     "output_height": 1200,
     "sha256": "24f37592313ae720cdd2b2ead5763b2fdfc85f1525531e453253e788800724ad",
     "bytes": 15414
+  },
+  {
+    "model": "Key Automation TURBO S TUS6324",
+    "slug": "key-automation-turbo-s-tus6324",
+    "source": "https://branyposuvne.sk/na-posuvnu-branu/key-turbo-s-tus6324-pohon-pre-posuvnu-branu-do-600kg",
+    "original": "https://branyposuvne.sk/data/products/bigs/key-turbo-s-tus6324-pohon-pre-posuvnu-branu-do-600kg-b47f390d-062e-4097-8809-b7b457a6e773-2.jpg",
+    "file": "images/catalog/verified-key-automation-turbo-s-tus6324.webp",
+    "width": 800,
+    "height": 410,
+    "output_width": 800,
+    "output_height": 410,
+    "sha256": "182a7ed1a0dd5eb624a1f587cb8f138ec7fc07e861ce706996225a2c0a80e753",
+    "bytes": 9092
+  },
+  {
+    "model": "Key Automation STAR KSTAR3224ES",
+    "slug": "key-automation-star-kstar3224es",
+    "source": "https://www.euroferm.sk/dvojkridlove-sady/key-star-3224kit-e-pohonova-sada-pre-kridlove-brany-ps-200/",
+    "original": "https://www.euroferm.sk/sub/euroferm.sk/shop/product/key-star-3224kit-e-pohonova-sada-pre-kridlove-brany-ps-200-2879.png",
+    "file": "images/catalog/verified-key-automation-star-kstar3224es.webp",
+    "width": 1024,
+    "height": 1024,
+    "output_width": 1024,
+    "output_height": 1024,
+    "sha256": "9dd49d256a7283601f074640ec11876ab2a3fdb332094fe6524f7b92c9af2d1d",
+    "bytes": 34020
   }
 ]
