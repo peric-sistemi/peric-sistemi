@@ -480,5 +480,41 @@
     "bytes": 10332,
     "sha256": "7ec0c407779239584d16b40004445c0d953fb83588a88a2fef0cdf70c9d3081f",
     "note": "Dealer-model photo, exact variant/kit indicated in caption"
+  },
+  {
+    "model": "Nice Robus RBS400 (2025)",
+    "slug": "nice-robus-rbs400",
+    "source": "https://automatizare-porti.ro/index.php?product_id=1286&route=product%2Fproduct",
+    "original": "https://automatizare-porti.ro/image/cache/wp/gj/produse/MOTOARE%20PORTI%20CULISANTE/Motor%20poarta%20culisanta%20RBS400-1000x1000.webp",
+    "file": "images/catalog/nice-robus-rbs400.webp",
+    "output_width": 1000,
+    "output_height": 1000,
+    "bytes": 19562,
+    "sha256": "e51f539a5cc5ac9144377a5e204d5ddd7804b40cbc8de61726f5dd2c8eb48ddc",
+    "note": "Dealer-model photo, exact variant/kit indicated in caption"
+  },
+  {
+    "model": "Nice Robus RBS600 (2025)",
+    "slug": "nice-robus-rbs600",
+    "source": "https://metalines.com/gate-motors/3619-nice-rbs600-sliding-gate-motor-600kg.html",
+    "original": "https://metalines.com/img/p/4/9/3/7/1/49371.jpg",
+    "file": "images/catalog/nice-robus-rbs600.webp",
+    "output_width": 1080,
+    "output_height": 1080,
+    "bytes": 36078,
+    "sha256": "e4386c70a75ae338fc4bab5c5b1ac3a68f10b28c6172ad71611a620b823d0864",
+    "note": "Dealer-model photo, exact variant/kit indicated in caption"
+  },
+  {
+    "model": "Nice Robus RBS800 (2025)",
+    "slug": "nice-robus-rbs800",
+    "source": "https://nice.ro/motor-automatizare-poarta-culisanta-nice-robus-800-rbs800.html",
+    "original": "https://nice.ro/images/detailed/11/rbs800_nice.ro_v3_tuiu-o7_2jdr-n2_9mx7-a1.jpg",
+    "file": "images/catalog/nice-robus-rbs800.webp",
+    "output_width": 600,
+    "output_height": 600,
+    "bytes": 18080,
+    "sha256": "104b53f3388e95a1dcc8e75959f9f4b585cb6ded5d1607db0bbde08839a0e123",
+    "note": "Dealer-model photo, exact variant/kit indicated in caption"
   }
 ]

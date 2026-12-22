@@ -251,6 +251,15 @@
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/cardin-s449-front.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/nice-robus-rbs400.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/nice-robus-rbs600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/nice-robus-rbs800.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pericsistemi.rs/nice-toona.html</loc>
