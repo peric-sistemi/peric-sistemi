@@ -444,5 +444,41 @@
     "output_width": 589,
     "output_height": 544,
     "extraction": "Verified product photograph extracted from published manufacturer brochure"
+  },
+  {
+    "model": "Nice Spider 1200BLW",
+    "slug": "nice-spider-1200blw",
+    "source": "https://www.glfautomatismi.it/prodotti/NICSPIDER1200BLWKLT",
+    "original": "https://www.glfautomatismi.it/images/products/NICSPIDER1200BLWKLT.jpg",
+    "file": "images/catalog/nice-spider-1200blw.webp",
+    "output_width": 750,
+    "output_height": 750,
+    "bytes": 17976,
+    "sha256": "3afa58248dcb0bb32014e97a96c2da7699e0d313ca905d521a02cee8caf89e79",
+    "note": "Dealer-model photo, exact variant/kit indicated in caption"
+  },
+  {
+    "model": "Nice Era One ON4E / ON4EFM",
+    "slug": "nice-era-on4e",
+    "source": "https://www.zenderservice.be/products/nice-era-on4e-afstandsbediening",
+    "original": "https://www.zenderservice.be/cdn/shop/products/nice_on4e_afstandsbediening_zenderservice.jpg?v=1655798699",
+    "file": "images/catalog/nice-era-on4e.webp",
+    "output_width": 600,
+    "output_height": 600,
+    "bytes": 9644,
+    "sha256": "984b0897a0c5fa55ff9fe40c02e22263b8c1cc79877384fafc7161f4d29742b4",
+    "note": "Dealer-model photo, exact variant/kit indicated in caption"
+  },
+  {
+    "model": "Cardin S449 – 4 kanala",
+    "slug": "cardin-s449-front",
+    "source": "https://securgateshop.com/de/startseite/3852-original-4-kanal-cardin-s449-txq449400-funksender-fernbedienung.html",
+    "original": "https://securgateshop.com/4529-large_default/original-4-kanal-cardin-s449-txq449400-funksender-fernbedienung.jpg",
+    "file": "images/catalog/cardin-s449-front.webp",
+    "output_width": 800,
+    "output_height": 800,
+    "bytes": 10332,
+    "sha256": "7ec0c407779239584d16b40004445c0d953fb83588a88a2fef0cdf70c9d3081f",
+    "note": "Dealer-model photo, exact variant/kit indicated in caption"
   }
 ]

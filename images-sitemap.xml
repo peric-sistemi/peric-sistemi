@@ -242,6 +242,15 @@
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/nice-road-rd400.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/nice-spider-1200blw.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/nice-era-on4e.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/cardin-s449-front.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pericsistemi.rs/nice-toona.html</loc>
