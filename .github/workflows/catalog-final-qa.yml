@@ -1,0 +1,191 @@
+name: Validate catalog and technical pages
+on:
+  push:
+    branches: ['catalog/completion-seo']
+    paths: ['.github/workflows/catalog-final-qa.yml']
+permissions:
+  contents: write
+jobs:
+  complete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Complete remaining photos and refine catalog
+        run: |
+          pip install pillow requests beautifulsoup4 playwright
+          cat > /tmp/final.py <<'PY'
+          import concurrent.futures, io, json, re, hashlib, pathlib, html, unicodedata, urllib.parse
+          from datetime import date
+          from PIL import Image, ImageOps
+          import requests
+          from bs4 import BeautifulSoup
+          ROOT=pathlib.Path('.')
+          catalog=ROOT/'oprema.html'
+          raw=catalog.read_text()
+          soup=BeautifulSoup(raw,'html.parser')
+          origin='https://pericsistemi.rs'
+          manifest=ROOT/'.github/catalog-image-sources.json'
+          sources=json.loads(manifest.read_text())
+          
+          def slug(s):
+              s=unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()
+              return re.sub(r'[^a-z0-9]+','-',s).strip('-')
+          def download(job):
+              url, name, source=job
+              try:
+                  with requests.get(url, headers={'User-Agent':'Mozilla/5.0 (compatible; PericSistemi product catalog)'}, timeout=(8,16), stream=True) as r:
+                      r.raise_for_status()
+                      if not r.headers.get('Content-Type','').lower().startswith('image/'): raise ValueError('not an image')
+                      buf=bytearray()
+                      for c in r.iter_content(65536):
+                          buf.extend(c)
+                          if len(buf)>16000000: raise ValueError('too large')
+                  with Image.open(io.BytesIO(buf)) as opened:
+                      im=ImageOps.exif_transpose(opened)
+                      w,h=im.size
+                      if min(w,h)<140 or w*h>45000000: raise ValueError('image dimensions')
+                      if im.mode in ('RGBA','LA','P') and ('transparency' in im.info or im.mode in ('RGBA','LA')):
+                          rgba=im.convert('RGBA')
+                          back=Image.new('RGB',rgba.size,'white')
+                          back.paste(rgba,mask=rgba.getchannel('A'))
+                          im=back
+                      else: im=im.convert('RGB')
+                      im.thumbnail((1200,1200),Image.Resampling.LANCZOS)
+                      out=ROOT/'images/catalog'/('verified-'+slug(name)+'.webp')
+                      out.parent.mkdir(parents=True,exist_ok=True)
+                      im.save(out,'WEBP',quality=86,method=6)
+                      print('IMAGE OK',name,im.size,flush=True)
+                      return dict(model=name,slug=slug(name),source=source,original=url,file=out.as_posix(),width=w,height=h,output_width=im.width,output_height=im.height,sha256=hashlib.sha256(out.read_bytes()).hexdigest(),bytes=out.stat().st_size)
+              except Exception as e:
+                  print('IMAGE FAILED',name,str(e),flush=True)
+                  return None
+          
+          lookup={
+           "Key Automation TURBO S TUS6324":[("https://www.keyautomation.it/media/products/images/WEB/900TUS6324_WEB.png","https://www.keyautomation.it/en/products/gate/scorrevoli/slide/turbo50/24v/900tus6324"),("https://branyposuvne.sk/data/products/bigs/key-turbo-s-tus6324-pohon-pre-posuvnu-branu-do-600kg-b47f390d-062e-4097-8809-b7b457a6e773-2.jpg","https://branyposuvne.sk/na-posuvnu-branu/key-turbo-s-tus6324-pohon-pre-posuvnu-branu-do-600kg")],
+           "Key Automation STAR KSTAR3224ES":[("https://www.keyautomation.it/media/products/images/WEB/900KSTAR3224ES_WEB.png","https://keyautomation.com/en/products/gate/battenti/swing/ps200/24v/900kstar3224es"),("https://www.euroferm.sk/sub/euroferm.sk/shop/product/key-star-3224kit-e-pohonova-sada-pre-kridlove-brany-ps-200-2879.png","https://www.euroferm.sk/dvojkridlove-sady/key-star-3224kit-e-pohonova-sada-pre-kridlove-brany-ps-200/")],
+           "Key Automation CREM-12 – čelična zupčasta letva":[("https://www.keyautomation.it/media/products/images/WEB/900CREM-12_WEB.png","https://keyautomation.it/en/products/gate/accessori/slide/crem/other/900crem-12"),("https://www.voltair.it/images/prodotti/1024/Voltair_900CREM_12_Key%20Automation_Immagine_03.jpg","https://www.voltair.it/it/cremagliera-in-ferro-30x12-l%3D1000mm-45136.html")]
+          }
+          def try_alternatives(it):
+              name,choices=it
+              for u,s in choices:
+                  r=download((u,name,s))
+                  if r:return name,r
+              return name,None
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+              mapped=dict(ex.map(try_alternatives,lookup.items()))
+          for result in mapped.values():
+              if result:sources.append(result)
+          def replace_card(m):
+              row=m[0]
+              name=html.unescape(re.search(r'data-product-name="([^"]+)"',row)[1])
+              res=mapped.get(name)
+              if res is None:return row
+              row=re.sub(r'<img\b[^>]*class="product-photo"[^>]*>',lambda _:f'<img class="product-photo" src="/{res["file"]}" alt="{html.escape(name,quote=True)} – prikaz proizvoda" width="{res["output_width"]}" height="{res["output_height"]}" loading="lazy" decoding="async">',row,count=1)
+              if 'KSTAR3224ES' in name and 'euroferm.sk' in res['source']:
+                  row=re.sub(r'<div class="product-photo-label">[^<]*</div>','<div class="product-photo-label">Primer kompleta porodice STAR 3224 – proveriti tačan sastav</div>',row,count=1)
+                  row=row.replace('alt="Key Automation STAR KSTAR3224ES – prikaz proizvoda"','alt="Key Automation STAR 3224 – primer kompleta za dvokrilnu kapiju"')
+              return row
+          raw=re.sub(r'<li id="proizvod-[^"]+" data-product-name="[^"]+"[\s\S]*?</li>',replace_card,raw)
+          raw=raw.replace('</a> · <a class="product-link"','</a><a class="product-link"')
+          raw=raw.replace('Cardin SLACEFAST – brzi motor za kliznu kapiju"','Cardin SLACEFAST – brzi motor za kliznu kapiju do 300 kg"')
+          raw=raw.replace('24 V DC · brzi motoreduktor za klizne kapije. Za potvrdu granice mase i dužine proveravaju se tačna oznaka i originalna dokumentacija.','Brzi pogon iz serije 24 V · do 300 kg · mrežno napajanje 230 V AC · podesiva brzina 10–16 m/min · ulazna snaga 115 W · radni ciklus 40% prema katalogu · enkoder i magnetni krajnji prekidači. Tačna revizija prema oznaci uređaja.')
+          catalog.write_text(raw)
+          manifest.write_text(json.dumps(sources,ensure_ascii=False,indent=2)+'\n')
+          # Align existing ACEFAST technical page with manufacturer catalogue (public copy).
+          page=ROOT/'cardin-acefast.html'; code=page.read_text()
+          code=code.replace('24 V brzi motor za klizne kapije</h1>','24 V brzi motor za klizne kapije do 300 kg</h1>')
+          code=code.replace('<tr><th>Serija</th><td>SL ACEFAST</td></tr>','<tr><th>Serija</th><td>SL ACEFAST</td></tr><tr><th>Masa kapije</th><td>Do 300 kg</td></tr><tr><th>Mrežno napajanje</th><td>230 V AC</td></tr><tr><th>Podesiva brzina</th><td>10–16 m/min</td></tr><tr><th>Ulazna snaga</th><td>115 W</td></tr><tr><th>Radni ciklus</th><td>40% prema katalogu</td></tr><tr><th>Krajnji položaji</th><td>Magnetni krajnji prekidači i enkoder</td></tr>')
+          code=code.replace('<h2>Dokumentacija</h2>','<h2>Dokumentacija</h2><p><a href="https://img1.wsimg.com/blobby/go/d84efb30-a94d-4af5-9670-3c302436a1e3/downloads/1386a1be-a8ea-4bd4-981b-f7bd40d21c74/SL_UK%20%283%29.pdf" target="_blank" rel="noopener">Cardin katalog serije SL (PDF) – tehnički podaci za SLACEFAST</a>. Proveriti fabričku oznaku i reviziju elektronike pre servisiranja.</p>',1)
+          code=code.replace('alt="Cardin SLACEFAST – brzi motor za kliznu kapiju"','alt="Cardin SLACEFAST – brzi motor za kliznu kapiju do 300 kg"')
+          page.write_text(code)
+          # Add newly localized image URLs, keep all other sitemap entries.
+          from xml.etree import ElementTree as ET
+          ns='http://www.sitemaps.org/schemas/sitemap/0.9'; ins='http://www.google.com/schemas/sitemap-image/1.1'
+          ET.register_namespace('',ns); ET.register_namespace('image',ins)
+          sp=ROOT/'images-sitemap.xml'; tree=ET.parse(sp); root=tree.getroot()
+          entry=next(x for x in root.findall(f'{{{ns}}}url') if x.findtext(f'{{{ns}}}loc')==origin+'/oprema.html')
+          for child in list(entry):
+              if child.tag==f'{{{ins}}}image':entry.remove(child)
+          soup=BeautifulSoup(raw,'html.parser')
+          allimgs=soup.select('.catalog-grid img.product-photo')
+          local=sorted(set(im['src'] for im in allimgs if im['src'].startswith('/images/')))
+          for img in local:
+              assert (ROOT/img.lstrip('/')).is_file()
+              ET.SubElement(ET.SubElement(entry,f'{{{ins}}}image'),f'{{{ins}}}loc').text=origin+img
+          ET.indent(tree,space='  '); tree.write(sp,encoding='UTF-8',xml_declaration=True)
+          report={'products':len(allimgs),'unique_local_images':len(local),'remote':[im['src'] for im in allimgs if im['src'].startswith('http')], 'finalized':list(k for k,v in mapped.items() if v)}
+          assert len(allimgs)==76
+          print('FINAL CATALOG REPORT',json.dumps(report,ensure_ascii=False))
+          pathlib.Path('/tmp/catalog-report.json').write_text(json.dumps(report,ensure_ascii=False))
+          
+          PY
+          python /tmp/final.py
+      - name: Test catalogue and detail pages
+        run: |
+          python -m playwright install chromium --with-deps
+          python -m http.server 8765 > /tmp/catalog-server.log 2>&1 &
+          cat > /tmp/qa.py <<'PY'
+          import pathlib, json
+          from playwright.sync_api import sync_playwright
+          from bs4 import BeautifulSoup
+          report=json.loads(pathlib.Path('/tmp/catalog-report.json').read_text())
+          pathlib.Path('/tmp/catalog-test').mkdir(exist_ok=True)
+          urls=['nice-robo-600.html','faac-c720-c721.html','cardin-slx824.html','cardin-slx1524.html','cardin-acefast.html','cardin-bl824.html','faac-b614.html','faac-620.html','nice-sbar.html']
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for width,height in [(1440,900),(390,844)]:
+                  page=browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1)
+                  page.goto('http://localhost:8765/oprema.html?kat=all',wait_until='domcontentloaded')
+                  cards=page.locator('.catalog-grid .model-list>li:visible')
+                  assert cards.count()==76
+                  assert cards.locator('img[alt]').count()==76
+                  assert cards.locator('a.product-buy-link').count()==76
+                  assert cards.locator('a.product-email-link').count()==76
+                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+                  imgs=cards.locator('img[src^="/images/"]')
+                  assert imgs.count()==76-len(report['remote'])
+                  assert all(imgs.evaluate_all('els=>Promise.all(els.map(async e=>{e.loading="eager";try{await e.decode();return e.naturalWidth>0;}catch{return false;}}))'))
+                  search=page.locator('#catalog-search-input')
+                  for term in ['Robo 600','G-BAT 300','M5BAR','L9BAR','ACEFAST','OXIBD','B614']:
+                      search.fill(term)
+                      assert cards.count()>=1,term
+                  search.fill('B614')
+                  cards.first.scroll_into_view_if_needed()
+                  page.screenshot(path=f'/tmp/catalog-test/{width}-B614.png')
+                  search.fill('')
+                  page.locator('#ps-brand').select_option('Genius')
+                  assert cards.count()==2
+                  page.goto('http://localhost:8765/oprema.html?kat=rampe#proizvod-nice-l9bar-l-bar',wait_until='domcontentloaded')
+                  target=page.locator('#proizvod-nice-l9bar-l-bar')
+                  assert target.is_visible()
+                  target.locator('img').evaluate('(e)=>e.decode()')
+                  target.scroll_into_view_if_needed()
+                  page.screenshot(path=f'/tmp/catalog-test/{width}-L9BAR.png')
+                  for url in urls:
+                      page.goto('http://localhost:8765/'+url,wait_until='domcontentloaded')
+                      assert page.locator('main h1').count()==1
+                      img=page.locator('main img[src^="/images/catalog/"]').first
+                      assert img.count()==1,url
+                      img.evaluate('(e)=>{e.loading="eager";return e.decode()}')
+                      assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),url
+                  page.close()
+              browser.close()
+          print('FINAL QA PASSED',report,'technical pages',len(urls))
+          PY
+          python /tmp/qa.py
+          cp /tmp/catalog-report.json /tmp/catalog-test/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalogue-final-qa
+          path: /tmp/catalog-test
+      - name: Commit validated update
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add oprema.html cardin-acefast.html images/catalog images-sitemap.xml .github/catalog-image-sources.json
+          git commit -m "Finish photo hosting and verify product pages"
+          git push origin HEAD:catalog/completion-seo
