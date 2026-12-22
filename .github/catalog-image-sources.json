@@ -414,5 +414,35 @@
     "output_height": 800,
     "sha256": "c30456210d57485a21dba3bb38a660ddd28770247f7ebba68f59ea96081b49eb",
     "bytes": 21836
+  },
+  {
+    "model": "FAAC 884 MC 3PH",
+    "slug": "faac-884-mc-3ph",
+    "source": "https://www.faac.biz/hubfs/FAAC.BIZ/HubDB/Prodotti/884_MC_3PH.pdf",
+    "source_page": 1,
+    "file": "images/catalog/faac-884-mc-3ph.webp",
+    "output_width": 709,
+    "output_height": 935,
+    "extraction": "Verified product photograph extracted from published manufacturer brochure"
+  },
+  {
+    "model": "Cardin SL524CB",
+    "slug": "cardin-sl524cb",
+    "source": "https://cctv.rs/wp-content/uploads/2019/08/Cardin-motor-za-klizne-kapije.pdf",
+    "source_page": 9,
+    "file": "images/catalog/cardin-sl524cb.webp",
+    "output_width": 306,
+    "output_height": 322,
+    "extraction": "Verified product photograph extracted from published manufacturer brochure"
+  },
+  {
+    "model": "Nice Road RD400",
+    "slug": "nice-road-rd400",
+    "source": "https://www.sec-pro.com.au/files/Road-400.pdf",
+    "source_page": 1,
+    "file": "images/catalog/nice-road-rd400.webp",
+    "output_width": 589,
+    "output_height": 544,
+    "extraction": "Verified product photograph extracted from published manufacturer brochure"
   }
 ]

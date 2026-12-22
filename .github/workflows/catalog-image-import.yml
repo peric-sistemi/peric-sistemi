@@ -1,79 +1,53 @@
-name: Review remaining catalogue images and browser checks
+name: Verify expanded catalogue
 on:
   push:
     branches: [catalog/stilmatik-model-verification]
     paths: ['.github/workflows/catalog-image-import.yml']
 permissions:
-  contents: write
+  contents: read
 jobs:
-  review:
+  qa:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install pymupdf pillow playwright
-      - name: Extract candidate original product photos from published manufacturer brochures
-        run: |
-          python - <<'PY'
-          import urllib.request, fitz, pathlib, io
-          from PIL import Image, ImageDraw
-          sources=[
-            ('faac-884','https://www.faac.biz/hubfs/FAAC.BIZ/HubDB/Prodotti/884_MC_3PH.pdf',0),
-            ('cardin-sl524','https://cctv.rs/wp-content/uploads/2019/08/Cardin-motor-za-klizne-kapije.pdf',8),
-            ('nice-spider1200','https://www.niceforyou.com/sites/default/files/upload/catalogues-brochures/Nice_Brochure_Spido_Spider_EN.pdf',5),
-            ('nice-road400','https://www.sec-pro.com.au/files/Road-400.pdf',0)]
-          root=pathlib.Path('catalog-review');root.mkdir(exist_ok=True)
-          for name,url,page in sources:
-              try:
-                  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=30) as response:
-                      data=response.read(30000001)
-                  assert len(data)<=30000000
-                  doc=fitz.open(stream=data,filetype='pdf'); p=doc[page]
-                  pix=p.get_pixmap(matrix=fitz.Matrix(1.3,1.3),alpha=False); full=Image.open(io.BytesIO(pix.tobytes('png')));full.thumbnail((900,1100));full.save(root/(name+'-page.webp'),'WEBP',quality=85)
-                  info=p.get_image_info(xrefs=True)
-                  for i,x in enumerate(info):
-                      r=fitz.Rect(x['bbox']) & p.rect
-                      if r.width<35 or r.height<35:continue
-                      pix=p.get_pixmap(matrix=fitz.Matrix(3,3),clip=r,alpha=False)
-                      im=Image.open(io.BytesIO(pix.tobytes('png')));im.thumbnail((1200,1200));im.save(root/(name+'-'+str(i)+'.webp'),'WEBP',quality=88)
-              except Exception as e: print(name, str(e))
-          PY
-      - name: Save review candidates to branch
-        run: |
-          test "$GITHUB_REF_NAME" = "catalog/stilmatik-model-verification"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add catalog-review
-          git diff --cached --quiet || git commit -m "Extract candidate photos from published product brochures for review"
-          git push origin HEAD:refs/heads/catalog/stilmatik-model-verification
-      - name: Install browser
-        run: python -m playwright install --with-deps chromium
-      - name: Test catalogue at desktop and mobile widths
+      - run: python -m pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - name: Test catalogue desktop and mobile
         run: |
           python -m http.server 8765 > /tmp/site.log 2>&1 &
           python - <<'PY'
           from playwright.sync_api import sync_playwright
-          import pathlib
+          from PIL import Image
+          import pathlib, re, xml.etree.ElementTree as ET
+          assert ET.parse('images-sitemap.xml')
           with sync_playwright() as p:
               browser=p.chromium.launch()
               for width,height in [(1440,900),(390,844)]:
                   page=browser.new_page(viewport={'width':width,'height':height})
-                  page.goto('http://127.0.0.1:8765/oprema.html',wait_until='domcontentloaded')
+                  page.goto('http://127.0.0.1:8765/oprema.html?kat=all',wait_until='domcontentloaded')
                   cards=page.locator('li[data-product-name]')
-                  assert cards.count()==56, cards.count()
-                  assert page.locator('li[data-product-name] .product-buy-link').count()==56
-                  assert page.locator('li[data-product-name] .product-email-link').count()==56
+                  assert cards.count()==57, cards.count()
+                  assert page.locator('li[data-product-name] .product-buy-link').count()==57
+                  assert page.locator('li[data-product-name] .product-email-link').count()==57
                   for im in page.locator('li[data-product-name] img[src^="/images/catalog/"]').all():
                       im.scroll_into_view_if_needed()
                       im.evaluate('(el)=>el.decode()')
-                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2')
+                      assert im.get_attribute('alt')
+                  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+2'), 'horizontal overflow'
                   page.locator('#ps-brand').select_option(label='Cardin')
                   assert page.locator('li[data-product-name]:visible').count()>0
+                  assert all('Cardin' in x for x in page.locator('li[data-product-name]:visible').evaluate_all('(els)=>els.map(x=>x.dataset.productName)'))
+                  page.locator('#catalog-search-input').fill('CDR999')
+                  assert page.locator('li[data-product-name]:visible').count()==1
+                  page.locator('#catalog-search-input').fill('')
                   page.locator('#ps-brand').select_option(value='')
-                  page.evaluate('scrollTo(0,0)')
+                  page.locator('[data-catalog-category="klizne"]').first.click()
+                  assert page.locator('.catalog-card[data-category="klizne"]').is_visible()
+                  page.locator('.catalog-card[data-category="klizne"]').scroll_into_view_if_needed()
                   page.screenshot(path=f'/tmp/catalog-{width}.png')
                   print(width,'passed')
               browser.close()
@@ -81,5 +55,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: catalog-visual-review
+          name: expanded-catalogue-preview
           path: /tmp/catalog-*.png

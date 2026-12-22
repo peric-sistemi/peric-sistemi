@@ -233,6 +233,15 @@
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/nice-rb400.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/faac-884-mc-3ph.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/cardin-sl524cb.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/nice-road-rd400.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://pericsistemi.rs/nice-toona.html</loc>
