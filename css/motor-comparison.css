@@ -1,0 +1,23 @@
+/* Side-by-side comparison: only applies to comparison page. */
+.cmp-extra{display:none!important}
+#cmp-options{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:8px 0 13px}
+#cmp-options p{font-size:13px;color:#45515c;margin:0}
+#cmp-options .cmp-diff-label{display:flex;flex-direction:row;align-items:center;min-height:44px;gap:8px}
+.cmp-diff-label input{width:20px;height:20px;accent-color:#b84904}
+.cmp-table-scroll{overflow-x:auto;max-width:100%;border:1px solid #dfe3e7;border-radius:10px;margin-bottom:18px;overscroll-behavior-x:contain}
+.cmp-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;margin:0;background:#fff;color:#1b2026;font-size:14px;line-height:1.5;min-width:390px}
+.cmp-table[data-models="2"]{min-width:600px}.cmp-table[data-models="3"]{min-width:796px}
+.cmp-table caption{text-align:left;padding:10px 14px;font-weight:650;color:#323a43;background:#f7f8f9}
+.cmp-table th,.cmp-table td{padding:13px 14px;vertical-align:top;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid #dfe3e7;border-right:1px solid #e5e7e9}
+.cmp-table tr:last-child>*{border-bottom:none}.cmp-table tr>*:last-child{border-right:none}
+.cmp-table thead th{background:#fff;vertical-align:top}
+.cmp-table thead th:first-child,.cmp-table tbody th{position:sticky;left:0;z-index:1;width:155px;background:#f0f2f4;box-shadow:2px 0 4px #15191e13}
+.cmp-table tbody tr:nth-child(even) td{background:#fafbfc}
+.cmp-table th img{display:block;width:100%;height:108px;object-fit:contain;margin-bottom:10px}
+.cmp-head-link{display:block;font-size:15px;color:#8d3600!important;font-weight:700;line-height:1.4;margin-bottom:8px}
+.cmp-remove{padding:7px 12px;min-height:44px;font-size:12px}
+.cmp-table td.cmp-unknown{color:#59626c;font-weight:400}
+.cmp-table td details summary{cursor:pointer;color:#8d3600;font-weight:650}
+.cmp-table td details p{white-space:pre-line;font-size:13px;line-height:1.6;margin-top:10px}
+.cmp-table td .ps-market-doc,.cmp-source-list .ps-market-doc{display:block;margin-top:6px}
+@media(max-width:520px){.cmp-table{font-size:13px}.cmp-table th,.cmp-table td{padding:11px 9px}.cmp-table thead th:first-child,.cmp-table tbody th{width:110px}.cmp-table th img{height:80px}.cmp-table[data-models="2"]{min-width:430px}.cmp-table[data-models="3"]{min-width:590px}.cmp-table[data-models="1"]{min-width:0}.cmp-table td details p{font-size:12px}}
