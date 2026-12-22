@@ -945,5 +945,17 @@
     "output_height": 1024,
     "sha256": "9dd49d256a7283601f074640ec11876ab2a3fdb332094fe6524f7b92c9af2d1d",
     "bytes": 34020
+  },
+  {
+    "model": "Key Automation CREM-12",
+    "source": "https://ster-tronic.pl/produkt/crem-12-listwa-zebata-stalowa-ocynkowana-m4-30x12-mm-1-m/",
+    "original": "https://ster-tronic.pl/wp-content/uploads/2026/11/900CREM-12_WEB.png",
+    "file": "images/catalog/verified-key-automation-crem-12.webp",
+    "width": 1200,
+    "height": 900,
+    "output_width": 1200,
+    "output_height": 900,
+    "sha256": "d626a14be0e6c40c55edd3a401cdc384df77b6f1a500a563ca95cd076d96837b",
+    "bytes": 20078
   }
 ]
