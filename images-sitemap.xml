@@ -138,34 +138,7 @@
   <url>
     <loc>https://pericsistemi.rs/oprema.html</loc>
     <image:image>
-      <image:loc>https://pericsistemi.rs/images/catalog/faac-c721.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://pericsistemi.rs/images/catalog/key-sun-5024.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://pericsistemi.rs/images/catalog/cardin-slx624cb.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://pericsistemi.rs/images/catalog/nice-toona-to4024.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://pericsistemi.rs/images/catalog/nice-toona-to5024.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://pericsistemi.rs/images/catalog/faac-400-cbac.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://pericsistemi.rs/images/catalog/faac-615.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/cardin-barrier-6-8m.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://pericsistemi.rs/images/catalog/nice-spido-600.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://pericsistemi.rs/images/catalog/faac-xp20d.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/cardin-cdr999.webp</image:loc>
@@ -174,19 +147,40 @@
       <image:loc>https://pericsistemi.rs/images/catalog/cardin-dks-1000.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/cardin-s449-front.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/cardin-s504.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/cardin-sl524cb.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/cardin-slx624cb.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/cardin-txq504c2.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/faac-400-cbac.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/faac-415-l.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/faac-615.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/faac-844-er.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/faac-884-mc-3ph.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/faac-b680h.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/faac-c721.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/faac-d600.webp</image:loc>
@@ -201,7 +195,13 @@
       <image:loc>https://pericsistemi.rs/images/catalog/faac-xp-20-b.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/faac-xp20d.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/faac-xr4-868-c.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/key-sun-5024.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/nice-eldc.webp</image:loc>
@@ -211,6 +211,9 @@
     </image:image>
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/nice-eps.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/nice-era-on4e.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/nice-etp.webp</image:loc>
@@ -228,22 +231,7 @@
       <image:loc>https://pericsistemi.rs/images/catalog/nice-rb400.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://pericsistemi.rs/images/catalog/faac-884-mc-3ph.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://pericsistemi.rs/images/catalog/cardin-sl524cb.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/nice-road-rd400.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://pericsistemi.rs/images/catalog/nice-spider-1200blw.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://pericsistemi.rs/images/catalog/nice-era-on4e.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://pericsistemi.rs/images/catalog/cardin-s449-front.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/nice-robus-rbs400.webp</image:loc>
@@ -253,6 +241,96 @@
     </image:image>
     <image:image>
       <image:loc>https://pericsistemi.rs/images/catalog/nice-robus-rbs800.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/nice-spider-1200blw.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/nice-spido-600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/nice-toona-to4024.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/nice-toona-to5024.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-cardin-bl824.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-cardin-sl-acefast-fast.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-cardin-slx1524-slx1524cb.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-cardin-slx824-slx824cb.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-faac-615-bpr.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-faac-620-standard-rapid.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-faac-740-c-740-e.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-faac-746-c.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-faac-b614.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-faac-c720.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-faac-e781s-lc-740d-e034-e721.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-faac-elektricna-brava-12-v-ac.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-faac-xled-signalna-lampa.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-faac-xp-20w-d.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-faac-xr2n-xr4n.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-faac-xt2-fds-xt4-fds-433868.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-genius-g-bat-400-424-faac.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-gsm-modul-xmbx4-wifi-i-lan-modul-xwbl.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-nice-bidi-wifi.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-nice-era-inti2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-nice-oxi.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-nice-oxibd.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-nice-robo-600-ro600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-nice-s4bar-s-bar.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-nice-spider-800-800w.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://pericsistemi.rs/images/catalog/verified-nice-too3024.webp</image:loc>
     </image:image>
   </url>
   <url>
