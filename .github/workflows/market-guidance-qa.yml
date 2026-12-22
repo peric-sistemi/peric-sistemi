@@ -15,7 +15,15 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save playwright
-      - run: npx playwright install --with-deps chromium
+      - name: Use runner's preinstalled browser
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          elif command -v chromium >/dev/null 2>&1; then
+            echo "CHROME_PATH=$(command -v chromium)" >> "$GITHUB_ENV"
+          else
+            npx playwright install chromium
+          fi
       - name: Verify sitemap and original local photos
         run: |
           python - <<'PY'
@@ -41,7 +49,7 @@ jobs:
           const { chromium } = require('playwright'); const assert = require('node:assert/strict');
           const http = require('node:http'), fs=require('node:fs'),path=require('node:path');
           const server=http.createServer((rq,rs)=>{let name=decodeURIComponent(new URL(rq.url,'http://localhost').pathname);if(name==='/')name='/index.html';let p=path.join(__dirname,name);if(!fs.existsSync(p)||!fs.statSync(p).isFile()){rs.writeHead(404).end();return;}let t={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.webp':'image/webp','.png':'image/png','.xml':'text/xml'};rs.setHeader('content-type',t[path.extname(p)]||'application/octet-stream');fs.createReadStream(p).pipe(rs);});
-          (async()=>{await new Promise(r=>server.listen(8766,'127.0.0.1',r));const b=await chromium.launch({headless:true,args:['--no-sandbox']});try{for(const width of [1440,390]){const page=await b.newPage({viewport:{width,height:900}});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1')?route.continue():route.abort());
+          (async()=>{await new Promise(r=>server.listen(8766,'127.0.0.1',r));const b=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined,headless:true,args:['--no-sandbox']});try{for(const width of [1440,390]){const page=await b.newPage({viewport:{width,height:900}});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1')?route.continue():route.abort());
           const url='http://127.0.0.1:8766/';
           await page.goto(url+'uporedi-motore-za-kapije.html?kat=klizne',{waitUntil:'domcontentloaded'});await page.waitForSelector('#cmp-type:visible');assert.equal(await page.locator('.ps-market-card:visible').count(),15);
           await page.selectOption('#cmp-brand','Nice');assert.equal(await page.locator('.ps-market-card:visible').count(),5);
