@@ -40,3 +40,8 @@
 @media(max-width:850px){.ps-watch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.ps-growth-grid,.ps-growth-links,.ps-watch-grid{grid-template-columns:1fr}.ps-watch-frame iframe{height:560px}.ps-growth-grid article,.ps-growth-links>a,.ps-growth-faq details{padding:15px}.ps-photo-grid img{height:245px}.ps-growth-btn{display:flex;width:100%;margin:6px 0}}
 @media(prefers-reduced-motion:reduce){.ps-growth-links>a{transition:none}}
+
+.ps-video-page .video-note strong{color:#fff!important}
+.ps-growth-page .breadcrumbs,.ps-video-page .breadcrumbs{max-width:1240px;margin-inline:auto;padding-inline:16px}
+.ps-watch-fallback{padding:11px 14px;background:#fff3e8;border-left:4px solid #ed791d;border-radius:8px}
+.ps-growth-page .ps-growth-article ol{padding-left:1.5rem}

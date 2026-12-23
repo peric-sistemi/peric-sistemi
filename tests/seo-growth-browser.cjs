@@ -20,7 +20,7 @@ for(const width of [390,1440]){
   const structured=await p.locator('script[type="application/ld+json"]').allTextContents();structured.forEach(JSON.parse);
   assert.equal(await p.locator('img:not([alt])').count(),0,file+' missing alt');
   if(videos.includes(file)){assert.equal(await p.locator('iframe[src^="https://www.instagram.com/reel/"]').count(),1);assert(await p.locator('a[href^="https://www.instagram.com/reel/"]').count()>0)}
-  if(file==='video-radovi.html'){assert.equal(await p.locator('.ps-watch-card').count(),9);assert.equal(await p.locator('iframe').count(),0);for(const x of videos)assert(await p.locator('a[href="/'+x+'"]').count()>0)}
+  if(file==='video-radovi.html'){for(const img of await p.locator('.ps-watch-photo img').all()){await img.scrollIntoViewIfNeeded();assert(await img.evaluate(async el=>{try{await el.decode();return el.naturalWidth>0}catch{return false}}),'video card image failed '+await img.getAttribute('src'))}await p.evaluate(()=>scrollTo(0,0));assert.equal(await p.locator('.ps-watch-card').count(),9);assert.equal(await p.locator('iframe').count(),0);for(const x of videos)assert(await p.locator('a[href="/'+x+'"]').count()>0)}
   if(['video-radovi.html','video-nice-road-400.html','parking-rampa-za-stambenu-zgradu.html','automatske-rampe.html'].includes(file)){await p.screenshot({path:__dirname+'/seo-'+file.replace('.html','')+'-'+width+'.png',fullPage:true,animations:'disabled'})}
  }
  assert.deepEqual(errs,[]);await ctx.close();console.log('PASS',width,pages.length,'pages, canonical, JSON-LD, alt, embeds and overflow');
