@@ -143,3 +143,32 @@
 - Cene su orijentacione početne cene; konačna ponuda zavisi od konkretnog pogona, dodatne opreme, stanja i dimenzija kapije, potrebnih elektroinstalacija i obima montažnih radova.
 - Vodič o cenama: https://pericsistemi.rs/koliko-kosta-motor-za-kapiju.html
 - Brza procena i upit za ponudu: https://pericsistemi.rs/brza-procena.html
+
+
+## Interaktivni tehnički alati
+- [Interaktivna dijagnostika kvarova – preliminarni servisni izveštaj, ne potvrđuje uzrok](https://pericsistemi.rs/dijagnostika-kapije.html)
+- [Kompatibilnost opreme – Wi-Fi moduli, fotoćelije i centrale](https://pericsistemi.rs/kompatibilnost-opreme.html)
+- [Digitalni projektant – preliminarni izbor motora i priprema mera](https://pericsistemi.rs/digitalni-projektant-kapije.html)
+- [Uporedni katalog motora i rampi](https://pericsistemi.rs/uporedi-motore-za-kapije.html)
+- [Kompatibilnost daljinaca – protokol i prijemnik](https://pericsistemi.rs/kompatibilnost-daljinaca.html)
+- [Fabričke A/B kote za krilne kapije](https://pericsistemi.rs/kalkulator-ab-kota.html)
+- [Biblioteka originalnih fabričkih uputstava](https://pericsistemi.rs/biblioteka-uputstava.html)
+
+## Praktični vodiči i pojedinačni video radovi
+- [Klizna kapija sa pogonom Nice Robo 600 (video)](https://pericsistemi.rs/video-nice-robo-600.html)
+- [Nice Road 400 – automatizacija klizne kapije (video)](https://pericsistemi.rs/video-nice-road-400.html)
+- [FAAC 740 – motor za kliznu kapiju (video)](https://pericsistemi.rs/video-faac-740.html)
+- [FAAC / Genius G-BAT – automatika dvokrilne kapije (video)](https://pericsistemi.rs/video-faac-g-bat.html)
+- [Nice TOO 3024 – montaža pogona krilne kapije (video)](https://pericsistemi.rs/video-nice-too-3024.html)
+- [Nice Robo 600 i BiDi-WiFi – upravljanje kapijom telefonom (video)](https://pericsistemi.rs/video-nice-robo-600-bidi.html)
+- [Nice Spido – automatizacija garažnih vrata (video)](https://pericsistemi.rs/video-nice-spido.html)
+- [Cardin ACEFAST – automatizacija klizne kapije (video)](https://pericsistemi.rs/video-cardin-acefast.html)
+- [Key Automation TURBO S – motor klizne kapije (video)](https://pericsistemi.rs/video-key-turbo-s.html)
+- [Parking rampa za stambenu zgradu](https://pericsistemi.rs/parking-rampa-za-stambenu-zgradu.html)
+- [Servis parking rampi](https://pericsistemi.rs/servis-parking-rampi.html)
+- [Klizna ili krilna kapija: šta izabrati?](https://pericsistemi.rs/klizna-ili-krilna-kapija.html)
+- [Zamena motora za kapiju](https://pericsistemi.rs/zamena-motora-za-kapiju.html)
+- [Fotografije rada na automatici kliznih kapija](https://pericsistemi.rs/radovi-automatika-klizne-kapije.html)
+
+## Napomena o tačnosti i cenama
+- Tehnički izvori su povezani uz modele u katalogu; verzija, kombinacije opreme i cene potvrđuju se individualno. Interaktivni alati ne upravljaju uređajima niti zamenjuju stručnu proveru. Video stranice prikazuju postojeće originalne Instagram zapise; datum ili transkript nisu utvrđeni.
