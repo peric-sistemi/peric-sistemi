@@ -1719,3 +1719,48 @@ footer img.footer-logo{width:90px;height:auto!important;max-height:90px;aspect-r
 .ps-tool-grid>a strong::after{content:" →";color:#bf4d00}
 #main-nav .ps-menu-panel{max-height:calc(100dvh - 126px);overflow:auto;overscroll-behavior:contain}
 @media(max-width:1050px){#main-nav .ps-menu-panel{max-height:none;overflow:visible}}
+
+/* Kontakt i planiranje ulaza */
+#kontakt .service-area-note h2,#kontakt .service-area-note strong{color:#fff!important}
+#kontakt .service-area-note a,#estimate-open{color:#ffb66e!important}
+#estimate-copy{width:100%;min-height:150px;padding:12px}
+#estimate-form [hidden]{display:none!important}
+#estimate-copy,#estimate-open{grid-column:1/-1}
+body a.ps-viber,body #kontakt a.ps-viber,body.ps-home .hero-buttons a.ps-viber,header a.ps-viber{display:inline-flex;justify-content:center;align-items:center;background:#6240a3!important;color:white!important;border:1px solid #6240a3!important;border-radius:8px;padding:11px 16px;min-height:44px;font-size:14px;font-weight:700;text-decoration:none}
+body a.ps-viber:hover{filter:brightness(.85)}
+.ps-mobile-chat{display:none}
+#main-nav .ps-more-panel a{white-space:normal}
+@media(max-width:1050px){.ps-mobile-chat{display:grid;gap:6px}nav#main-nav li .ps-mobile-chat a{text-align:center!important;color:white!important}nav#main-nav li .ps-mobile-chat .call-btn{color:#191919!important}}
+@media(min-width:1051px) and (max-width:1330px){header .ps-wordmark{display:none}header .container,nav#main-nav>ul{gap:9px}header .header-buttons a{padding:10px;font-size:13px}}
+.ps-work.container{max-width:1020px;margin:0 auto;padding:clamp(28px,5vw,68px) 0;line-height:1.65;scroll-margin-top:100px}
+.ps-work h1,.ps-work h2,.ps-work p{text-align:left;color:#202326;margin:0 0 16px}
+.ps-work h1{font-size:clamp(29px,4.3vw,52px);line-height:1.13;letter-spacing:-.03em}
+.ps-work h2{font-size:clamp(21px,3vw,28px);line-height:1.25}
+.ps-work a{color:#914000;text-decoration:underline}
+.ps-work .tag{display:inline-block;border-left:4px solid #f58220;padding-left:12px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.ps-work .ps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
+.ps-work article,.ps-work form{background:#fff;padding:clamp(16px,3vw,30px);border:1px solid #dddcd9;border-radius:14px}
+.ps-work article p:last-child{margin-bottom:0}
+.ps-work .wide{grid-column:1/-1}
+.ps-work label{display:block;font-weight:600;font-size:15px}
+.ps-work :is(input,select,textarea){display:block;box-sizing:border-box;width:100%;min-width:0;margin-top:6px;padding:12px;background:#fff;color:#191b1d;border:1px solid #939699;border-radius:7px;line-height:1.45;font-family:inherit;font-size:16px}
+.ps-work [hidden]{display:none!important}
+.ps-work button{background:#ff862a;color:#191b1d;border:none;border-radius:8px;padding:14px 18px;cursor:pointer;font:inherit;font-weight:700}
+.ps-work button:hover{filter:brightness(.93)}
+.ps-work button.alt,.ps-work .result{background:#1c2024;color:white}
+.ps-work .result :is(h2,p){color:white}
+.ps-work .result h2{color:#ffad63}
+.ps-work .result b{font-size:1.25em}
+.ps-work details{margin:18px 0}
+.ps-work summary{font-weight:bold;cursor:pointer}
+@media(max-width:720px){.ps-work .ps-grid{grid-template-columns:1fr}}
+@media print{
+ body.ps-plan{background:white!important}
+ .ps-plan> :not(main),.ps-plan button,.ps-plan .online,.ps-plan main>:not(.ps-work){display:none!important}
+ .ps-plan .ps-work.container{width:100%;padding:0;font:11pt/1.35 Arial,sans-serif}
+ .ps-plan .ps-work .ps-grid{display:block;margin:0}
+ .ps-plan .ps-work article{padding:9pt 0;border:none;break-inside:avoid}
+ .ps-plan .ps-work h1{font-size:20pt}
+ .ps-plan .ps-work h2{font-size:14pt}
+ .ps-plan .ps-work p{font:11pt/1.35 Arial,sans-serif;margin:0 0 6pt}
+}

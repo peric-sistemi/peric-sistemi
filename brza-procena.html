@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://pericsistemi.rs/brza-procena.html">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=20261220">
+<link rel="stylesheet" href="css/style.css?v=20261223b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -67,7 +67,7 @@
 <nav id="main-nav" aria-label="Glavna navigacija"><ul>
 <li><a href="/">Početna</a></li><li><a href="/usluge.html">Usluge</a></li><li><a href="/oprema.html">Oprema</a></li><li><a href="/vodici-za-automatiku-kapija.html">Vodiči</a></li><li><a href="/galerija.html">Radovi</a></li><li><a href="/gradovi-ugradnja-motora-za-kapije.html">Područje rada</a></li><li><a href="/o-nama.html">O nama</a></li><li><a href="/kontakt.html">Kontakt</a></li>
 </ul></nav>
-<div class="header-buttons"><a href="tel:+381655764215" class="call-btn">Pozovi</a><a href="https://wa.me/381655764215" target="_blank" rel="noopener" class="whatsapp-btn">WhatsApp</a></div>
+<div class="header-buttons"><a href="tel:+381655764215" class="call-btn">Pozovi</a><a href="https://wa.me/381655764215" target="_blank" rel="noopener" class="whatsapp-btn">WhatsApp</a><a class="ps-viber" href="viber://chat?number=%2B381655764215">Viber</a></div>
 </div>
 </header>
 <main>
@@ -76,7 +76,7 @@
 <nav class="breadcrumbs" aria-label="Putanja"><a href="/">Početna</a><span>›</span><span>Brza procena</span></nav>
 <p class="eyebrow">UPIT ZA PONUDU</p>
 <h1>Zatražite procenu automatike za kapiju</h1>
-<p class="lead">Unesite osnovne podatke o kapiji i lokaciji. Sajt će pripremiti poruku koju možete poslati direktno Perić Sistemi preko WhatsApp-a.</p>
+<p class="lead">Unesite osnovne podatke o kapiji i lokaciji. Sajt će pripremiti poruku koju možete poslati preko WhatsApp-a ili kopirati za Viber.</p>
 <p>Što su podaci precizniji, lakše je pripremiti početnu procenu. Ako ne znate masu ili tačne dimenzije, ostavite polje prazno. Posle slanja poruke možete dodati fotografije kapije, motora i postojeće centrale.</p><div class="cta-box"><h2>Ne znate koji motor ili rampu da izaberete?</h2><p>Koristite interaktivni kalkulator opreme za početni izbor modela Nice, FAAC, Cardin i Key Automation prema tipu sistema, dimenzijama i intenzitetu korišćenja.</p><a href="/kalkulator-opreme.html" class="call-btn">Otvori kalkulator opreme</a></div>
 <div class="estimate-layout">
 <form class="estimate-form" id="estimate-form">
@@ -125,13 +125,16 @@
 <textarea id="estimate-details" name="details" maxlength="700" placeholder="Za rampu navedite širinu prolaza, broj prolazaka dnevno, željeni brend FAAC/Nice i način upravljanja. Dodajte fotografiju ulaza u WhatsApp-u."></textarea>
 </div>
 <button type="submit">Pripremi WhatsApp upit</button>
+<button type="submit" value="viber" style="background:#6442a6;color:white">Pripremi Viber upit</button>
+<textarea id="estimate-copy" readonly hidden aria-label="Poruka za Viber"></textarea>
+<a hidden id="estimate-open" href="viber://chat?number=%2B381655764215">Otvori Viber i nalepi poruku →</a>
 <p class="estimate-status" id="estimate-status" role="status" aria-live="polite"></p>
 </form>
 <aside class="estimate-aside">
 <h2>Šta se dešava nakon slanja?</h2>
 <ul>
 <li>Podaci koje unesete ne čuvaju se na ovom sajtu.</li>
-<li>Otvoriće se WhatsApp sa pripremljenom porukom. Pre slanja možete da je pregledate i izmenite.</li>
+<li>Za Viber kopirajte pripremljen tekst i nalepite ga u razgovor. WhatsApp će se otvoriti sa pripremljenom porukom. Pre slanja možete da je pregledate i izmenite.</li>
 <li>Fotografije kapije, motora ili mesta za montažu možete dodati direktno u WhatsApp razgovoru.</li>
 <li>Tačan model i konačnu ponudu određujemo nakon provere kapije, mehanike, dimenzija i načina korišćenja.</li>
 </ul>
@@ -148,7 +151,7 @@
 <h2>Radije razgovarate telefonom?</h2>
 <p>Pozovite direktno ili pošaljite fotografije kapije putem WhatsApp-a.</p>
 <a href="tel:+381655764215" class="call-btn">Pozovi 065 576 4215</a>
-<a href="https://wa.me/381655764215" target="_blank" rel="noopener" class="whatsapp-btn">Otvori WhatsApp</a>
+<a href="https://wa.me/381655764215" target="_blank" rel="noopener" class="whatsapp-btn">Otvori WhatsApp</a> <a class="ps-viber" href="viber://chat?number=%2B381655764215">Viber</a>
 </div>
 </div>
 </section>
@@ -159,7 +162,7 @@
 <div><h3>Povezano</h3><p><a href="/oprema.html">Oprema</a></p><p><a href="/usluge.html">Usluge</a></p><p><a href="/gradovi-ugradnja-motora-za-kapije.html">Područje rada</a></p></div>
 </div><p style="text-align:center;margin:12px 0"><a href="/politika-privatnosti.html">Politika privatnosti</a></p><div class="copyright">© 2026 Perić Sistemi. Sva prava zadržana.</div></footer>
 <a href="https://wa.me/381655764215" class="floating-whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp – Perić Sistemi"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
-<script src="js/script.js?v=20261220"></script>
+<script src="js/script.js?v=20261223b"></script>
 <script>
 document.getElementById("estimate-form").addEventListener("submit", function(event) {
   event.preventDefault();
@@ -175,6 +178,19 @@ document.getElementById("estimate-form").addEventListener("submit", function(eve
     "Dodatni opis: " + (value("estimate-details") || "Nema dodatnog opisa"),
     "Fotografije kapije i postojeće opreme mogu poslati u razgovoru."
   ];
+  const copy = document.getElementById('estimate-copy');
+  const chat = document.getElementById('estimate-open');
+  copy.hidden = chat.hidden = event.submitter?.value !== 'viber';
+  if (!copy.hidden) {
+    copy.value = lines.join("\n");
+    copy.select();
+    const status = document.getElementById('estimate-status');
+    status.textContent = 'Kopirajte tekst, otvorite Viber i nalepite ga u razgovor.';
+    navigator.clipboard?.writeText(copy.value).then(() => {
+      if (!copy.hidden) status.textContent = 'Tekst je kopiran. Otvorite Viber, nalepite poruku i pošaljite je.';
+    }).catch(()=>{});
+    return;
+  }
   const url = "https://wa.me/381655764215?text=" + encodeURIComponent(lines.join("\n"));
   document.getElementById("estimate-status").textContent = "Otvara se WhatsApp sa pripremljenim podacima. Pregledajte poruku i sami je pošaljite.";
   window.open(url, "_blank", "noopener,noreferrer");

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="sr-Latn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Kalkulator opterećenja vetrom za krilne kapije | Perić Sistemi</title><meta name="description" content="Unesite širinu, visinu i ispunu jednog krila. Uporedite efekat vetra i proverite kada razmotriti jači pogon i električnu bravu."><meta name="robots" content="index,follow"><link rel="stylesheet" href="css/style.css?v=20261223b"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"><link rel="canonical" href="https://pericsistemi.rs/kalkulator-vetra-za-krilne-kapije.html"><meta property="og:url" content="https://pericsistemi.rs/kalkulator-vetra-za-krilne-kapije.html"><meta property="og:title" content="Kalkulator opterećenja vetrom za krilne kapije"><meta property="og:description" content="Unesite širinu, visinu i ispunu jednog krila. Uporedite efekat vetra i proverite kada razmotriti jači pogon i električnu bravu."><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head><body class="ps-wind"><header>
+<div class="container">
+<a href="/" class="logo" aria-label="Perić Sistemi – početna"><img src="/images/logo.webp" alt="Perić Sistemi – automatika za kapije i elektroinstalacije" width="220" height="70"></a>
+<button class="nav-toggle" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+<nav id="main-nav" aria-label="Glavna navigacija">
+<ul>
+<li><a href="/">Početna</a></li><li><a href="/usluge.html">Usluge</a></li><li><a href="/oprema.html">Oprema</a></li><li><a href="/vodici-za-automatiku-kapija.html">Vodiči</a></li><li><a href="/galerija.html">Radovi</a></li><li><a href="/gradovi-ugradnja-motora-za-kapije.html">Područje rada</a></li><li><a href="/o-nama.html">O nama</a></li><li><a href="/kontakt.html">Kontakt</a></li>
+</ul></nav>
+<div class="header-buttons"><a href="tel:+381655764215" class="call-btn" aria-label="Pozovite Perić Sistemi">Pozovi</a><a href="https://wa.me/381655764215" target="_blank" rel="noopener" class="whatsapp-btn" aria-label="Pošaljite WhatsApp poruku">WhatsApp</a><a class="ps-viber" href="viber://chat?number=%2B381655764215">Viber</a></div>
+</div>
+</header><main><div class="container ps-work">
+<p class="tag">Krilne kapije · Procena pre montaže</p>
+<h1>Koliko vetar opterećuje kapiju?</h1>
+<p>Unesite mere <strong>jednog krila</strong>. Za otvor od 4 m sa dva jednaka krila upišite približno 2 m. Ako se krila razlikuju, proverite svako posebno.</p>
+<div class="ps-grid">
+<form id="wind" style="margin:0">
+<label>Tip ispune<select name="fill"><option value="0.3">Rešetkasta (30%)</option><option value="0.6">Delimično zatvorena (60%)</option><option value="1" selected>Puna (lim, panel, drvo)</option></select></label><br>
+<label>Širina krila (m)<input name="span" type="number" min="0.3" max="15" step="0.01" value="2" required inputmode="decimal"></label><br>
+<label>Visina krila (m)<input name="heightM" type="number" min="0.3" max="8" step="0.01" value="1.6" required inputmode="decimal"></label><br>
+<label>Izloženost · primer udara<select name="speed"><option value="10">Zaklonjeno · 36 km/h</option><option value="15" selected>Umereno · 54 km/h</option><option value="25">Otvoren teren · 90 km/h</option></select></label><br>
+<button>Izračunaj opterećenje</button></form>
+<article class="result" aria-live="polite" aria-atomic="true" id="wind-output"><p>Za proračun uključite JavaScript.</p></article></div>
+<p><strong>Važno za izbor pogona</strong> · Prikazani moment deluje oko šarki. Ne poredi se direktno sa silom klipa ili momentom motora. Brava drži zatvoreno krilo i ne rasterećuje pogon tokom kretanja. Ne povećavajte silu centrale da biste savladali vetar.</p>
+<details><summary>Kako se računa i šta znače rezultati?</summary>
+<p>Primer za ravnomeran vetar upravan na krilo koristi silu F = 0,5 × 1,225 × v² × 1,2 × A i moment M = F × širina / 2. Brzina v je u m/s, gustina vazduha u kg/m³, a A je širina puta visina puta procenjeni zatvoreni deo ispune. Koeficijent otpora 1,2 i procenti ispune su ilustrativni.</p>
+<p>Brzine su primeri za poređenje. Stvarni udari mogu biti veći. Dvostruka brzina daje četiri puta veće opterećenje. Oblik profila, vrtlozi i položaj krila menjaju rezultat. Ovaj alat ne određuje dozvoljenu brzinu vetra niti zamenjuje statički proračun ili proveru fabričkih ograničenja.</p>
+<p>Jaču klasu predlažemo za proveru kod pune ispune, otvorenog terena, širine od 2,5 m ili zatvorene površine od 2 m². To su orijentacioni kriterijumi ovog alata. Za bravu je merodavno uputstvo odabranog modela.</p></details>
+<p><a href="/kalkulator-ab-kota.html">Proverite A/B kote</a> · <a href="/priprema-temelja-i-kablova.html">Pripremite instalaciju</a> · <a href="/kontakt.html#upit">Zatražite proveru pogona</a></p>
+<script>
+(()=>{
+ const form=document.getElementById('wind'), result=document.getElementById('wind-output');
+ function calculate(){
+  if(!form.checkValidity()){result.textContent='Proverite mere krila. Širina je od 0,30 do 15 m, a visina od 0,30 do 8 m. Unesite najviše dve decimale.';return}
+  const data=new FormData(form), w=+data.get('span'), h=+data.get('heightM'), fill=+data.get('fill'), v=+data.get('speed');
+  const area=w*h*fill, force=.5*1.225*v*v*1.2*area, high=fill===1||v===25||w>=2.5||area>=2;
+  const fmt=n=>n.toLocaleString('sr-Latn-RS',{maximumFractionDigits:2});
+  result.innerHTML='<h2>'+ (fill===1?'Izražen efekat jedra':fill>.3?'Delimičan efekat jedra':'I rešetka prima udare vetra')+'</h2>'+
+    '<p>Procenjena zatvorena površina · '+fmt(area)+' m²</p><p><b>≈ '+fmt(force)+' N</b> sile vetra<br><b>≈ '+fmt(force*w/2)+' N·m</b> oko šarki</p>'+
+    '<p><strong>Pogon</strong> · '+(high?'Razmotrite jaču klasu i proverite dozvoljenu površinu krila na vetru. Ako prelazi ograničenje, razmotrite propusniju ispunu.':'Proverite standardnu klasu prema masi, širini, geometriji i tabeli proizvođača za vetar.')+'</p>'+
+    '<p><strong>Električna brava</strong> · '+(high?'Preporučujemo da predvidite vod i proverite ugradnju kompatibilne brave.':'Samo na osnovu ovog scenarija nema jasnog razloga za dodatnu bravu.')+' Ako je proizvođač zahteva, obavezna je.</p>';
+ }
+ form.addEventListener('submit',e=>{e.preventDefault();calculate();result.setAttribute('tabindex','-1');result.focus()});
+ form.addEventListener('input',calculate);calculate();
+})();
+</script></div></main><footer><div class="container footer"><div><img src="images/logo.webp" class="footer-logo" alt="PERIĆ SISTEMI"><p><strong>PERIĆ SISTEMI</strong><br>Automatika za kapije<br>Elektroinstalacije</p><p class="footer-legal">Miloš Perić PR Nespecijalizovana trgovina na veliko Perić sistemi Kostolac<br>PIB: 115962608 · MB: 68783291</p></div><div><h3>Kontakt</h3><p>065 576 4215</p><p><a href="mailto:info@pericsistemi.rs">info@pericsistemi.rs</a></p><p><a href="https://www.instagram.com/peric.sistemi/" target="_blank" rel="noopener noreferrer">Instagram: @peric.sistemi</a></p><p><a href="https://www.facebook.com/profile.php?id=61575415437931" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook" aria-hidden="true"></i> Facebook: Perić Sistemi</a></p><p><a href="https://www.linkedin.com/in/milos-peric/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn: Miloš Perić</a></p></div><div><h3>Brendovi</h3><p>Nice</p><p>FAAC</p><p>Cardin</p><p>Key Automation</p></div></div><div class="copyright">© 2026 Perić Sistemi. Sva prava zadržana.</div><p style="text-align:center;margin:12px 0"><a href="politika-privatnosti.html">Politika privatnosti</a></p></footer><script src="js/script.js?v=20261223b"></script></body></html>

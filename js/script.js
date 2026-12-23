@@ -21,6 +21,14 @@
   }
 
   const navToggle = document.querySelector(".nav-toggle");
+  const actions = header?.querySelector('.header-buttons');
+  if (actions && !actions.querySelector('.ps-viber')) {
+    const chat = document.createElement('a');
+    chat.href = 'viber://chat?number=%2B381655764215';
+    chat.textContent = 'Viber';
+    chat.className = 'ps-viber';
+    actions.append(chat);
+  }
   const mainNav = document.querySelector("#main-nav");
   // Keep the quote-request path visible on desktop and mobile navigation.
   const estimatePath = "/brza-procena.html";
@@ -171,6 +179,20 @@
         const panel = document.createElement('div');
         panel.className = 'ps-more-panel';
         items.forEach(item => { panel.append(item.querySelector('a')); item.remove(); });
+        for (const [href,label] of [
+          ['/priprema-temelja-i-kablova.html','Temelji i kablovi'],
+          ['/kalkulator-vetra-za-krilne-kapije.html','Kalkulator vetra']
+        ]) {
+          const link = document.createElement('a');
+          link.href = href;
+          link.textContent = label;
+          panel.append(link);
+        }
+        if (actions) {
+          const mobile = actions.cloneNode(true);
+          mobile.className = 'ps-mobile-chat';
+          panel.append(mobile);
+        }
         details.append(summary, panel); li.append(details); list.append(li);
         document.addEventListener('click', e => { if (!li.contains(e.target)) details.open = false; });
         details.addEventListener('keydown', e => { if (e.key === 'Escape') { details.open = false; summary.focus(); } });
