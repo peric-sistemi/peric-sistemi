@@ -14,7 +14,7 @@ for(const width of [390,1440]){
  p.on('pageerror',e=>errs.push(e.message));
  await p.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:8793')?r.continue():r.abort());
  for(const file of pages){
-  await p.goto('http://127.0.0.1:8793/'+file,{waitUntil:'load'});assert.equal(await p.locator('h1').count(),1,file+' h1');
+  await p.goto('http://127.0.0.1:8793/'+(file==='index.html'?'':file),{waitUntil:'load'});assert.equal(await p.locator('h1').count(),1,file+' h1');
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),file+' overflow '+width);
   assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://pericsistemi.rs/'+(file==='index.html'?'':file));
   const structured=await p.locator('script[type="application/ld+json"]').allTextContents();structured.forEach(JSON.parse);
