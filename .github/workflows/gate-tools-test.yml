@@ -8,6 +8,12 @@ on:
       - 'js/gate-tools*.js'
       - 'js/equipment-catalog.js'
       - 'css/gate-tools.css'
+      - 'css/seo-growth.css'
+      - 'tests/seo-growth-browser.cjs'
+      - 'video-*.html'
+      - 'automatske-rampe.html'
+      - 'js/market-guide.js'
+      - 'js/script.js'
       - 'tests/gate-tools-*.cjs'
       - '.github/workflows/gate-tools-test.yml'
   workflow_dispatch:
@@ -26,6 +32,7 @@ jobs:
       - run: npm install --no-save --ignore-scripts playwright@1.62.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/gate-tools-browser.cjs
+      - run: node tests/seo-growth-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

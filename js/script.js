@@ -436,6 +436,11 @@ document.querySelectorAll('img.product-photo, .ps-visual-product img').forEach(i
   const track = name => {
     if (state === "yes" && started) window.gtag("event", name, pageFields);
   };
+  // Fixed result events only. Never accept user-supplied values, photo data or message text.
+  const toolEvents = new Set(["diagnosis_completed","compatibility_checked","project_created","ramp_quote_prepared"]);
+  window.addEventListener("ps-tool-result", e => {
+    if (toolEvents.has(e.detail)) track(e.detail);
+  });
   const start = () => {
     if (started || state !== "yes") return;
     started = true;
