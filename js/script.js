@@ -577,7 +577,6 @@ document.querySelectorAll('img.product-photo, .ps-visual-product img').forEach(i
 })();
 
 // Perić Sistemi AI savetnik
-if(location.hash==='#provera-savetnika'){
 ;(()=>{
 if(document.querySelector('#ps-savetnik'))return
 const api='https://peric-savetnik.milosperic93.workers.dev/chat'
@@ -620,14 +619,12 @@ async function send(t){
  if(!r.ok)throw Error(String(r.status))
  const a=await r.json();if(id!==run)return
  pending.remove();say(a.odgovor);history.push(t,a.odgovor)
- if(a.sazetak){say('Za upit — '+a.sazetak);contact(a.sazetak)}
+ if(a.sazetak && (history.length>2||t.length>24)){say('Za upit — '+a.sazetak);contact(a.sazetak)}
  if(history.length>=22){form.hidden=true;say('Za nastavak otvorite WhatsApp ili počnite ispočetka.');contact(a.sazetak||'')}
- }catch(err){if(id===run){pending.remove();say('Veza nije dostupna. Pokušajte ponovo za minut ili nam pišite.');input.value=t;contact('')}}
+ }catch(err){if(id===run){pending.remove();say(err.message==='429'?'Previše poruka u jednom minutu. Sačekajte minut pa pokušajte ponovo.':'Veza nije dostupna. Pokušajte ponovo za minut ili nam pišite.');input.value=t;contact('')}}
  finally{if(id===run){busy=false;input.disabled=false}}
 }
 form.onsubmit=e=>{e.preventDefault();send(input.value.trim())}
 function toggle(open){$('article').hidden=!open;$('#start').hidden=open;$('#start').setAttribute('aria-expanded',String(open));$(open?'#close':'#start').focus()}
 $('#start').onclick=()=>toggle(true);$('#close').onclick=()=>toggle(false);$('#new').onclick=reset;root.onkeydown=e=>{if(e.key==='Escape')toggle(false)};reset()
 })()
-
-}
