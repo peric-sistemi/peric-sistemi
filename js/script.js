@@ -575,3 +575,59 @@ document.querySelectorAll('img.product-photo, .ps-visual-product img').forEach(i
     }
   });
 })();
+
+// Perić Sistemi AI savetnik
+if(location.hash==='#provera-savetnika'){
+;(()=>{
+if(document.querySelector('#ps-savetnik'))return
+const api='https://peric-savetnik.milosperic93.workers.dev/chat'
+const host=document.createElement('div')
+host.id='ps-savetnik'
+document.body.append(host)
+const root=host.attachShadow({mode:'open'})
+root.innerHTML=`<style>
+*{box-sizing:border-box;font:inherit}section{position:fixed;bottom:max(19px,env(safe-area-inset-bottom));left:16px;z-index:9990;font:15px/1.45 system-ui;color:#202127;text-align:left}
+button,a,input{border:0;border-radius:14px;padding:10px 13px;color:#181818;background:#ff8525;font-weight:650;cursor:pointer;text-decoration:none}
+#start{border-radius:28px;box-shadow:0 4px 20px #0003;padding:13px 18px}
+article{width:min(386px,calc(100vw - 32px));height:min(595px,calc(100dvh - 42px));background:#f5f5f4;border-radius:21px;box-shadow:0 8px 48px #0004;overflow:hidden;display:flex;flex-direction:column;border:1px solid #ddd}
+[hidden]{display:none!important}header,form,nav{display:flex;align-items:center;gap:7px;padding:12px;background:white;flex-wrap:wrap}
+header{background:#191a1c;color:white}strong{font-weight:750;flex:1}small{display:block;font-size:12px;color:#ffad69}header button{background:#303236;color:white;padding:8px}
+main{flex:1;overflow:auto;padding:14px;overscroll-behavior:contain}p{background:white;border-radius:14px 14px 14px 3px;padding:11px 13px;margin:0 0 10px;max-width:93%;white-space:pre-line;overflow-wrap:anywhere}
+.me{margin-left:auto;background:#ffe1c7;border-radius:14px 14px 3px 14px;width:fit-content}
+nav{background:transparent;padding:0 12px 10px}nav button{border:1px solid #e47b25;background:white;font-size:14px}input{flex:1;min-width:0;background:#f3f4f5;font-weight:400;cursor:text;font-size:16px}
+a{display:block;background:#174e39;color:white;text-align:center;margin-top:6px}footer{font-size:12px;padding:8px 13px;background:white;color:#51535a}
+</style><section><button id="start" aria-expanded="false">💬 Pitajte savetnika</button><article hidden aria-label="Savetnik za automatiku"><header><strong>Perić Sistemi<small></small></strong><button id="new">Ispočetka</button><button id="close" aria-label="Zatvori">✕</button></header><main role="log" aria-live="polite"></main><nav></nav><form><input aria-label="Vaš odgovor" maxlength="600" autocomplete="off" required><button>Pošalji</button></form><footer></footer></article></section>`
+const $=s=>root.querySelector(s),log=$('main'),input=$('input'),form=$('form'),nav=$('nav')
+let history,values,questions,run=0,busy
+function say(t,user=false){const p=document.createElement('p');p.textContent=t;if(user)p.className='me';log.append(p);log.scrollTop=log.scrollHeight}
+function choices(list){nav.replaceChildren();for(const t of list){const b=document.createElement('button');b.textContent=t;b.onclick=()=>send(t);nav.append(b)}}
+function contact(t){log.querySelector('a')?.remove();const a=document.createElement('a');a.href='https://wa.me/381655764215?text='+encodeURIComponent('Pozdrav, želim procenu za automatiku. '+t.slice(0,850));a.target='_blank';a.rel='noopener noreferrer';a.textContent='Pregledaj upit u WhatsApp-u ↗';log.append(a);log.scrollTop=log.scrollHeight}
+function reset(){
+ run++;history=[];values=[];questions=[];busy=false;input.value='';input.disabled=false;form.hidden=false;log.replaceChildren()
+ $('small').textContent=api?'AI savetnik • OpenAI':'Demo • vođeni razgovor'
+ $('footer').textContent=api?'Poruke obrađuju Cloudflare i OpenAI. Bez ličnih podataka. AI može pogrešiti. Izbor potvrđuje monter.':'Bez AI veze. Odgovori ostaju u ovom prozoru dok ne otvorite WhatsApp.'
+ say('Dobar dan! Za koji ulaz birate automatiku?'+(api?' Možete i odmah opisati kapiju.':' Izaberite jednu od tri opcije.'))
+ choices(['Klizna kapija','Dvokrilna kapija','Parking rampa']);form.hidden=!api;input.placeholder='Opišite ulaz…'
+}
+async function send(t){
+ if(!t||busy)return
+ 
+ const id=run;busy=true;choices([]);input.value='';input.disabled=true;say(t,true);say('Pišem odgovor…');const pending=log.lastChild
+ try{
+ const data=[...history,t]
+ const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(25000)})
+ if(id!==run)return
+ if(!r.ok)throw Error(String(r.status))
+ const a=await r.json();if(id!==run)return
+ pending.remove();say(a.odgovor);history.push(t,a.odgovor)
+ if(a.sazetak){say('Za upit — '+a.sazetak);contact(a.sazetak)}
+ if(history.length>=22){form.hidden=true;say('Za nastavak otvorite WhatsApp ili počnite ispočetka.');contact(a.sazetak||'')}
+ }catch(err){if(id===run){pending.remove();say('Veza nije dostupna. Pokušajte ponovo za minut ili nam pišite.');input.value=t;contact('')}}
+ finally{if(id===run){busy=false;input.disabled=false}}
+}
+form.onsubmit=e=>{e.preventDefault();send(input.value.trim())}
+function toggle(open){$('article').hidden=!open;$('#start').hidden=open;$('#start').setAttribute('aria-expanded',String(open));$(open?'#close':'#start').focus()}
+$('#start').onclick=()=>toggle(true);$('#close').onclick=()=>toggle(false);$('#new').onclick=reset;root.onkeydown=e=>{if(e.key==='Escape')toggle(false)};reset()
+})()
+
+}
