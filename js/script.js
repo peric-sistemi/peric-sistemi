@@ -603,77 +603,139 @@ function choices(list){nav.replaceChildren();for(const t of list){const b=docume
 function contact(t){log.querySelector('.quote')?.remove();const a=document.createElement('a');a.className='quote';a.href='https://wa.me/381655764215?text='+encodeURIComponent('Pozdrav! '+t.slice(0,850));a.target='_blank';a.rel='noopener noreferrer';a.textContent='Zatražite ponudu preko WhatsApp-a ↗';log.append(a);log.scrollTop=log.scrollHeight}
 function reset(){
  run++;history=[];values=[];questions=[];busy=false;input.value='';input.disabled=false;form.hidden=false;log.replaceChildren()
- $('small').textContent=api?'AI savetnik • OpenAI':'Demo • vođeni razgovor'
+ $('small').textContent=api?'AI savetnik • katalog + OpenAI':'Demo • vođeni razgovor'
  $('footer').textContent=api?'Poruke obrađuju Cloudflare i OpenAI. Bez ličnih podataka. AI može pogrešiti. Izbor potvrđuje monter.':'Bez AI veze. Odgovori ostaju u ovom prozoru dok ne otvorite WhatsApp.'
  say('Dobar dan! Za koji ulaz birate automatiku?'+(api?' Možete i odmah opisati kapiju.':' Izaberite jednu od tri opcije.'))
- choices(['Klizna kapija','Dvokrilna kapija','Parking rampa']);form.hidden=!api;input.placeholder='Opišite ulaz…'
+ choices(['Klizna kapija','Dvokrilna kapija','Parking rampa','Garažna vrata']);form.hidden=!api;input.placeholder='Opišite ulaz…'
 }
 
-function advise(a,data){
- const msgs=data.filter((_,i)=>i%2===0).map(x=>x.toLowerCase().replace(/(\d),(\d)/g,'$1.$2'))
- const all=msgs.join(' '),last=msgs.at(-1)
- const want=/wi[\s‑–-]*fi|вај[\s-]*фај|ви[\s-]*фи|bidi|telefonom|preko telefona|телефоном|преко телефона|aplikacij|апликациј|mobiln|мобилн/i
- const decline=/\b(?:bez|ne treba(?: mi)?|ne zelim|ne želim)\s+(?:wi|bidi)|без\s+(?:ви|вај|wi)/i
- const wifi=msgs.reduce((v,x)=>decline.test(x)?false:want.test(x)||v,false)
- const slide=a.tip==='klizna'||(/klizn|клизн/.test(all)&&!/kriln|крилн|ramp|рамп/.test(all))
- const fallback=/whats|pošaljite fotograf|пошаљите фотограф|proveru režima/i.test(a.odgovor)
- const measured=re=>Number([...all.matchAll(re)].at(-1)?.[1])||0
- const mass=measured(/(\d+(?:\.\d+)?)\s*(?:kg|кг|kilogram[a]?|килограма|kila|кила)(?!\p{L})/gu)||+a.masa
- const length=+a.duzina||measured(/(\d+(?:\.\d+)?)\s*(?:m|metra|metara|м|метра|метара)(?!\p{L})/gu)||+a.prolaz
- const risk=a.rizik||/zapinje|zaglavlj|teško (?:ide|klizi)|запиње|заглављ|тешко иде|industrij|индустриј|интензив|intenziv/.test(all)
- const already=data.some((v,i)=>i%2&&v.includes('Nice Road 400'))
- const more=/cen[aeu]|košta|kosta|цен[ауе]|кошта|garanc|гаранц|montaž|монтаж|alternativ|umesto|zamena|servis|сервис|kvar|квар|ne radi|не ради/i.test(last)
- const summary=(a.sazetak||'').trim()
- const rate=(+a.dan>0?' '+a.dan+' dnevno.':'')+(+a.sat>0?' Do '+a.sat+' u najprometnijem satu.':'')
- const road=slide&&mass>0&&mass<=320&&length>0&&length<=6&&(+a.prolaz||0)<=6&&!risk&&(+a.sat||0)<=8&&(+a.dan||0)<=50&&!/faac|cardin|robus|robo\s*600|key automation|bft|имам мотор|imam motor|postojeći motor/.test(all)
- if(road&&(!more||(!already&&wifi&&!/servis|kvar|ne radi|замена|сервис|квар|не ради|zamena/.test(last)))&&(!already||want.test(last)||fallback||a.model||decline.test(last))){
-   const combo='Nice Road 400'+(wifi?' + Nice BiDi-WiFi':'')
-   a.odgovor='Za kliznu kapiju od '+length+' m i '+mass+' kg predlažem Nice Road 400 ako se kapija lako pomera i koristi za kućni ulaz. Motor je predviđen za kapije do 400 kg, pa imate rezervu u nosivosti.'
-   if(wifi)a.odgovor+='\n\nZa otvaranje telefonom predlažem dodatni modul Nice BiDi-WiFi. Pre ponude proveravamo da li centrala podržava BusT4 i da li je potreban adapter.'
-   a.odgovor+='\n\n'+(!(+a.dan>0)?'Koliko puta dnevno otvarate kapiju?':!(+a.sat>0)?'Koliko otvaranja imate u najprometnijem satu?':'Ako vam odgovara predlog, ispod možete pregledati upit za ponudu.')
-   a.sazetak='Molim ponudu za '+combo+' za kliznu kapiju od '+length+' m i '+mass+' kg.'+(wifi?' Želim upravljanje telefonom i proveru kompatibilnosti centrale.':'')+rate
-   if(summary&&!/robus|rbs|faac|cardin|b614|predlog|preporuč/i.test(summary)&&summary.length<350&&/lokacija|mesto|grad|локација|место|град/i.test(summary))a.sazetak+=' '+summary
-   return {road:true,wifi}
+function PSRecommend(history) {
+ const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[а-яђјљњћџ]/g,c=>({'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ж':'z','з':'z','и':'i','ј':'j','к':'k','л':'l','љ':'lj','м':'m','н':'n','њ':'nj','о':'o','п':'p','р':'r','с':'s','т':'t','ћ':'c','у':'u','ф':'f','х':'h','ц':'c','ч':'c','џ':'dz','ш':'s','ђ':'dj'})[c]||c).replace(/(\d),(\d)/g,'$1.$2');
+ const val=(s,re)=>{const m=s.match(re);return m?Number(m[1]):undefined};
+ const number='(\\d+(?:\\.\\d+)?)',unit='\\s*(?:m\\b|metara\\b|metra\\b|metar\\b)', kg='\\s*(?:kg\\b|kilograma\\b|kilogram\\b|kila\\b)';
+ const field=(s,pattern,u)=>val(s,new RegExp('(?:'+pattern+')[^\\d.;!?]{0,28}'+number+u))??val(s,new RegExp(number+u+'[^\\d.;!?]{0,15}(?:'+pattern+')'));
+ let d={},messages=history.filter((_,i)=>i%2===0).map(norm);
+ for(let i=0;i<messages.length;i++){
+   let s=messages[i], prev=norm(history[2*i-1]||'');
+   let kind=/garaz|sekcion|segmentn|podizn/.test(s)?'garage':/ramp|barijer/.test(s)?'barrier':/klizn/.test(s)?'sliding':/kriln|dvokril|jednokril/.test(s)?'swing':null;
+   if(kind&&d.kind&&kind!==d.kind)d={}; if(kind)d.kind=kind;
+   if(/(?:bez|ne zelim|ne treba(?: mi)?)\s+(?:wi[\s-]*fi|telefon|bidi)/.test(s))d.wifi=false;else if(/wi[\s-]*fi|bidi|telefonom|preko telefona|aplikacij|mobiln/.test(s))d.wifi=true;
+   if(/zapin|zaglavlj|tesko (?:ide|klizi|se pomera)|ne ide lako|tesko se krece/.test(s))d.risk=true;else if(/lako (?:ide|klizi|se pomera|se krece)|ide lako|bez otpora|ne zapinje/.test(s))d.risk=false;
+   if(/industrij|intenziv|fabrika|prometan|zajednicki|stamben[a-z]* zgrad/.test(s))d.intense=true;
+   if(/trofaz|3 faze|400\s*v/.test(s))d.phase=true;
+   if(/sirok[a-z]* stub|dubok[a-z]* stub|zglobn/.test(s))d.art=true;
+   if(/pun[a-z]* (?:lim|ispun|kapij)|jak vetar|izlozen[a-z]* vetru/.test(s))d.wind=true;
+   const day=val(s,/(\d+(?:\.\d+)?)\s*(?:puta|ciklusa|otvaranja|vozila|automobila)?\s*(?:na dan|dnevno|u toku dana)/), hour=val(s,/(\d+(?:\.\d+)?)\s*(?:puta|ciklusa|otvaranja|vozila|automobila)?\s*(?:na sat|po satu|u satu|\/h|na cas|u najprometnijem satu)/);
+   if(day!==undefined)d.day=day;if(hour!==undefined)d.hour=hour;
+   const dimensions=s.match(/(\d+(?:\.\d+)?)\s*m?\s*[x×]\s*(\d+(?:\.\d+)?)\s*m\b/); if(dimensions&&d.kind==='garage'){d.width=+dimensions[1];d.height=+dimensions[2]}
+   const w=field(s,'sirina(?: prolaza| otvora)?|prolaz|otvor',unit), l=field(s,'duzina(?: krila)?|dugack[a-z]*|dug[a-z]*|krilo',unit);
+   const generic=val(s,new RegExp(number+unit)), mass=val(s,new RegExp(number+kg));
+   if(w!==undefined)d.width=w;if(l!==undefined)d.length=l;
+   if(generic!==undefined&&w===undefined&&l===undefined&&!dimensions){
+      if(/sirina|prolaz|otvor/.test(prev)&&! /duzina krila|dugacko krilo/.test(prev))d.width=generic;
+      else d.length=generic;
+   }
+   if(mass!==undefined){d.mass=mass;d.massTotal=/ukupno|oba krila|cela kapija/.test(s);if(/po krilu|svako krilo|jedno krilo/.test(s))d.massTotal=false}
+   if(/dvokril|dva krila|2 krila/.test(s))d.leaves=2;else if(/jednokril|jedno krilo/.test(s))d.leaves=1;
+   if(/(?:po krilu|svako krilo|jedno krilo)/.test(s)&&generic!==undefined&&!dimensions)d.length=generic;
+   if(/sekcion|segmentn|sekcij/.test(s))d.door='sekciona';else if(/rolo/.test(s))d.door='rolo';else if(/kip|podizn/.test(s))d.door='kip';
+   if(/cena|koliko kosta|ponud|upit/.test(s))d.quote=true;
  }
- if(already&&road&&more&&/ponud|upit|cen|košta|kosta|цен|понуд|упит/.test(last)){
-   a.sazetak='Molim ponudu za Nice Road 400'+(wifi?' + Nice BiDi-WiFi uz proveru kompatibilnosti':'')+', klizna kapija '+length+' m, '+mass+' kg.'+rate
-   a.odgovor='Za '+(wifi?'Nice Road 400 sa modulom BiDi-WiFi':'Nice Road 400')+' cenu potvrđujemo nakon provere opreme i uslova ugradnje. U kom mestu je kapija?'
-   return {road:true,wifi}
+ const last=messages.at(-1)||'', all=messages.join(' ');
+ if(!d.kind)return null;
+ if(/ne radi|pokvar|kvar|servis|gresk|treperi|povez|spajanj|most|reset|programir|memorisan|imam motor|postojec[a-z]* motor|daljinac ne/.test(last))return null;
+ if(/^(?:hvala|super|odlicno|cao|pozdrav|ok|vazi)[.! ]*$/.test(last))return null;
+ if(/\b(?:kako|zasto|sta je|razlika|koliko kosta|cena|garancija|alternativa)\b/.test(last)&&!/(?:\d\s*(?:kg|m\b)|wi[\s-]*fi|preporuc)/.test(last))return null;
+ const links=[], add=(name,path)=>{links.push([name,path]);return name};
+ const result=(odgovor,ready=false)=>({odgovor,links,ready,sazetak:ready?'Zanima me '+links.map(x=>x[0]).join(' / ')+'. '+[d.kind==='sliding'?'Klizna kapija':d.kind==='swing'?'Krilna kapija':d.kind==='barrier'?'Parking rampa':'Garažna vrata',d.length&&d.length+' m',d.width&&'prolaz '+d.width+' m',d.mass&&d.mass+' kg',d.day&&d.day+' ciklusa/dan',d.hour&&d.hour+' ciklusa/h',d.wifi&&'Wi-Fi upravljanje'].filter(Boolean).join(', '):''});
+ const end=' Ovo je preliminarni izbor, ne potvrda ugradnje. Monter proverava mehaniku, sile i bezbednosnu opremu.';
+ if(d.kind==='sliding'){
+   const m=d.mass,L=d.length||d.width, high=d.intense||d.hour>8||d.day>50;
+   if(d.length&&d.width&&d.length<d.width)return result('Podaci se ne slažu: krilo '+d.length+' m ne može potpuno zatvoriti prolaz od '+d.width+' m. Proverite ukupnu dužinu pokretnog krila i širinu prolaza.'+(m>=400&&m<=600?' Za tu masu preliminarni kandidati su Nice Robo 600, Nice Robus RBS800 ili FAAC 741 C, ali tek posle potvrde mera i ciklusa.':' Nemojte još kupovati motor.'));
+   if(d.risk)return result('Kapija se teško kreće. Najpre otklonite mehanički otpor i proverite vođice/točkiće. Jači motor nije rešenje za zaglavljivanje. Kada se slobodno kreće, biramo motor prema masi, dužini i radnom režimu.');
+   if(!m||!L)return result(!m?'Kolika je približna masa klizne kapije u kg (ili materijal i ispuna)?':'Kolika je ukupna dužina pokretnog krila u metrima?');
+   if(m>3500||L>42)return result('U katalogu nemamo potvrđen pogon za ovu kombinaciju mase i dužine. Potreban je poseban industrijski proračun.');
+   let p,a, note='',wifi='';
+   if(m<=320&&L<=6&&!high){p=add('Nice Road 400','nice-road-400.html');a=add('Nice Robus RBS400','nice-robus-rbs400.html');note='Road 400 je deklarisan do 400 kg; Robus RBS400 je alternativa za zahtevnije upravljanje.';if(d.wifi){add('Nice BiDi-WiFi','proizvod-nice-bidi-wifi.html');wifi=' Za Road 400 predlažem Nice BiDi-WiFi samo uz potvrdu kompatibilne BusT4/IBT4N centrale; sigurnija alternativa je RBS400 sa BiDi-WiFi.'}}
+   else if(m<=480&&L<=8&&!high){p=add(d.wifi?'Nice Robus RBS600':'Nice Robo 600',d.wifi?'nice-robus-rbs600.html':'nice-robo-600.html');a=add('FAAC 741 C','faac-741.html');note='Klasa 600 kg, uz proveru kombinacije dužine, mase i ciklusa.';if(d.wifi){add('Nice BiDi-WiFi','proizvod-nice-bidi-wifi.html');wifi=' RBS600 podržava BiDi-WiFi (BusT4).'}}
+   else if(m<=640&&L<=8&&!high){p=add(d.wifi?'Nice Robus RBS800':'FAAC 741 C',d.wifi?'nice-robus-800.html':'faac-741.html');a=add('FAAC C721','proizvod-faac-c721.html');note='Za ovu masu biram rezervu iz klase 800–900 kg.';if(d.wifi){add('Nice BiDi-WiFi','proizvod-nice-bidi-wifi.html');wifi=' RBS800 podržava BiDi-WiFi; proveriti reviziju.'}}
+   else if(m<=320&&L<=15){p=add('FAAC C720','proizvod-faac-c720.html');a=add('FAAC C721','proizvod-faac-c721.html');note='C720 je deklarisan do 400 kg i za kontinuirani rad.';}
+   else if(m<=640&&L<=15){p=add('FAAC C721','proizvod-faac-c721.html');a=add('FAAC 844 C','proizvod-faac-844-c.html');note='C721 je deklarisan do 800 kg i za kontinuirani rad.'}
+   else if(m<=1440&&L<=40){p=add('FAAC 844 C','proizvod-faac-844-c.html');note='844 C je deklarisan do 1.800 kg za kontinuirani rad; proveriti zupčanik.';if(d.wifi)wifi=' Proveriti Simply Connect za tačnu E781S LC centralu.'}
+   else if(m<=3500&&L<=42){p=add('FAAC 884 MC 3PH','faac-884-mc-3ph.html');note='Trofazni industrijski pogon do 3.500 kg, uz ograničenje radnog režima iznad 2.000 kg.'+(d.phase?'':' Potvrdite dostupnost trofaznog napajanja.');}
+   if(d.wifi&&!wifi)wifi=' Za Wi-Fi je potrebno potvrditi tačnu centralu i kompatibilan modul; Bluetooth nije isto što i Wi-Fi.';
+   return result('Za kliznu kapiju od '+L+' m i '+m+' kg preporučujem '+p+'. '+(a?'Alternativa: '+a+'. ':'')+note+wifi+' Predvideti odgovarajuće fotoćelije, signalnu lampu i letvu.'+end+(!d.day&&!d.hour?' Koliko otvaranja dnevno i u najprometnijem satu očekujete?':''),true);
  }
- if(slide&&fallback&&!a.model&&!more&&!risk&&(!mass||!length)){
-   a.odgovor=!mass?'Kolika je približna težina klizne kapije u kilogramima? Ako ne znate, opišite materijal i ispunu.':'Kolika je dužina klizne kapije u metrima?'
-   a.sazetak=''
- }else if(a.model){
-   a.odgovor=a.odgovor.replace(/Možete li poslati fotografiju ulaza preko WhatsApp-a\?/,'').trim()
-   const model=a.odgovor.match(/(?:Nice|FAAC)\s+[^—\n]+/)?.[0]?.trim()
-   if(model)a.sazetak='Molim ponudu za '+model+'. '+summary
-   if(wifi){a.odgovor+='\n\n'+(model?.startsWith('Nice')?'Za upravljanje telefonom proverićemo podršku centrale za Nice BiDi-WiFi preko BusT4.':'Za upravljanje telefonom proverićemo koji Wi-Fi modul odgovara izabranoj centrali.');a.sazetak+=' Želim i upravljanje preko Wi-Fi mreže.'}
+ if(d.kind==='swing'){
+   let L=d.length||(d.width&&d.leaves?d.width/d.leaves:0),m=d.mass;
+   if(d.massTotal&&d.leaves)m/=d.leaves;
+   if(!L||!m)return result(!L?'Kolika je dužina jednog krila, ne ukupna širina prolaza?':'Kolika je masa jednog krila (ili ukupna masa oba krila)?');
+   if(d.massTotal&&!d.leaves)return result('Da li je kapija jednokrilna ili dvokrilna? Navedena masa je ukupna, a motori se biraju po krilu.');
+   if(d.risk)return result('Prvo otklonite mehanički otpor i proverite šarke; ne birati jači motor kao zamenu za ispravnu mehaniku.');
+   if(L>5||m>500)return result('Za '+L+' m i '+m+' kg po krilu nemam potvrđeno standardno rešenje u katalogu. Potreban je proračun geometrije, vetra i momenta.');
+   let p,a,n;
+   if(d.art&&L<=2.5&&m<=280){p=add('FAAC 392 C','faac-392-c.html');n='Zglobna ruka pogodna za određene duboke stubove; iznad 2 m predvideti električnu bravu.';}
+   else if(L<=2.4&&m<=240&&!d.wifi&&!d.intense){p=add('Nice TOO3024','proizvod-nice-too3024.html');a=add('Genius G-BAT 300 / 324','proizvod-genius-g-bat-300-324-faac.html');n='TOO3024 je klipni pogon; proveriti A/B kote i krivu mase i dužine.';}
+   else if(L<=3&&m<=400){p=add('Nice Toona TO4024','proizvod-nice-toona-to4024.html');a=add('FAAC 415 L','faac-415-l.html');n='TO4024 je pogon do 3 m po krilu, uz fabrički dijagram mase i dužine.';}
+   else {p=add('Nice Toona TO5024','proizvod-nice-toona-to5024.html');if(L<=4)a=add('FAAC 415 L','faac-415-l.html');n='TO5024 je pogon do 5 m po krilu, ali dozvoljena masa opada sa dužinom; obavezno proveriti fabrički dijagram pre izbora.';}
+   if(d.wifi){if(p.includes('Toona')){add('Nice BiDi-WiFi','proizvod-nice-bidi-wifi.html');n+=' Za telefon: BiDi-WiFi uz kompatibilnu MC824H.'}else if(p.includes('392'))n+=' Za telefon: Simply Connect uz kompatibilnu E034.';else n+=' Wi-Fi modul birati prema tačnoj centrali.'}
+   return result('Za kapiju sa krilima '+L+' m i oko '+m+' kg po krilu, kandidat je '+p+'. '+(a?'Alternativa za proveru: '+a+'. ':'')+n+(d.wind?' Puna ispuna ili vetar zahtevaju poseban proračun.':'')+' Potrebne su A/B kote, ugao otvaranja, fotoćelije i zaštita od priklještenja.'+end,true);
  }
- return {}
+ if(d.kind==='barrier'){
+   const L=d.width||d.length;if(!L)return result('Kolika je korisna širina prolaza i približan broj vozila dnevno/u najprometnijem satu?');
+   if(L>=9)return result('Za prolaz od '+L+' m nije potvrđeno da ga pokriva jedna rampa; razmotriti dva kraka i projektovati raspored.');
+   let p,a,n;
+   if(L<=5.5){p=add('FAAC B614','faac-b614.html');a=add('FAAC B680H','faac-b680h.html');n='B614 ima deklarisan krak do 6 m i kontinuirani rad.';}
+   else if(L<=7.5){p=add('FAAC B680H','faac-b680h.html');a=add('Nice L9BAR','proizvod-nice-l9bar-l-bar.html');n='B680H je deklarisana za krak 2–8 m i kontinuirani rad.';}
+   else{p=add('Nice L9BAR','proizvod-nice-l9bar-l-bar.html');n='Krak 7–9 m, uz proveru oslonca, konfiguracije i korisne širine.';}
+   return result('Za prolaz od '+L+' m preporučujem '+p+'. '+(a?'Alternativa: '+a+'. ':'')+n+' Korisna širina nije isto što i nominalna dužina kraka. Predvideti zaštitne fotoćelije, detekciju vozila (petlja/radar prema projektu), pristupni čitač ili daljinske.'+end,true);
+ }
+ if(d.kind==='garage'){
+   if(d.door==='rolo')return result('Za rolo vrata se ne koristi standardni plafonski lančani/kaišni pogon. Potrebni su podaci o osovini, masi i postojećem pogonu.');
+   if(!d.width||!d.height){return result('Da li su vrata sekciona ili kip i koje su širina i visina (npr. 2,5 x 2,2 m)?')}
+   let area=d.width*d.height;if(area>24||d.height>4)return result('Za ovu veliku površinu treba proveriti industrijski pogon i balans vrata; ne mogu pouzdano preporučiti kućni plafonski motor.');
+   let p,a,n;
+   if(d.day>150||d.hour>40)return result('Radni režim prevazilazi potvrđenu klasu kućnih motora u katalogu; neophodan je industrijski proračun.');
+   if(d.day>40||d.hour>20||area>12){p=add('Nice Spider 1200BLW','proizvod-nice-spider-1200blw.html');n='1200 N, do 150 ciklusa dnevno i ugrađen Wi-Fi.';}
+   else if(d.wifi||area>7){p=add('Nice Spider 800W','proizvod-nice-spider-800-800w.html');a=add('Nice Spider 1200BLW','proizvod-nice-spider-1200blw.html');n='800 N; verzija 800W ima ugrađen Wi-Fi (običan 800 nema).';}
+   else{p=add('Nice Spido 600','proizvod-nice-spido-600.html');a=add('FAAC D600','proizvod-faac-d600.html');n='Klasa 600 N; Spido 600 ima deklarisanih 40 ciklusa dnevno.';}
+   return result('Za garažna vrata '+d.width+' × '+d.height+' m kandidat je '+p+'. '+(a?'Alternativa: '+a+'. ':'')+n+' Proveriti tip vrata, balans opruga, tačnu dozvoljenu površinu i odgovarajuću šinu. '+end,true);
+ }
+ return null;
 }
-function productLinks(wifi){
- const row=document.createElement('div')
- row.className='models'
- for(const [label,path] of [['Nice Road 400','nice-road-400.html'],...(wifi?[['BiDi-WiFi','proizvod-nice-bidi-wifi.html']]:[])]){
- const link=document.createElement('a');link.href='/'+path;link.target='_blank';link.rel='noopener';link.textContent=label+' ↗';row.append(link)
- }
+function productLinks(links){
+ if(!links?.length)return;
+ const row=document.createElement('div');row.className='models';
+ for(const [label,path] of links){const link=document.createElement('a');link.href='/'+path;link.target='_blank';link.rel='noopener';link.textContent=label+' ↗';row.append(link)}
  log.append(row);log.scrollTop=log.scrollHeight
 }
-
 async function send(t){
  if(!t||busy)return
  
  const id=run;busy=true;choices([]);input.value='';input.disabled=true;say(t,true);say('Pišem odgovor…');const pending=log.lastChild
  try{
- const data=[...history,t]
- const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(25000)})
- if(id!==run)return
- if(!r.ok)throw Error(String(r.status))
- const a=await r.json();if(id!==run)return
- const pick=advise(a,data);pending.remove();log.querySelector('.quote')?.remove();say(a.odgovor);history.push(t,a.odgovor);if(pick.road)productLinks(pick.wifi)
- if(a.sazetak && (pick.road||a.model||/ponud|upit|понуд|упит|whats/i.test(t)||/whats/i.test(a.odgovor))){say('Za upit — '+a.sazetak);contact(a.sazetak)}
- if(history.length>=22){form.hidden=true;say('Za nastavak otvorite WhatsApp ili počnite ispočetka.');contact(a.sazetak||'')}
- }catch(err){if(id===run){pending.remove();say(err.message==='429'?'Previše poruka u jednom minutu. Sačekajte minut pa pokušajte ponovo.':'Veza nije dostupna. Pokušajte ponovo za minut ili nam pišite.');input.value=t;contact('')}}
+ const data=[...history,t];
+ let a=PSRecommend(data);
+ // Catalog-backed recommendations do not depend on the remote AI or a lead form.
+ if(!a){
+   const remote=data.slice(-21);
+   const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(remote),signal:AbortSignal.timeout(25000)});
+   if(id!==run)return;
+   if(!r.ok)throw Error(String(r.status));
+   a=await r.json();
+   if(typeof a.odgovor!=='string'||!a.odgovor.trim())throw Error('Prazan odgovor');
+   // Do not present a lead collection prompt as a recommendation.
+   a.ready=false;
+   if(/whatsapp|pošaljite (?:upit|fotografiju)/i.test(a.odgovor)&&!/(?:ponud|upit|whats|cena|koliko košta)/i.test(t)&&!a.model){
+     a.odgovor='Mogu pomoći pri izboru konkretnog modela. Opišite šta želite da saznate (vrstu ulaza, dimenzije i masu ili oznaku postojećeg motora/centrale). Za tehničku proveru ne morate odmah slati upit.';
+   }
+   if(/ponud|upit|whats/i.test(t)&&a.sazetak)a.ready=true;
+ }
+ if(id!==run)return;
+ pending.remove();log.querySelector('.quote')?.remove();say(a.odgovor);history.push(t,a.odgovor);productLinks(a.links);
+ if(a.ready&&a.sazetak)contact(a.sazetak);
+ }catch(err){if(id===run){pending.remove();say(err.message==='429'?'Previše poruka u jednom minutu. Sačekajte minut pa pokušajte ponovo.':'AI veza trenutno nije dostupna. Možete ipak dobiti izbor motora ako navedete vrstu ulaza, dimenzije i masu.');input.value=t}}
+
  finally{if(id===run){busy=false;input.disabled=false}}
 }
 form.onsubmit=e=>{e.preventDefault();send(input.value.trim())}
