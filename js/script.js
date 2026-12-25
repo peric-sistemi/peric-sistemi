@@ -594,13 +594,13 @@ header{background:#191a1c;color:white}strong{font-weight:750;flex:1}small{displa
 main{flex:1;overflow:auto;padding:14px;overscroll-behavior:contain}p{background:white;border-radius:14px 14px 14px 3px;padding:11px 13px;margin:0 0 10px;max-width:93%;white-space:pre-line;overflow-wrap:anywhere}
 .me{margin-left:auto;background:#ffe1c7;border-radius:14px 14px 3px 14px;width:fit-content}
 nav{background:transparent;padding:0 12px 10px}nav button{border:1px solid #e47b25;background:white;font-size:14px}input{flex:1;min-width:0;background:#f3f4f5;font-weight:400;cursor:text;font-size:16px}
-a{display:block;background:#174e39;color:white;text-align:center;margin-top:6px}footer{font-size:12px;padding:8px 13px;background:white;color:#51535a}
+a{display:block;background:#174e39;color:white;text-align:center;margin-top:6px}.models{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.models a{color:#723000;background:#ffe1c7;font-size:14px;padding:8px 10px}footer{font-size:12px;padding:8px 13px;background:white;color:#51535a}
 </style><section><button id="start" aria-expanded="false">💬 Pitajte savetnika</button><article hidden aria-label="Savetnik za automatiku"><header><strong>Perić Sistemi<small></small></strong><button id="new">Ispočetka</button><button id="close" aria-label="Zatvori">✕</button></header><main role="log" aria-live="polite"></main><nav></nav><form><input aria-label="Vaš odgovor" maxlength="600" autocomplete="off" required><button>Pošalji</button></form><footer></footer></article></section>`
 const $=s=>root.querySelector(s),log=$('main'),input=$('input'),form=$('form'),nav=$('nav')
 let history,values,questions,run=0,busy
 function say(t,user=false){const p=document.createElement('p');p.textContent=t;if(user)p.className='me';log.append(p);log.scrollTop=log.scrollHeight}
 function choices(list){nav.replaceChildren();for(const t of list){const b=document.createElement('button');b.textContent=t;b.onclick=()=>send(t);nav.append(b)}}
-function contact(t){log.querySelector('a')?.remove();const a=document.createElement('a');a.href='https://wa.me/381655764215?text='+encodeURIComponent('Pozdrav, želim procenu za automatiku. '+t.slice(0,850));a.target='_blank';a.rel='noopener noreferrer';a.textContent='Pregledaj upit u WhatsApp-u ↗';log.append(a);log.scrollTop=log.scrollHeight}
+function contact(t){log.querySelector('.quote')?.remove();const a=document.createElement('a');a.className='quote';a.href='https://wa.me/381655764215?text='+encodeURIComponent('Pozdrav! '+t.slice(0,850));a.target='_blank';a.rel='noopener noreferrer';a.textContent='Zatražite ponudu preko WhatsApp-a ↗';log.append(a);log.scrollTop=log.scrollHeight}
 function reset(){
  run++;history=[];values=[];questions=[];busy=false;input.value='';input.disabled=false;form.hidden=false;log.replaceChildren()
  $('small').textContent=api?'AI savetnik • OpenAI':'Demo • vođeni razgovor'
@@ -608,6 +608,58 @@ function reset(){
  say('Dobar dan! Za koji ulaz birate automatiku?'+(api?' Možete i odmah opisati kapiju.':' Izaberite jednu od tri opcije.'))
  choices(['Klizna kapija','Dvokrilna kapija','Parking rampa']);form.hidden=!api;input.placeholder='Opišite ulaz…'
 }
+
+function advise(a,data){
+ const msgs=data.filter((_,i)=>i%2===0).map(x=>x.toLowerCase().replace(/(\d),(\d)/g,'$1.$2'))
+ const all=msgs.join(' '),last=msgs.at(-1)
+ const want=/wi[\s‑–-]*fi|вај[\s-]*фај|ви[\s-]*фи|bidi|telefonom|preko telefona|телефоном|преко телефона|aplikacij|апликациј|mobiln|мобилн/i
+ const decline=/\b(?:bez|ne treba(?: mi)?|ne zelim|ne želim)\s+(?:wi|bidi)|без\s+(?:ви|вај|wi)/i
+ const wifi=msgs.reduce((v,x)=>decline.test(x)?false:want.test(x)||v,false)
+ const slide=a.tip==='klizna'||(/klizn|клизн/.test(all)&&!/kriln|крилн|ramp|рамп/.test(all))
+ const fallback=/whats|pošaljite fotograf|пошаљите фотограф|proveru režima/i.test(a.odgovor)
+ const measured=re=>Number([...all.matchAll(re)].at(-1)?.[1])||0
+ const mass=measured(/(\d+(?:\.\d+)?)\s*(?:kg|кг|kilogram[a]?|килограма|kila|кила)(?!\p{L})/gu)||+a.masa
+ const length=+a.duzina||measured(/(\d+(?:\.\d+)?)\s*(?:m|metra|metara|м|метра|метара)(?!\p{L})/gu)||+a.prolaz
+ const risk=a.rizik||/zapinje|zaglavlj|teško (?:ide|klizi)|запиње|заглављ|тешко иде|industrij|индустриј|интензив|intenziv/.test(all)
+ const already=data.some((v,i)=>i%2&&v.includes('Nice Road 400'))
+ const more=/cen[aeu]|košta|kosta|цен[ауе]|кошта|garanc|гаранц|montaž|монтаж|alternativ|umesto|zamena|servis|сервис|kvar|квар|ne radi|не ради/i.test(last)
+ const summary=(a.sazetak||'').trim()
+ const rate=(+a.dan>0?' '+a.dan+' dnevno.':'')+(+a.sat>0?' Do '+a.sat+' u najprometnijem satu.':'')
+ const road=slide&&mass>0&&mass<=320&&length>0&&length<=6&&(+a.prolaz||0)<=6&&!risk&&(+a.sat||0)<=8&&(+a.dan||0)<=50&&!/faac|cardin|robus|robo\s*600|key automation|bft|имам мотор|imam motor|postojeći motor/.test(all)
+ if(road&&(!more||(!already&&wifi&&!/servis|kvar|ne radi|замена|сервис|квар|не ради|zamena/.test(last)))&&(!already||want.test(last)||fallback||a.model||decline.test(last))){
+   const combo='Nice Road 400'+(wifi?' + Nice BiDi-WiFi':'')
+   a.odgovor='Za kliznu kapiju od '+length+' m i '+mass+' kg predlažem Nice Road 400 ako se kapija lako pomera i koristi za kućni ulaz. Motor je predviđen za kapije do 400 kg, pa imate rezervu u nosivosti.'
+   if(wifi)a.odgovor+='\n\nZa otvaranje telefonom predlažem dodatni modul Nice BiDi-WiFi. Pre ponude proveravamo da li centrala podržava BusT4 i da li je potreban adapter.'
+   a.odgovor+='\n\n'+(!(+a.dan>0)?'Koliko puta dnevno otvarate kapiju?':!(+a.sat>0)?'Koliko otvaranja imate u najprometnijem satu?':'Ako vam odgovara predlog, ispod možete pregledati upit za ponudu.')
+   a.sazetak='Molim ponudu za '+combo+' za kliznu kapiju od '+length+' m i '+mass+' kg.'+(wifi?' Želim upravljanje telefonom i proveru kompatibilnosti centrale.':'')+rate
+   if(summary&&!/robus|rbs|faac|cardin|b614|predlog|preporuč/i.test(summary)&&summary.length<350&&/lokacija|mesto|grad|локација|место|град/i.test(summary))a.sazetak+=' '+summary
+   return {road:true,wifi}
+ }
+ if(already&&road&&more&&/ponud|upit|cen|košta|kosta|цен|понуд|упит/.test(last)){
+   a.sazetak='Molim ponudu za Nice Road 400'+(wifi?' + Nice BiDi-WiFi uz proveru kompatibilnosti':'')+', klizna kapija '+length+' m, '+mass+' kg.'+rate
+   a.odgovor='Za '+(wifi?'Nice Road 400 sa modulom BiDi-WiFi':'Nice Road 400')+' cenu potvrđujemo nakon provere opreme i uslova ugradnje. U kom mestu je kapija?'
+   return {road:true,wifi}
+ }
+ if(slide&&fallback&&!a.model&&!more&&!risk&&(!mass||!length)){
+   a.odgovor=!mass?'Kolika je približna težina klizne kapije u kilogramima? Ako ne znate, opišite materijal i ispunu.':'Kolika je dužina klizne kapije u metrima?'
+   a.sazetak=''
+ }else if(a.model){
+   a.odgovor=a.odgovor.replace(/Možete li poslati fotografiju ulaza preko WhatsApp-a\?/,'').trim()
+   const model=a.odgovor.match(/(?:Nice|FAAC)\s+[^—\n]+/)?.[0]?.trim()
+   if(model)a.sazetak='Molim ponudu za '+model+'. '+summary
+   if(wifi){a.odgovor+='\n\n'+(model?.startsWith('Nice')?'Za upravljanje telefonom proverićemo podršku centrale za Nice BiDi-WiFi preko BusT4.':'Za upravljanje telefonom proverićemo koji Wi-Fi modul odgovara izabranoj centrali.');a.sazetak+=' Želim i upravljanje preko Wi-Fi mreže.'}
+ }
+ return {}
+}
+function productLinks(wifi){
+ const row=document.createElement('div')
+ row.className='models'
+ for(const [label,path] of [['Nice Road 400','nice-road-400.html'],...(wifi?[['BiDi-WiFi','proizvod-nice-bidi-wifi.html']]:[])]){
+ const link=document.createElement('a');link.href='/'+path;link.target='_blank';link.rel='noopener';link.textContent=label+' ↗';row.append(link)
+ }
+ log.append(row);log.scrollTop=log.scrollHeight
+}
+
 async function send(t){
  if(!t||busy)return
  
@@ -618,8 +670,8 @@ async function send(t){
  if(id!==run)return
  if(!r.ok)throw Error(String(r.status))
  const a=await r.json();if(id!==run)return
- pending.remove();say(a.odgovor);history.push(t,a.odgovor)
- if(a.sazetak && (history.length>2||t.length>24)){say('Za upit — '+a.sazetak);contact(a.sazetak)}
+ const pick=advise(a,data);pending.remove();log.querySelector('.quote')?.remove();say(a.odgovor);history.push(t,a.odgovor);if(pick.road)productLinks(pick.wifi)
+ if(a.sazetak && (pick.road||a.model||/ponud|upit|понуд|упит|whats/i.test(t)||/whats/i.test(a.odgovor))){say('Za upit — '+a.sazetak);contact(a.sazetak)}
  if(history.length>=22){form.hidden=true;say('Za nastavak otvorite WhatsApp ili počnite ispočetka.');contact(a.sazetak||'')}
  }catch(err){if(id===run){pending.remove();say(err.message==='429'?'Previše poruka u jednom minutu. Sačekajte minut pa pokušajte ponovo.':'Veza nije dostupna. Pokušajte ponovo za minut ili nam pišite.');input.value=t;contact('')}}
  finally{if(id===run){busy=false;input.disabled=false}}
