@@ -1,0 +1,110 @@
+"""Read-only regression checks for static SEO. Run from any directory."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlparse, urljoin
+from xml.etree import ElementTree as ET
+import json, re
+from collections import Counter
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = 'https://pericsistemi.rs/'
+def normal(text): return ' '.join(text.split())
+def nodes(x):
+    if isinstance(x, dict):
+        yield x
+        for v in x.values(): yield from nodes(v)
+    elif isinstance(x, list):
+        for v in x: yield from nodes(v)
+class Page(HTMLParser):
+    def __init__(self, source):
+        super().__init__(convert_charrefs=True)
+        self.meta, self.canonical, self.docs = {}, [], []
+        self.title, self.visible = [], []
+        self.in_head, self.in_title, self.in_body, self.skip, self.ld = False, False, False, False, None
+        self.h1 = 0
+        self.feed(source)
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == 'head': self.in_head = True
+        if tag == 'body': self.in_body = True
+        if tag == 'title': self.in_title = True
+        if tag == 'h1': self.h1 += 1
+        if self.in_head and tag == 'meta':
+            key = a.get('name') or a.get('property')
+            if key: self.meta.setdefault(key.lower(), []).append(a.get('content',''))
+        if self.in_head and tag == 'link' and a.get('rel') == 'canonical': self.canonical.append(a.get('href'))
+        if tag in ('script','style'): self.skip = True
+        if tag == 'script' and a.get('type') == 'application/ld+json': self.ld = []
+        if tag == 'img': assert 'alt' in a, 'Missing image alt'
+    def handle_endtag(self, tag):
+        if tag == 'head': self.in_head = False
+        if tag == 'body': self.in_body = False
+        if tag == 'title': self.in_title = False
+        if tag == 'script' and self.ld is not None:
+            self.docs.append(json.loads(''.join(self.ld)))
+            self.ld = None
+        if tag in ('script','style'): self.skip = False
+    def handle_data(self, data):
+        if self.ld is not None: self.ld.append(data)
+        elif self.in_title: self.title.append(data)
+        elif self.in_body and not self.skip: self.visible.append(data)
+def local(u):
+    assert u.startswith(SITE), u
+    return ROOT / (urlparse(u).path.lstrip('/') or 'index.html')
+urls = [e.text for e in ET.parse(ROOT / 'sitemap.xml').findall('.//{*}loc')]
+assert len(urls) == len(set(urls)) and urls
+meta_keys = ['description','robots','og:type','og:title','og:description','og:url','og:image','og:image:alt','og:locale','og:site_name','twitter:card','twitter:title','twitter:description','twitter:image','twitter:image:alt']
+titles, descriptions, count = [], [], Counter()
+for u in urls:
+    p = local(u)
+    try:
+        page = Page(p.read_text(encoding='utf-8'))
+        titles.append(normal(''.join(page.title)))
+        assert titles[-1] and page.h1 == 1
+        assert page.canonical == [u], page.canonical
+        for k in meta_keys: assert len(page.meta.get(k, [])) == 1 and page.meta[k][0].strip(), k
+        descriptions.append(page.meta['description'][0])
+        assert 'noindex' not in page.meta['robots'][0].lower()
+        assert page.meta['og:url'] == [u]
+        for k in ['og:image','twitter:image']:
+            assert local(page.meta[k][0]).is_file(), (k, page.meta[k])
+        all_nodes = list(nodes(page.docs))
+        types = [n.get('@type') for n in all_nodes if isinstance(n.get('@type'),str)]
+        assert types
+        if u != SITE:
+            breadcrumbs = [n for n in all_nodes if n.get('@type') == 'BreadcrumbList']
+            assert breadcrumbs
+            for b in breadcrumbs:
+                items = b['itemListElement']
+                assert len(items) >= 2
+                assert [x['position'] for x in items] == list(range(1,len(items)+1))
+                for i, item in enumerate(items):
+                    assert item['name'] and (('item' not in item and i == len(items)-1) or local(item['item']).is_file())
+        visible = normal(' '.join(page.visible))
+        for n in all_nodes:
+            if n.get('@type') == 'FAQPage':
+                assert n['mainEntity']
+                for q in n['mainEntity']:
+                    assert normal(q['name']) in visible
+                    assert normal(q['acceptedAnswer']['text']) in visible
+                    count['FAQ questions'] += 1
+            # Google eligibility: never introduce incomplete rich result-markup.
+            if n.get('@type') == 'Product':
+                assert n.get('name') and any(n.get(k) for k in ('offers','review','aggregateRating'))
+            if n.get('@type') == 'VideoObject':
+                assert all(n.get(k) for k in ('name','thumbnailUrl','uploadDate'))
+        for t in set(types): count[t] += 1
+    except (AssertionError, ValueError, KeyError) as exc:
+        raise AssertionError(f'{p.name}: {exc}') from exc
+assert len(set(titles)) == len(urls)
+assert len(set(descriptions)) == len(urls)
+for fn in ('llms.txt','llms-full.txt'):
+    s = (ROOT/fn).read_text(encoding='utf-8')
+    assert all(u in s for u in urls), f'{fn} missing canonical URLs'
+robots = (ROOT/'robots.txt').read_text()
+assert not re.search(r'^\s*Disallow:\s*/\s*$', robots, re.M|re.I)
+assert f'Sitemap: {SITE}sitemap.xml' in robots
+assert f'Sitemap: {SITE}images-sitemap.xml' in robots
+for loc in ET.parse(ROOT/'images-sitemap.xml').findall('.//{*}loc'):
+    if loc.text.startswith(SITE): assert local(loc.text).is_file(),loc.text
+print(f'PASS: {len(urls)} canonical URLs; {count["BreadcrumbList"]} breadcrumb pages; {count["FAQ questions"]} visible FAQ entries; unique meta; JSON-LD; image sitemap; AI indexes')

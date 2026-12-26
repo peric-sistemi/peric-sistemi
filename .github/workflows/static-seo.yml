@@ -1,0 +1,22 @@
+name: Static SEO validation
+on:
+  pull_request:
+    paths:
+      - '**.html'
+      - 'robots.txt'
+      - '*sitemap.xml'
+      - 'llms*.txt'
+      - 'tests/seo-static.py'
+      - '.github/workflows/static-seo.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/seo-static.py
