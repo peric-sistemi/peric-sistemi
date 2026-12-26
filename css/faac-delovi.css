@@ -74,3 +74,7 @@
 #rd .rd-controls{gap:8px}#rd .rd-controls button{padding:10px 12px}
 #rd-dialog{padding:20px}
 }
+#rd .rd-search label{color:#fff!important}
+#rd .rd-row b,#rd .rd-row strong{color:#191d20!important}
+#rd-dialog label,#rd-dialog .rd-data{color:#191d20!important}
+#rd-contact{scroll-margin-top:110px}

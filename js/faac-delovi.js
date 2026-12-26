@@ -10,6 +10,8 @@
     .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
   const compact = s => s.replace(/ /g,'');
   const queryKey = value => key(value)
+    .replace(/\b(740|741|746|844)(c|er|mc|emc)\b/g,'$1 $2')
+    .replace(/\b(24|115|230|400)\s+v\b/g,'$1v')
     .replace(/\b(faac|rezervni|delovi|deo|za|sifra|sifri|ean)\b/g,' ')
     .replace(/\b(centrala|centralu|plocu|elektronika)\b/g,'ploca')
     .replace(/\b(pinjon|zupcanika)\b/g,'zupcanik')
@@ -84,7 +86,19 @@
       const exactCode = one.length >= 5 && all.some(item => inScope(item) && item.sku.includes(one));
       const modelTokens = new Set(tokens.filter(word => /[0-9]/.test(word) && word.length >= 3 && !/^\d+(?:v|hz|uf|w|mm|m|ph)$/.test(word) &&
         all.some(item => inScope(item) && item.modelWords.includes(word))));
-      found = all.filter(item => inScope(item) && (exactCode ? item.sku.includes(one) :
+      // Qualifiers belong to the selected model. A letter in a description or
+      // an unrelated voltage in a part name must not select another variant.
+      const suffixes = new Set();
+      if (modelTokens.size) {
+        for (const term of tokens) {
+          if (/^(?:c|er|emc|mc|rev|ul|ls|l|dx|sx|3ph|bpr|rap|std)$/.test(term)) suffixes.add(term);
+          if (/^(?:24|115|230|400)v$/.test(term) && !tokens.includes('c') &&
+              all.some(item => inScope(item) && item.modelWords.includes(term) &&
+                [...modelTokens].every(word => item.modelWords.includes(word)))) suffixes.add(term);
+        }
+      }
+      found = all.filter(item => inScope(item) && [...suffixes].every(term => item.modelWords.includes(term)) &&
+        (exactCode ? item.sku.includes(one) :
         !one || tokens.every(word => modelTokens.has(word) ? item.modelWords.includes(word) :
         item.tokens.includes(word) || item.short.includes(word)) || item.short.includes(one)));
       if (q) {
