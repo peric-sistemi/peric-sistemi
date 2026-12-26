@@ -29,20 +29,25 @@
   dialog.addEventListener('close', () => target.replaceChildren());
   guide.querySelectorAll('.pl-source a').forEach(link => {
     const button = document.createElement('button');
-    const label = link.getAttribute('aria-label');
+    const label = link.querySelector('strong').textContent + ' · ' +
+      link.querySelector('span').textContent + ' · PDF str. ' + link.hash.slice(6);
     button.type = 'button';
-    button.textContent = 'Prikaži šemu';
+    button.textContent = 'Pregled ovde';
     button.setAttribute('aria-haspopup', 'dialog');
-    button.setAttribute('aria-label', 'Prikaži šemu · ' + label);
+    button.setAttribute('aria-label', 'Pregled na stranici · ' + label);
     button.addEventListener('click', () => {
       title.textContent = label;
       original.href = link.href;
-      const frame = document.createElement('iframe');
-      frame.title = label;
-      frame.referrerPolicy = 'no-referrer';
-      frame.src = link.href + '&view=FitH';
-      target.replaceChildren(frame);
       dialog.showModal();
+      const frame = document.createElement('object');
+      frame.title = label;
+      frame.type = 'application/pdf';
+      frame.data = link.href;
+      const fallback = original.cloneNode(true);
+      fallback.removeAttribute('id');
+      fallback.textContent = 'Otvori šemu · ' + label + ' ↗';
+      frame.append(fallback);
+      target.replaceChildren(frame);
     });
     link.after(button);
   });

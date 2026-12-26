@@ -44,7 +44,8 @@
 .pl-source{display:flex;gap:6px;align-items:center;background:#f7f9fa;border:1px solid #d8e0e6;border-radius:9px;padding:12px}
 .ps-plan .pl-source a{display:grid;gap:2px;font-size:.87em;line-height:1.42;flex:1;text-decoration:none}
 .pl-source span{color:#3e4b56}
-.pl-source small{text-decoration:underline;color:var(--tone);font-weight:700;font-size:.91em;margin-top:3px}
+.ps-plan .pl-source small{justify-self:start;padding:7px 10px;border-radius:6px;background:#ffdfc2;color:#6f3000;font-weight:700;font-size:.91em;margin-top:5px}
+.ps-plan .pl-source a:hover small{background:#ffbe82}
 .pl-source:focus-within,.pl-source:hover{border-color:#c55d19}
 .ps-plan .pl-source button{color:#28333e;background:#fff;border:1px solid #c9d5dc;font-size:.78em;line-height:1.3;padding:10px;flex-shrink:0}
 .pl-library .pl-source{flex-wrap:wrap}
@@ -54,7 +55,7 @@
 .ps-plan .pl-pdf .pl-actions{justify-content:space-between;flex-wrap:nowrap;margin:0 0 10px}
 .ps-plan .pl-pdf #pl-close{padding:10px;font-size:14px;white-space:nowrap}
 .ps-plan .pl-pdf p{margin:0 0 12px;font-size:14px}
-.pl-pdf iframe{display:block;border:1px solid var(--edge);width:100%;height:calc(93vh - 145px);height:calc(93dvh - 145px);min-height:220px}
+.pl-pdf object{display:block;border:1px solid var(--edge);width:100%;height:calc(93vh - 145px);height:calc(93dvh - 145px);min-height:220px}
 html:has(.pl-pdf[open]){overflow:hidden}
 .pl-fields{gap:16px 22px;margin:24px 0}
 .pl-checks{gap:12px 22px;margin:16px 0 24px}
@@ -112,7 +113,7 @@ html:has(.pl-pdf[open]){overflow:hidden}
  .ps-plan .ps-work figcaption{font-size:8.5pt;margin-top:5pt;padding-top:5pt}
  .ps-plan .ps-work .pl-docs{gap:2pt;margin:5pt 0}
  .ps-plan .ps-work .pl-source{border:0;border-left:1.5pt solid #aaa;padding:2pt 4pt;break-inside:avoid}
- .ps-plan .ps-work .pl-source a,.ps-plan .ps-work .pl-source small{display:inline;color:black;font-size:8.5pt;text-decoration:none}
+ .ps-plan .ps-work .pl-source a,.ps-plan .ps-work .pl-source small{display:inline;color:black;font-size:8.5pt;text-decoration:none;padding:0;background:none}
  .pl-source span:before,.pl-source small:before{content:" · "}
  .ps-plan .ps-work #lista{break-before:page;break-inside:avoid}
  .pl-fields,.pl-checks{grid-template-columns:1fr 1fr;gap:6pt 14pt;margin:10pt 0}
