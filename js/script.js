@@ -186,7 +186,7 @@
         items.forEach(item => { panel.append(item.querySelector('a')); item.remove(); });
         for (const [href,label] of [
           ['/faac-rezervni-delovi.html','Rezervni delovi'],
-          ['/priprema-temelja-i-kablova.html','Temelji i kablovi'],
+          ['/priprema-temelja-i-kablova.html','Za bravare i arhitekte'],
           ['/kalkulator-vetra-za-krilne-kapije.html','Kalkulator vetra']
         ]) {
           const link = document.createElement('a');
