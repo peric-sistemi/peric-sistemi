@@ -146,6 +146,11 @@
       if (["sliding","swing","barrier","garage"].includes(group)) destinations.push(["/uporedi-motore-za-kapije.html?model=" + encodeURIComponent(id), "Uporedi ovaj model"]);
       if (group === "swing") destinations.push(["/kalkulator-ab-kota.html", "Izračunaj A/B kote"]);
       if (["sliding","swing","barrier","garage","daljinci","prijemnici","centrale"].includes(group)) destinations.push(["/kompatibilnost-daljinaca.html?q=" + encodeURIComponent(id), "Proveri kompatibilnost"]);
+      if (id.startsWith('faac-')) {
+        const modelName = name.replace(/^FAAC\s+/i, '').split(/[ \/]/)[0];
+        const q = /^(?:740|741|746|844|884|392|415|400|615|620|B614|B680H|C720|C721|D600|J275)$/i.test(modelName) ? '?q=' + encodeURIComponent(modelName) : '';
+        destinations.push(['/faac-rezervni-delovi.html' + q, 'Rezervni delovi FAAC']);
+      }
       destinations.forEach(([url, title], index) => {
         if (index) box.append(document.createTextNode(" · "));
         const a = document.createElement("a");
@@ -180,6 +185,7 @@
         panel.className = 'ps-more-panel';
         items.forEach(item => { panel.append(item.querySelector('a')); item.remove(); });
         for (const [href,label] of [
+          ['/faac-rezervni-delovi.html','Rezervni delovi'],
           ['/priprema-temelja-i-kablova.html','Temelji i kablovi'],
           ['/kalkulator-vetra-za-krilne-kapije.html','Kalkulator vetra']
         ]) {
