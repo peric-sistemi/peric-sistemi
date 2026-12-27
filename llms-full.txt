@@ -14,15 +14,15 @@
 
 - Miloš Perić, vlasnik i monter, samostalno vodi Perić Sistemi i izvodi radove na terenu iz Kostolca. Sa njim direktno dogovarate izbor opreme, montažu i servis.
 - Radno vreme: 08–17 h. Odgovor na upit u roku od 1 sata tokom radnog vremena.
-- Za klizne kapije do 400 kg početna cena automatizacije sa ugradnjom je od 550 €. Paket uključuje motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača. Model motora i konačna cena potvrđuju se prema stanju, dimenzijama i načinu korišćenja kapije. Dodatne radove i opremu preciziramo u ponudi.
+- Nice Road 400 za klizne kapije do 400 kg – 550 €; Nice Robo 600 za klizne kapije do 600 kg – 650 €. Oba paketa uključuju motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača. Doplata za BiDi Wi-Fi je 50 € po paketu (ukupno 600 € ili 700 €). Nice TOO 3024 za dvokrilne kapije – 850 €, sa BiDi Wi-Fi 900 €. Sadržaj kompleta i pogodnost za konkretnu dvokrilnu kapiju potvrđujemo prema dimenzijama krila, stubovima i uslovima montaže. Cene važe za navedene pakete sa ugradnjom. Konačna ponuda zavisi od stanja i dimenzija kapije i eventualnih dodatnih radova ili opreme. Cena samo opreme i dostupnost potvrđuju se na upit.
 - Na montažne radove koje izvrši Perić Sistemi dajemo garanciju od 24 meseca. Garancija na opremu iznosi 2 godine, prema garantnim uslovima proizvođača i pratećoj dokumentaciji.
-- Pojedinačni modeli: cena i dostupnost na upit.
+- Cena opreme bez ugradnje i dostupnost pojedinačnih modela: na upit.
 
 ## Motori za kapije i garažna vrata širom Srbije
 
 Izvor: https://pericsistemi.rs/
 
-Motori za kapije, rampe i garažna vrata širom Srbije. Klizne kapije sa ugradnjom od 550 €. Garancija na montažu 24 meseca. Katalog, procena i servis.
+Nice Road 400: 550 €, Robo 600: 650 €, TOO 3024: 850 € sa ugradnjom. BiDi Wi-Fi +50 €. Motori, rampe i servis širom Srbije.
 
 Ugradnja automatike za klizne i krilne kapije, motora za garažna vrata Nice Spido i Spider, automatskih parking rampi i elektroinstalacije za automatizovane ulaze. Terenski rad širom Srbije.
 
@@ -48,19 +48,33 @@ Ugradnja automatike za klizne i krilne kapije, motora za garažna vrata Nice Spi
 
 Uporedite kompletnu ponudu, a ne samo cenu motora. Izbor pogona zavisi od vaše kapije.
 
-### Klizna kapija do 400 kg
+### Nice Road 400
+
+Klizne kapije do 400 kg
+
+BiDi Wi-Fi: +50 € · ukupno 600 €
 
 24 meseca garancije na montažu
 
-### Dvokrilna kapija
+### Nice Robo 600
 
-Konfiguraciju i sadržaj kompleta određujemo prema dimenzijama krila, stubovima, šarkama i uslovima montaže.
+Klizne kapije do 600 kg
 
-### Dodatne opcije i zahtevniji sistemi
+BiDi Wi-Fi: +50 € · ukupno 700 €
 
-Upravljanje telefonom, Wi-Fi ili GSM, dodatni daljinci, kompatibilno rezervno napajanje i pogoni za zahtevnije kapije – prema konkretnom modelu i objektu.
+24 meseca garancije na montažu
 
-Model motora i konačna cena potvrđuju se prema stanju, dimenzijama i načinu korišćenja kapije. Dodatne radove i opremu preciziramo u ponudi. Kako se formira cena ugradnje?
+### Nice TOO 3024
+
+Dvokrilne kapije
+
+Sadržaj kompleta i pogodnost za konkretnu dvokrilnu kapiju potvrđujemo prema dimenzijama krila, stubovima i uslovima montaže.
+
+BiDi Wi-Fi: +50 € · ukupno 900 €
+
+24 meseca garancije na montažu
+
+Cene važe za navedene pakete sa ugradnjom. Konačna ponuda zavisi od stanja i dimenzija kapije i eventualnih dodatnih radova ili opreme. Cena samo opreme i dostupnost potvrđuju se na upit. Kako se formira cena ugradnje? · Ostali modeli i oprema na upit.
 
 ### Automatika za kapije, garažna vrata i parking rampe
 
@@ -120,14 +134,6 @@ Automatika za različite tipove kapija i ulaznih sistema.
 
 ### Ugradnja motora za kapije – naši radovi
 
-Pogledajte primere montaže i realizovanih radova.
-
-### Najtraženije usluge
-
-Direktne stranice za najčešće potrebe korisnika.
-
-### Od procene do gotove automatike
-
 Dokumentacija i izvori:
 
 - [Kalkulator A/B kotaFabričke mere i geometrija montaže krilne kapije.](https://pericsistemi.rs/kalkulator-ab-kota.html)
@@ -140,7 +146,7 @@ Izvor: https://pericsistemi.rs/usluge.html
 
 Ugradnja motora za klizne i krilne kapije, garažna vrata Nice Spido i Spider, parking rampe, servis kapijske automatike i elektroinstalacije širom Srbije.
 
-Za klizne kapije do 400 kg paket automatizacije sa ugradnjom je od 550 €.
+Paketi sa ugradnjom: Nice Road 400 – 550 € (do 400 kg), Nice Robo 600 – 650 € (do 600 kg), Nice TOO 3024 – 850 € za dvokrilne kapije. Doplata za BiDi Wi-Fi: 50 €.
 
 Ugradnja motora za klizne i krilne kapije, garažna vrata, automatske parking rampe, servis kapijske automatike i elektroinstalaciona priprema automatizovanih ulaza.
 
@@ -450,13 +456,11 @@ Radimo sa automatizacijom renomiranih proizvođača, uključujući Nice, FAAC, B
 
 ### Koliko košta ugradnja motora za kliznu kapiju?
 
-Za klizne kapije do 400 kg početna cena automatizacije sa ugradnjom je od 550 €. Paket uključuje motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača. Model motora i konačna cena potvrđuju se prema stanju, dimenzijama i načinu korišćenja kapije. Dodatne radove i opremu preciziramo u ponudi.
+Nice Road 400 za klizne kapije do 400 kg – 550 €; Nice Robo 600 za klizne kapije do 600 kg – 650 €. Oba paketa uključuju motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača. Doplata za BiDi Wi-Fi je 50 € po paketu (ukupno 600 € ili 700 €). Cene važe za navedene pakete sa ugradnjom. Konačna ponuda zavisi od stanja i dimenzija kapije i eventualnih dodatnih radova ili opreme. Cena samo opreme i dostupnost potvrđuju se na upit.
 
 Na montažne radove koje izvrši Perić Sistemi dajemo garanciju od 24 meseca. Garancija na opremu iznosi 2 godine, prema garantnim uslovima proizvođača i pratećoj dokumentaciji.
 
 Cena zavisi od izabranog motora, dimenzija i stanja kapije, potrebne zupčaste letve, sigurnosne opreme, elektroinstalacije i složenosti montaže. Za početnu procenu pošaljite fotografiju kapije, približne dimenzije i informaciju o tome koliko se često koristi. Više informacija o formiranju cene nalazi se u našem vodiču koliko košta motor za kapiju.
-
-### Ugradnja motora za klizne kapije širom Srbije
 
 
 
@@ -478,7 +482,7 @@ Pouzdana automatizacija dvokrilnih kapija zahteva pravilan izbor pogona za svako
 
 ### Koliko košta motor za dvokrilnu kapiju?
 
-Početna cena automatizacije dvokrilne kapije je od 850 €. Za preciznu ponudu potrebne su dužine oba krila, fotografije stubova i šarki, smer otvaranja i stanje mehanike.
+Paket Nice TOO 3024 za dvokrilnu kapiju sa ugradnjom je 850 €. Doplata za BiDi Wi-Fi je 50 € (ukupno 900 €). Sadržaj kompleta i pogodnost za konkretnu dvokrilnu kapiju potvrđujemo prema dimenzijama krila, stubovima i uslovima montaže. Za preciznu ponudu potrebne su dužine oba krila, fotografije stubova i šarki, smer otvaranja i stanje mehanike.
 
 ### Šta se proverava pre izbora?
 
@@ -754,6 +758,8 @@ Nice motori za klizne i dvokrilne kapije, garažna vrata Spido i Spider i parkin
 
 NICE • MOTORI I AUTOMATIKA
 
+Nice Road 400 za klizne kapije do 400 kg – 550 €; Nice Robo 600 za klizne kapije do 600 kg – 650 €. Oba paketa uključuju motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača. Doplata za BiDi Wi-Fi je 50 € po paketu (ukupno 600 € ili 700 €). Nice TOO 3024 za dvokrilne kapije – 850 €, sa BiDi Wi-Fi 900 €. Sadržaj kompleta i pogodnost za konkretnu dvokrilnu kapiju potvrđujemo prema dimenzijama krila, stubovima i uslovima montaže. Cene važe za navedene pakete sa ugradnjom. Konačna ponuda zavisi od stanja i dimenzija kapije i eventualnih dodatnih radova ili opreme. Cena samo opreme i dostupnost potvrđuju se na upit.
+
 Poređenje Nice, FAAC, Key i Cardin motora →
 
 Pregled Nice pogona za klizne i dvokrilne kapije, garažna vrata i parking rampe. Tehnički podaci proveravaju se prema zvaničnoj dokumentaciji konkretnog modela. Perić Sistemi ugrađuje i podešava odgovarajuću automatiku širom Srbije.
@@ -788,20 +794,6 @@ Robo 600 (RO600) | Klizna, 230 V | Do 600 kg; elektromehanički krajnji prekida�
 
 Robo 1000 / 1500 | Klizna | Do 1000 / 1500 kg, prema modelu | Uputstva
 
-Run 400 / Run 1200 / Run 1500 | Klizna | Različite klase, uključujući 400, 1200 i 1500 kg | Nice katalog
-
-Run HS | Klizna, Hi-Speed | Dokumentovane izvedbe uključuju RUN400HS i RUN1200HS | Uputstva
-
-Drive 300 / 500 / 600 / 1000 | Klizna | Više klasa primene prema modelu | Nice dokumentacija
-
-Road / RoadKit | Klizna | Modeli do približno 400 kg u dokumentovanim izvedbama | Katalog
-
-Thor 1500 | Klizna | Do 1500 kg prema dokumentaciji | Uputstva
-
-Rush 600 / 1000 | Klizna | Do 600 / 1000 kg prema modelu | Katalog
-
-TUB | Klizna, industrijska | Do 3500 kg u dokumentovanim konfiguracijama | Uputstva
-
 Dokumentacija i izvori:
 
 - [Originalni Nice katalog Spido / Spider (PDF) →](https://www.niceforyou.com/sites/default/files/upload/catalogues-brochures/Nice_Brochure_Spido_Spider_EN.pdf)
@@ -826,13 +818,19 @@ Dokumentacija i izvori:
 
 Izvor: https://pericsistemi.rs/nice-robo-600.html
 
-Nice Robo 600: tehnički podaci, srpsko uputstvo, dokumentacija i profesionalna ugradnja motora za klizne kapije do 600 kg. Perić Sistemi, Srbija.
+Nice Robo 600 do 600 kg: komplet sa ugradnjom 650 €. 4 m letve, fotoćelije, lampa, 2 daljinca. BiDi Wi-Fi +50 €. Tehnički podaci i uputstvo.
 
 NICE • ROBO 600
 
+Paket uključuje motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača.
+
+Doplata za BiDi Wi-Fi: 50 €. Ukupno sa BiDi Wi-Fi: 700 €.
+
+24 meseca garancije na montažu. Cena same opreme i dostupnost na upit. Dodatni radovi i oprema se potvrđuju u ponudi.
+
 Nice · Motori za klizne kapije
 
-Cena i dostupnost na upit
+Cena same opreme i dostupnost na upit
 
 Nice Robo 600 je elektromehanički motor sa reduktorom za automatizaciju kliznih kapija. Zvanična dokumentacija navodi granicu težine do 600 kg i granicu krila do 8 m, uz ograničenja koja zavise od dužine i mase kapije.
 
@@ -902,13 +900,19 @@ Dokumentacija i izvori:
 
 Izvor: https://pericsistemi.rs/nice-road-400.html
 
-Nice Road 400: tehnički podaci, ograničenja, dokumentacija i profesionalna ugradnja motora za klizne kapije do 400 kg. Perić Sistemi, Srbija.
+Nice Road 400 do 400 kg: komplet sa ugradnjom 550 €. 4 m letve, fotoćelije, lampa, 2 daljinca. BiDi Wi-Fi +50 €. Tehnički podaci i uputstvo.
 
 NICE • ROAD 400
 
+Paket uključuje motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača.
+
+Doplata za BiDi Wi-Fi: 50 €. Ukupno sa BiDi Wi-Fi: 600 €.
+
+24 meseca garancije na montažu. Cena same opreme i dostupnost na upit. Dodatni radovi i oprema se potvrđuju u ponudi.
+
 Nice · Motori za klizne kapije
 
-Cena i dostupnost na upit
+Cena same opreme i dostupnost na upit
 
 Nice ROAD400 je elektromehanički motoreduktor za automatizaciju stambenih kliznih kapija sa ugrađenom upravljačkom jedinicom i radio prijemnikom.
 
@@ -1764,7 +1768,7 @@ Dokumentacija i izvori:
 
 Izvor: https://pericsistemi.rs/koliko-kosta-motor-za-kapiju.html
 
-Koliko košta motor za kapiju sa ugradnjom? Klizne do 400 kg od 550 €, dvokrilne od 850 €. Pogledajte šta utiče na cenu i zatražite individualnu procenu.
+Nice paketi sa ugradnjom: Road 400 – 550 €, Robo 600 – 650 €, TOO 3024 – 850 €. BiDi Wi-Fi +50 €. Uporedite sadržaj i zatražite procenu.
 
 VODIČ ZA KUPOVINU
 
@@ -1788,19 +1792,25 @@ Centrala, prijemnik, daljinski upravljači, fotocelije, signalna lampa i drugi e
 
 Priprema napajanja, kabliranje, mehanička priprema i dodatni radovi utiču na obim ugradnje.
 
-### Početna cena automatizacije
+### Potvrđeni Nice paketi sa ugradnjom
 
-Paket uključuje motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača.
+Model | Paket sa ugradnjom | BiDi Wi-Fi | Ukupno sa Wi-Fi
+
+Nice Road 400 | 550 € | +50 € | 600 €
+
+Nice Robo 600 | 650 € | +50 € | 700 €
+
+Nice TOO 3024 | 850 € | +50 € | 900 €
+
+Road 400 i Robo 600 uključuju motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača.
+
+Sadržaj kompleta i pogodnost za konkretnu dvokrilnu kapiju potvrđujemo prema dimenzijama krila, stubovima i uslovima montaže.
 
 Na montažne radove koje izvrši Perić Sistemi dajemo garanciju od 24 meseca. Garancija na opremu iznosi 2 godine, prema garantnim uslovima proizvođača i pratećoj dokumentaciji.
 
-Model motora i konačna cena potvrđuju se prema stanju, dimenzijama i načinu korišćenja kapije. Dodatne radove i opremu preciziramo u ponudi.
+Cene važe za navedene pakete sa ugradnjom. Konačna ponuda zavisi od stanja i dimenzija kapije i eventualnih dodatnih radova ili opreme. Cena samo opreme i dostupnost potvrđuju se na upit.
 
-Pregled osnovnog paketa i dodatnih opcija →
-
-Dvokrilne kapije: od 850 €.
-
-Ovo su početne, orijentacione cene automatizacije sa ugradnjom. Konačna ponuda zavisi od izabranog pogona, dodatne opreme, stanja i dimenzija kapije, potrebnih elektroinstalacija i obima radova. Tačan iznos potvrđuje se nakon provere konkretne kapije i konfiguracije.
+Pogledajte ponude i tehničke detalje →
 
 ### Kako uporediti dve ponude za automatiku?
 
@@ -2240,7 +2250,7 @@ Izvor: https://pericsistemi.rs/oprema.html
 
 Motori za kapije, parking rampe, garažna vrata, fotoćelije, daljinci i centrale. FAAC, Nice, Cardin i Key Automation – oprema sa ili bez montaže.
 
-Za opremu cena i dostupnost potvrđuju se na upit. Na montažne radove koje izvrši Perić Sistemi dajemo garanciju od 24 meseca.
+Za opremu bez ugradnje cena i dostupnost potvrđuju se na upit. Cene tri Nice paketa sa ugradnjom navedene su uz odgovarajuće modele. Na montažne radove koje izvrši Perić Sistemi dajemo garanciju od 24 meseca.
 
 Tražite rezervni deo za FAAC? Otvorite katalog delova →
 
@@ -2262,6 +2272,10 @@ Video se učitava sa Instagrama kada otvorite prikaz.
 
 Otvori originalni snimak na Instagramu ↗ · Video radovi Perić Sistemi →
 
+Paket sa ugradnjom: 550 €BiDi Wi-Fi +50 € (ukupno 600 €)
+
+Paket sa ugradnjom: 650 €BiDi Wi-Fi +50 € (ukupno 700 €)
+
 Napomena: kod kliznih kapija masa nije jedini kriterijum. Proveravaju se dužina, stanje mehanike, nagib, zupčasta letva, intenzitet rada i konkretna verzija pogona.
 
 ### Motori za dvokrilne kapije
@@ -2271,6 +2285,8 @@ Napomena: kod kliznih kapija masa nije jedini kriterijum. Proveravaju se dužina
 Video se učitava sa Instagrama kada otvorite prikaz.
 
 Otvori originalni snimak na Instagramu ↗ · Video radovi Perić Sistemi →
+
+Paket sa ugradnjom: 850 €BiDi Wi-Fi +50 € (ukupno 900 €)
 
 Kod krilnih kapija proveravaju se masa i dužina svakog krila, položaj šarki, geometrija, ugao otvaranja, vetrovno opterećenje i intenzitet korišćenja.
 
@@ -2311,10 +2327,6 @@ Izaberite modele iste kategorije i uporedite primenu, dimenzije, brzinu, napon i
 ### Katalog po proizvođaču
 
 Pregledaj modele po brendu. Na stranicama proizvođača nalaze se modeli, tehničke karakteristike, fotografije proizvoda gde su dostupne i linkovi ka originalnim katalozima i uputstvima.
-
-FAAC rampe – katalog modela → · Nice rampe – S4BAR, M-BAR i L9BAR → · Ugradnja parking rampi → · FAAC dodatna oprema → · Key SUN i TURBO S – modeli →
-
-### Kako biramo automatiku za kapiju
 
 Dokumentacija i izvori:
 
@@ -2756,15 +2768,27 @@ Za pripremu poruke uključite JavaScript ili koristite telefon, WhatsApp ili e-m
 
 Radno vreme: 08–17 h. Odgovor na upit u roku od 1 sata tokom radnog vremena.
 
-Klizne kapije do 400 kg: od 550 € sa ugradnjom
+Nice Road 400: 550 €
 
-Paket: Motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača.
+Sa BiDi Wi-Fi: 600 € (+50 €)
+
+Nice Robo 600: 650 €
+
+Sa BiDi Wi-Fi: 700 € (+50 €)
+
+Nice TOO 3024: 850 €
+
+Sa BiDi Wi-Fi: 900 € (+50 €)
+
+Road 400 i Robo 600 uključuju motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača.
+
+Sadržaj kompleta i pogodnost za konkretnu dvokrilnu kapiju potvrđujemo prema dimenzijama krila, stubovima i uslovima montaže.
 
 24 meseca garancije na montažu.
 
-Dvokrilne kapije: od 850 €
+Cene važe za navedene pakete sa ugradnjom. Konačna ponuda zavisi od stanja i dimenzija kapije i eventualnih dodatnih radova ili opreme. Cena samo opreme i dostupnost potvrđuju se na upit.
 
-Cene su početne. Konačna ponuda zavisi od izabranog pogona, dodatne opreme, stanja kapije i obima montažnih radova.
+Za opciju BiDi Wi-Fi navedite želju u dodatnom opisu.
 
 Pozovite 065 576 4215
 
@@ -5830,6 +5854,12 @@ Nice TOO motori za dvokrilne kapije – uporedite 24 V i 230 V izvedbe, hod, du�
 
 Nice · linearni pogoni
 
+Sadržaj kompleta i pogodnost za konkretnu dvokrilnu kapiju potvrđujemo prema dimenzijama krila, stubovima i uslovima montaže.
+
+Doplata za BiDi Wi-Fi: 50 €. Ukupno sa BiDi Wi-Fi: 900 €.
+
+24 meseca garancije na montažu. Cena same opreme i dostupnost na upit. Dodatni radovi i oprema se potvrđuju u ponudi.
+
 Tri teleskopska elektromehanička pogona za jednokrilne i dvokrilne kapije. Pravi izbor određuju geometrija montaže, dužina i masa svakog krila, učestalost korišćenja i odgovarajuća centrala.
 
 ### Tehničke karakteristike po modelu
@@ -7152,11 +7182,17 @@ Dokumentacija i izvori:
 
 Izvor: https://pericsistemi.rs/proizvod-nice-too3024.html
 
-Nice TOO3024: 24 V DC; krilo do 3 m i do 300 kg (u granicama dijagrama primene); hod 400 mm; IP54. Cena na upit i stručna provera.
+Nice TOO 3024 za dvokrilne kapije: paket sa ugradnjom 850 €, BiDi Wi-Fi +50 €. Specifikacije, dokumentacija i ponuda.
+
+Sadržaj kompleta i pogodnost za konkretnu dvokrilnu kapiju potvrđujemo prema dimenzijama krila, stubovima i uslovima montaže.
+
+Doplata za BiDi Wi-Fi: 50 €. Ukupno sa BiDi Wi-Fi: 900 €.
+
+24 meseca garancije na montažu. Cena same opreme i dostupnost na upit. Dodatni radovi i oprema se potvrđuju u ponudi.
 
 Nice · Motori za krilne kapije
 
-Cena i dostupnost na upit
+Cena same opreme i dostupnost na upit
 
 24 V DC.
 
