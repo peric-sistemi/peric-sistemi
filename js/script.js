@@ -342,8 +342,9 @@
           total++;
           const searchable = normalize(item.textContent || "");
           const name = normalize(item.dataset.productName || searchable);
+          const itemBrand = normalize(item.dataset.productBrand || "");
           const matches = (selected === "all" || selected === category || (selected === "overview" && Boolean(query || brand))) &&
-            (!brand || name.includes(brand)) &&
+            (!brand || (itemBrand ? itemBrand === brand : name.includes(brand))) &&
             (!query || query.split(/\s+/).every(term => (normalize(heading) + " " + searchable).includes(term)));
           item.hidden = !matches;
           if (matches) { visible++; cardVisible++; }
@@ -371,6 +372,13 @@
       if (selected !== "overview") document.querySelector(".catalog-grid")?.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
     }));
     window.addEventListener("popstate", () => { selected = categoryFromURL(); showSelectedDemo(); filterCatalog(); });
+    document.getElementById("catalog-reset")?.addEventListener("click", () => {
+      catalogInput.value = "";
+      if (brandSelect) brandSelect.value = "";
+      selected = "overview";
+      const url = new URL(location.href); url.searchParams.delete("kat"); url.hash = "catalog-products";
+      history.replaceState(null, "", url); showSelectedDemo(); filterCatalog(); catalogInput.focus();
+    });
     catalogInput.addEventListener("input", filterCatalog);
     brandSelect?.addEventListener("change", filterCatalog);
     filterCatalog();
@@ -465,7 +473,7 @@ document.querySelectorAll('img.product-photo, .ps-visual-product img').forEach(i
     if (state === "yes" && started) window.gtag("event", name, pageFields);
   };
   // Fixed result events only. Never accept user-supplied values, photo data or message text.
-  const toolEvents = new Set(["diagnosis_completed","compatibility_checked","project_created","ramp_quote_prepared"]);
+  const toolEvents = new Set(["diagnosis_completed","compatibility_checked","project_created","ramp_quote_prepared","estimate_completed"]);
   window.addEventListener("ps-tool-result", e => {
     if (toolEvents.has(e.detail)) track(e.detail);
   });
@@ -555,6 +563,7 @@ document.querySelectorAll('img.product-photo, .ps-visual-product img').forEach(i
       const href = a.getAttribute("href") || "";
       if (/^tel:/i.test(href)) track("contact_phone_click");
       else if (/^mailto:/i.test(href)) track("contact_email_click");
+      else if (/^viber:/i.test(href)) track("contact_viber_click");
       else {
         try {
           const url = new URL(href, location.origin);
@@ -565,12 +574,14 @@ document.querySelectorAll('img.product-photo, .ps-visual-product img').forEach(i
         } catch (_) {}
       }
     }
+    if (target?.closest("#estimate-wa")) { track("estimate_whatsapp_click"); track("contact_whatsapp_click"); }
+    if (target?.closest("#estimate-email")) { track("estimate_email_click"); track("contact_email_click"); }
+    if (target?.closest("#estimate-open")) track("estimate_viber_click");
     if (target?.closest("#send-whatsapp")) track("contact_whatsapp_click");
     if (target?.closest(".selector-action")) track("calculator_use");
   }, true);
   document.addEventListener("submit", e => {
     if (e.target.id === "equipment-calculator") track("calculator_use");
-    if (e.target.id === "estimate-form") track("estimate_whatsapp_click");
   }, true);
   window.addEventListener("storage", e => {
     if (e.key === KEY && started) {
@@ -593,7 +604,7 @@ const root=host.attachShadow({mode:'open'})
 root.innerHTML=`<style>
 *{box-sizing:border-box;font:inherit}section{position:fixed;bottom:max(19px,env(safe-area-inset-bottom));left:16px;z-index:9990;font:15px/1.45 system-ui;color:#202127;text-align:left}
 button,a,input{border:0;border-radius:14px;padding:10px 13px;color:#181818;background:#ff8525;font-weight:650;cursor:pointer;text-decoration:none}
-#start{border-radius:28px;box-shadow:0 4px 20px #0003;padding:13px 18px}
+#start{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-shadow:0 4px 20px #0003;padding:0;font-size:23px;line-height:1}#start:focus-visible{outline:3px solid #17191b;outline-offset:3px}@media(min-width:1500px){section{left:max(16px,calc((100vw - 1240px)/2 - 64px))}}
 article{width:min(386px,calc(100vw - 32px));height:min(595px,calc(100dvh - 42px));background:#f5f5f4;border-radius:21px;box-shadow:0 8px 48px #0004;overflow:hidden;display:flex;flex-direction:column;border:1px solid #ddd}
 [hidden]{display:none!important}header,form,nav{display:flex;align-items:center;gap:7px;padding:12px;background:white;flex-wrap:wrap}
 header{background:#191a1c;color:white}strong{font-weight:750;flex:1}small{display:block;font-size:12px;color:#ffad69}header button{background:#303236;color:white;padding:8px}
@@ -601,7 +612,7 @@ main{flex:1;overflow:auto;padding:14px;overscroll-behavior:contain}p{background:
 .me{margin-left:auto;background:#ffe1c7;border-radius:14px 14px 3px 14px;width:fit-content}
 nav{background:transparent;padding:0 12px 10px}nav button{border:1px solid #e47b25;background:white;font-size:14px}input{flex:1;min-width:0;background:#f3f4f5;font-weight:400;cursor:text;font-size:16px}
 a{display:block;background:#174e39;color:white;text-align:center;margin-top:6px}.models{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.models a{color:#723000;background:#ffe1c7;font-size:14px;padding:8px 10px}footer{font-size:12px;padding:8px 13px;background:white;color:#51535a}
-</style><section><button id="start" aria-expanded="false">💬 Pitajte savetnika</button><article hidden aria-label="Savetnik za automatiku"><header><strong>Perić Sistemi<small></small></strong><button id="new">Ispočetka</button><button id="close" aria-label="Zatvori">✕</button></header><main role="log" aria-live="polite"></main><nav></nav><form><input aria-label="Vaš odgovor" maxlength="600" autocomplete="off" required><button>Pošalji</button></form><footer></footer></article></section>`
+</style><section><button id="start" aria-expanded="false" aria-label="Pitajte savetnika" title="Pitajte savetnika">💬</button><article hidden aria-label="Savetnik za automatiku"><header><strong>Perić Sistemi<small></small></strong><button id="new">Ispočetka</button><button id="close" aria-label="Zatvori">✕</button></header><main role="log" aria-live="polite"></main><nav></nav><form><input aria-label="Vaš odgovor" maxlength="600" autocomplete="off" required><button>Pošalji</button></form><footer></footer></article></section>`
 const $=s=>root.querySelector(s),log=$('main'),input=$('input'),form=$('form'),nav=$('nav')
 let history,values,questions,run=0,busy
 function say(t,user=false){const p=document.createElement('p');p.textContent=t;if(user)p.className='me';log.append(p);log.scrollTop=log.scrollHeight}
