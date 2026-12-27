@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'), assert=require('node:assert/strict'), fs=require('node:fs'), path=require('node:path');
 const site=path.resolve(__dirname,'..');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.webp':'image/webp','.svg':'image/svg+xml','.png':'image/png'};
-const files=['/','/usluge.html','/oprema.html','/brza-procena.html','/galerija.html','/priprema-temelja-i-kablova.html','/nice-road-400.html','/upravjacke-centrale-za-kapije.html','/digitalni-projektant-kapije.html','/kalkulator-ab-kota.html'];
+const files=['/','/usluge.html','/oprema.html','/brza-procena.html','/galerija.html','/priprema-temelja-i-kablova.html','/nice-road-400.html','/upravjacke-centrale-za-kapije.html','/digitalni-projektant-kapije.html','/kalkulator-ab-kota.html','/kontakt.html','/o-nama.html','/ugradnja-motora-za-kapije.html','/motori-za-klizne-kapije.html','/koliko-kosta-motor-za-kapiju.html'];
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  try{
@@ -21,7 +21,18 @@ const files=['/','/usluge.html','/oprema.html','/brza-procena.html','/galerija.h
    const button=p.locator('#ps-savetnik').locator('#start');assert(await button.isVisible(),file+' advisor trigger');
    const dim=await button.boundingBox();assert(dim.width<=50&&dim.height<=50,'compact advisor launcher');
  }
- await p.goto('https://pericsistemi.rs/usluge.html');
+ await p.goto('https://pericsistemi.rs/');
+ const offers=p.locator('#paketi-automatike');
+ assert(await offers.isVisible());
+ assert.equal(await offers.locator('.ps-offer-main li').count(),5);
+ assert((await offers.locator('.ps-offer-main').innerText()).includes('od 550 €'));
+ assert((await offers.locator('.ps-offer-main').innerText()).includes('24 meseca garancije na montažu'));
+ assert((await offers.locator('.ps-offer-main').innerText()).includes('4 m zupčaste letve'));
+ assert((await p.locator('.ps-commercial-hero').innerText()).includes('08–17 h'));
+ await offers.locator('.ps-offer-main a').click();
+ assert.equal(new URL(p.url()).pathname,'/brza-procena.html');
+ assert((await p.locator('.estimate-aside').innerText()).includes('24 meseca garancije na montažu'));
+  await p.goto('https://pericsistemi.rs/usluge.html');
  assert.equal(await p.locator('.service:has(h2:text-is("Ugradnja motora za krilne kapije")) .fa-door-open').count(),1);
  await p.goto('https://pericsistemi.rs/oprema.html');
  await p.fill('#catalog-search-input','Nice Road');

@@ -1793,3 +1793,28 @@ body a.ps-viber:hover{filter:brightness(.85)}
 /* The consent prompt takes precedence over floating contact controls. */
 @media(max-width:650px){body:has(#ps-analytics-choice:not([hidden])) #ps-savetnik,body:has(#ps-analytics-choice:not([hidden])) .floating-whatsapp{visibility:hidden}}
 .ps-catalog-reset{border:1px solid #d8d3cd;border-radius:8px;background:#fff;color:#8a3d00;padding:9px 13px;margin-top:8px;min-height:44px;font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+
+/* Commercial clarity, scoped to confirmed packages and contact information. */
+.ps-commercial-section{background:#f6f7f9;padding:56px 0;scroll-margin-top:100px;color:#18212b}
+.ps-commercial-section h2{margin:0 0 10px;text-align:left;color:#17212b}
+.ps-commercial-intro{margin:0 0 24px;color:#46515d}
+.ps-offer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.ps-offer-card{min-width:0;padding:24px;border:1px solid #d8e0e8;border-radius:16px;background:white;display:flex;flex-direction:column;gap:12px;color:#17212b;overflow-wrap:anywhere}
+.ps-offer-main{border:2px solid #c65100;box-shadow:0 6px 22px #18212b0d}
+.ps-offer-card h3{font-size:1.2rem;line-height:1.35;margin:0;color:#17212b}
+.ps-offer-price{font-size:1.95rem;font-weight:800;line-height:1.2;color:#a84000}
+.ps-offer-price span{display:block;font-size:.9rem;font-weight:600;color:#46515d;margin-top:4px}
+.ps-offer-on-request{font-size:1.55rem}
+.ps-offer-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ps-offer-list li{margin:0;padding-left:23px;position:relative;color:#18212b}
+.ps-offer-list li:before{content:"✓";position:absolute;left:0;color:#a84000;font-weight:800}
+.ps-offer-card p{margin:0;color:#46515d;line-height:1.55}
+.ps-offer-link{display:block;margin-top:auto;padding:12px 0 0;color:#a84000;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ps-offer-scope{margin:18px 0 0;color:#46515d;line-height:1.65}
+.ps-commercial-note{border:1px solid #d9e0e7;border-left:4px solid #c65100;border-radius:10px;padding:16px 20px;margin:20px 0;background:#f8fafc;color:#18212b;overflow-wrap:anywhere}
+.ps-commercial-note p{margin:7px 0;color:#293746;line-height:1.6}
+.ps-commercial-note a,.ps-offer-scope a{color:#a84000;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.hero-price-note a{color:inherit;text-decoration:underline;font-weight:700}
+.hero .ps-commercial-hero{font-size:.91rem;line-height:1.5;margin:8px 0 12px;font-weight:600}
+@media(max-width:900px){.ps-offer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ps-offer-main{grid-column:1/-1}}
+@media(max-width:600px){.ps-commercial-section{padding:36px 0}.ps-offer-grid{grid-template-columns:minmax(0,1fr)}.ps-offer-main{grid-column:auto}.ps-offer-card{padding:18px}.ps-offer-price{font-size:1.75rem}.ps-commercial-note{padding:13px 14px}}
