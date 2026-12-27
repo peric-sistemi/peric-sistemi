@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'), assert=require('node:assert/strict'), fs=require('node:fs'), path=require('node:path');
 const site=path.resolve(__dirname,'..');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.webp':'image/webp','.svg':'image/svg+xml','.png':'image/png'};
-const files=['/','/usluge.html','/oprema.html','/brza-procena.html','/galerija.html','/priprema-temelja-i-kablova.html','/nice-road-400.html','/upravjacke-centrale-za-kapije.html','/digitalni-projektant-kapije.html','/kalkulator-ab-kota.html','/kontakt.html','/o-nama.html','/ugradnja-motora-za-kapije.html','/motori-za-klizne-kapije.html','/koliko-kosta-motor-za-kapiju.html'];
+const files=['/','/usluge.html','/oprema.html','/brza-procena.html','/galerija.html','/priprema-temelja-i-kablova.html','/nice-road-400.html','/upravjacke-centrale-za-kapije.html','/digitalni-projektant-kapije.html','/kalkulator-ab-kota.html','/kontakt.html','/o-nama.html','/ugradnja-motora-za-kapije.html','/motori-za-klizne-kapije.html','/koliko-kosta-motor-za-kapiju.html','/nice-robo-600.html','/proizvod-nice-too3024.html'];
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  try{
@@ -25,12 +25,23 @@ const files=['/','/usluge.html','/oprema.html','/brza-procena.html','/galerija.h
  const offers=p.locator('#paketi-automatike');
  assert(await offers.isVisible());
  assert.equal(await offers.locator('.ps-offer-main li').count(),5);
- assert((await offers.locator('.ps-offer-main').innerText()).includes('od 550 €'));
+ assert((await offers.locator('.ps-offer-main').innerText()).includes('550 €'));
  assert((await offers.locator('.ps-offer-main').innerText()).includes('24 meseca garancije na montažu'));
  assert((await offers.locator('.ps-offer-main').innerText()).includes('4 m zupčaste letve'));
  assert((await p.locator('.ps-commercial-hero').innerText()).includes('08–17 h'));
- await offers.locator('.ps-offer-main a').click();
+ for (const [model,price,total] of [['nice-road-rd400',550,600],['nice-robo-600-ro600',650,700],['nice-too3024',850,900]]) {
+   const card=offers.locator('[data-package="'+model+'"]');
+   assert(await card.isVisible());
+   assert((await card.innerText()).includes(price+' €'));
+   assert((await card.innerText()).includes(total+' €'));
+   assert((await card.innerText()).includes('+50 €'));
+   assert.equal(await card.locator('.ps-offer-link').getAttribute('href'),'/brza-procena.html?model='+model);
+   await card.locator('img').scrollIntoViewIfNeeded();
+   assert(await card.locator('img').evaluate(async im=>{await im.decode();return im.naturalWidth>0}));
+ }
+ await offers.locator('.ps-offer-main .ps-offer-link').click();
  assert.equal(new URL(p.url()).pathname,'/brza-procena.html');
+ assert.equal(await p.locator('#estimate-model').inputValue(),'nice-road-rd400');
  assert((await p.locator('.estimate-aside').innerText()).includes('24 meseca garancije na montažu'));
   await p.goto('https://pericsistemi.rs/usluge.html');
  assert.equal(await p.locator('.service:has(h2:text-is("Ugradnja motora za krilne kapije")) .fa-door-open').count(),1);
