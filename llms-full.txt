@@ -14,7 +14,7 @@
 
 - Miloš Perić, vlasnik i monter, samostalno vodi Perić Sistemi i izvodi radove na terenu iz Kostolca. Sa njim direktno dogovarate izbor opreme, montažu i servis.
 - Radno vreme: 08–17 h. Odgovor na upit u roku od 1 sata tokom radnog vremena.
-- Nice Road 400 za klizne kapije do 400 kg – 550 €; Nice Robo 600 za klizne kapije do 600 kg – 650 €. Oba paketa uključuju motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača. Doplata za BiDi Wi-Fi je 50 € po paketu (ukupno 600 € ili 700 €). Nice TOO 3024 za dvokrilne kapije – 850 €, sa BiDi Wi-Fi 900 €. Sadržaj kompleta i pogodnost za konkretnu dvokrilnu kapiju potvrđujemo prema dimenzijama krila, stubovima i uslovima montaže. Cene važe za navedene pakete sa ugradnjom. Konačna ponuda zavisi od stanja i dimenzija kapije i eventualnih dodatnih radova ili opreme. Cena samo opreme i dostupnost potvrđuju se na upit.
+- Nice Road 400 za klizne kapije do 400 kg – 550 €; Nice Robo 600 za klizne kapije do 600 kg – 650 €. Oba paketa uključuju motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača. Doplata za BiDi Wi-Fi je 50 € po paketu (ukupno 600 € ili 700 €). Nice TOO 3024 za dvokrilne kapije – 850 €, sa BiDi Wi-Fi 900 €. Sadržaj kompleta i pogodnost za konkretnu dvokrilnu kapiju potvrđujemo prema dimenzijama krila, stubovima i uslovima montaže. FAAC / Genius G-BAT 300 (230 V) za dvokrilne kapije – 900 € sa ugradnjom. Paket uključuje G-BAT 300, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača. GSM modul uz doplatu od 80 € (ukupno od 980 €). Cena paketa važi samo za navedenu varijantu G-BAT 300 na 230 V. Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru. Konačna ponuda zavisi od stanja i dimenzija kapije i eventualnih dodatnih radova ili opreme. Cena samo opreme i dostupnost potvrđuju se na upit.
 - Na montažne radove koje izvrši Perić Sistemi dajemo garanciju od 24 meseca. Garancija na opremu iznosi 2 godine, prema garantnim uslovima proizvođača i pratećoj dokumentaciji.
 - Cena opreme bez ugradnje i dostupnost pojedinačnih modela: na upit.
 
@@ -22,7 +22,7 @@
 
 Izvor: https://pericsistemi.rs/
 
-Nice Road 400: 550 €, Robo 600: 650 €, TOO 3024: 850 € sa ugradnjom. BiDi Wi-Fi +50 €. Motori, rampe i servis širom Srbije.
+Paketi sa ugradnjom do 100 km od Kostolca: Nice Road 400 550 €, Robo 600 650 €, TOO 3024 850 €, FAAC G-BAT 300 900 €. Dalje po dogovoru.
 
 Ugradnja automatike za klizne i krilne kapije, motora za garažna vrata Nice Spido i Spider, automatskih parking rampi i elektroinstalacije za automatizovane ulaze. Terenski rad širom Srbije.
 
@@ -46,7 +46,7 @@ Ugradnja automatike za klizne i krilne kapije, motora za garažna vrata Nice Spi
 
 ### Automatizacija kapije: šta dobijate za cenu ugradnje?
 
-Uporedite kompletnu ponudu, a ne samo cenu motora. Izbor pogona zavisi od vaše kapije.
+Uporedite kompletnu ponudu, a ne samo cenu motora. Izbor pogona zavisi od vaše kapije. Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru.
 
 ### Nice Road 400
 
@@ -74,7 +74,15 @@ BiDi Wi-Fi: +50 € · ukupno 900 €
 
 24 meseca garancije na montažu
 
-Cene važe za navedene pakete sa ugradnjom. Konačna ponuda zavisi od stanja i dimenzija kapije i eventualnih dodatnih radova ili opreme. Cena samo opreme i dostupnost potvrđuju se na upit. Kako se formira cena ugradnje? · Ostali modeli i oprema na upit.
+### FAAC / Genius G-BAT 300
+
+Dvokrilne kapije · 230 V
+
+GSM modul: od 80 € doplate · ukupno od 980 €
+
+24 meseca garancije na montažu
+
+Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru. Konačna ponuda zavisi od stanja i dimenzija kapije i eventualnih dodatnih radova ili opreme. Cena samo opreme i dostupnost potvrđuju se na upit. Kako se formira cena ugradnje? · Ostali modeli i oprema na upit.
 
 ### Automatika za kapije, garažna vrata i parking rampe
 
@@ -120,20 +128,6 @@ Radimo sa proverenim proizvođačima opreme za automatizaciju kapija.
 
 Automatika za kapije, garažna vrata (Spido i Spider) i prateća oprema.
 
-### FAAC
-
-Pogoni i sistemi automatizacije za privatne i poslovne objekte.
-
-### Cardin
-
-Rešenja za automatizaciju kapija i daljinsko upravljanje.
-
-### Key Automation
-
-Automatika za različite tipove kapija i ulaznih sistema.
-
-### Ugradnja motora za kapije – naši radovi
-
 Dokumentacija i izvori:
 
 - [Kalkulator A/B kotaFabričke mere i geometrija montaže krilne kapije.](https://pericsistemi.rs/kalkulator-ab-kota.html)
@@ -146,7 +140,7 @@ Izvor: https://pericsistemi.rs/usluge.html
 
 Ugradnja motora za klizne i krilne kapije, garažna vrata Nice Spido i Spider, parking rampe, servis kapijske automatike i elektroinstalacije širom Srbije.
 
-Paketi sa ugradnjom: Nice Road 400 – 550 € (do 400 kg), Nice Robo 600 – 650 € (do 600 kg), Nice TOO 3024 – 850 € za dvokrilne kapije. Doplata za BiDi Wi-Fi: 50 €.
+Paketi sa ugradnjom: Nice Road 400 – 550 € (do 400 kg), Nice Robo 600 – 650 € (do 600 kg), Nice TOO 3024 – 850 € za dvokrilne kapije. Doplata za BiDi Wi-Fi za Nice pakete: 50 €. FAAC G-BAT 300 (230 V) – 900 € sa ugradnjom; GSM opcija od 80 € (ukupno od 980 €). Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru.
 
 Ugradnja motora za klizne i krilne kapije, garažna vrata, automatske parking rampe, servis kapijske automatike i elektroinstalaciona priprema automatizovanih ulaza.
 
@@ -332,6 +326,8 @@ PERIĆ SISTEMIMiloš Perić PR Nespecijalizovana trgovina na veliko Perić siste
 
 ### Terenski rad širom Srbije
 
+Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru.
+
 Poslovna baza je u Kostolcu. Ugradnja, procena i servis obavljaju se na lokaciji objekta, uz prethodni dogovor o terminu i obimu radova.
 
 Ne primamo klijente kao maloprodajna poslovnica.
@@ -350,7 +346,7 @@ Popunite sva polja. Otvoriće se nacrt u vašoj aplikaciji za e-poštu. Ako kori
 
 Izvor: https://pericsistemi.rs/ugradnja-motora-za-kapije.html
 
-Ugradnja motora za klizne i dvokrilne kapije širom Srbije. Klizne od 550 € sa ugradnjom, 24 meseca garancije na montažu. Zatražite procenu.
+Ugradnja motora za klizne i dvokrilne kapije. Klizne od 550 € do 100 km od Kostolca, dalje po dogovoru. 24 meseca garancije na montažu.
 
 PERIĆ SISTEMI • AUTOMATIKA ZA KAPIJE
 
@@ -414,7 +410,7 @@ Perić Sistemi organizuje procenu, ugradnju i servis na lokaciji objekta širom 
 
 Izvor: https://pericsistemi.rs/motori-za-klizne-kapije.html
 
-Motor za kliznu kapiju prema masi, dužini i intenzitetu rada. Nice, FAAC, Cardin i Key. Ugradnja od 550 € za kapije do 400 kg; konačna ponuda nakon procene.
+Motori za klizne kapije: Nice Road 400 550 € i Robo 600 650 € sa ugradnjom do 100 km od Kostolca. Dalje po dogovoru. Izbor i procena.
 
 AUTOMATIKA ZA KLIZNE KAPIJE
 
@@ -424,7 +420,7 @@ Perić Sistemi obavlja procenu, izbor i ugradnju motora za klizne kapije širom 
 
 ### Koji motor za kliznu kapiju izabrati?
 
-Za kapiju do 400 kg početna cena ugradnje je od 550 €. Masa nije jedini kriterijum: dužina kapije, stanje šine i točkića, broj otvaranja i uslovi montaže određuju odgovarajući pogon. Za teže kapije pogledajte vodiče za 600 kg i 1.000 kg.
+Za kapiju do 400 kg početna cena ugradnje je od 550 €. Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru. Masa nije jedini kriterijum: dužina kapije, stanje šine i točkića, broj otvaranja i uslovi montaže određuju odgovarajući pogon. Za teže kapije pogledajte vodiče za 600 kg i 1.000 kg.
 
 ### Kako izabrati odgovarajući motor za kliznu kapiju?
 
@@ -456,11 +452,9 @@ Radimo sa automatizacijom renomiranih proizvođača, uključujući Nice, FAAC, B
 
 ### Koliko košta ugradnja motora za kliznu kapiju?
 
-Nice Road 400 za klizne kapije do 400 kg – 550 €; Nice Robo 600 za klizne kapije do 600 kg – 650 €. Oba paketa uključuju motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača. Doplata za BiDi Wi-Fi je 50 € po paketu (ukupno 600 € ili 700 €). Cene važe za navedene pakete sa ugradnjom. Konačna ponuda zavisi od stanja i dimenzija kapije i eventualnih dodatnih radova ili opreme. Cena samo opreme i dostupnost potvrđuju se na upit.
+Nice Road 400 za klizne kapije do 400 kg – 550 €; Nice Robo 600 za klizne kapije do 600 kg – 650 €. Oba paketa uključuju motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača. Doplata za BiDi Wi-Fi je 50 € po paketu (ukupno 600 € ili 700 €). Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru. Konačna ponuda zavisi od stanja i dimenzija kapije i eventualnih dodatnih radova ili opreme. Cena samo opreme i dostupnost potvrđuju se na upit.
 
 Na montažne radove koje izvrši Perić Sistemi dajemo garanciju od 24 meseca. Garancija na opremu iznosi 2 godine, prema garantnim uslovima proizvođača i pratećoj dokumentaciji.
-
-Cena zavisi od izabranog motora, dimenzija i stanja kapije, potrebne zupčaste letve, sigurnosne opreme, elektroinstalacije i složenosti montaže. Za početnu procenu pošaljite fotografiju kapije, približne dimenzije i informaciju o tome koliko se često koristi. Više informacija o formiranju cene nalazi se u našem vodiču koliko košta motor za kapiju.
 
 
 
@@ -468,7 +462,7 @@ Cena zavisi od izabranog motora, dimenzija i stanja kapije, potrebne zupčaste l
 
 Izvor: https://pericsistemi.rs/motori-za-dvokrilne-kapije.html
 
-Motori za jednokrilne i dvokrilne kapije: Nice, FAAC, Cardin i Key. Početna cena dvokrilne automatike od 850 €. Procena prema geometriji krila i montaža.
+Dvokrilne kapije: Nice TOO 3024 850 €, FAAC G-BAT 300 900 € sa ugradnjom do 100 km od Kostolca. Wi-Fi i GSM; dalje cena po dogovoru.
 
 AUTOMATIKA ZA KRILNE KAPIJE
 
@@ -482,7 +476,15 @@ Pouzdana automatizacija dvokrilnih kapija zahteva pravilan izbor pogona za svako
 
 ### Koliko košta motor za dvokrilnu kapiju?
 
-Paket Nice TOO 3024 za dvokrilnu kapiju sa ugradnjom je 850 €. Doplata za BiDi Wi-Fi je 50 € (ukupno 900 €). Sadržaj kompleta i pogodnost za konkretnu dvokrilnu kapiju potvrđujemo prema dimenzijama krila, stubovima i uslovima montaže. Za preciznu ponudu potrebne su dužine oba krila, fotografije stubova i šarki, smer otvaranja i stanje mehanike.
+Paket uključuje G-BAT 300, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača.
+
+GSM modul: doplata od 80 €. Ukupno sa GSM modulom od 980 €.
+
+Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru.
+
+24 meseca garancije na montažu. Cena se odnosi isključivo na G-BAT 300 na 230 V; cena drugih varijanti i same opreme, dostupnost i dodatni radovi potvrđuju se na upit.
+
+Paket Nice TOO 3024 za dvokrilnu kapiju sa ugradnjom je 850 €. Doplata za BiDi Wi-Fi je 50 € (ukupno 900 €). FAAC / Genius G-BAT 300 (230 V) za dvokrilne kapije – 900 € sa ugradnjom. Paket uključuje G-BAT 300, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača. GSM modul uz doplatu od 80 € (ukupno od 980 €). Cena paketa važi samo za navedenu varijantu G-BAT 300 na 230 V. Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru. Sadržaj kompleta i pogodnost za konkretnu dvokrilnu kapiju potvrđujemo prema dimenzijama krila, stubovima i uslovima montaže. Za preciznu ponudu potrebne su dužine oba krila, fotografije stubova i šarki, smer otvaranja i stanje mehanike.
 
 ### Šta se proverava pre izbora?
 
@@ -529,10 +531,6 @@ FAAC 415 L 24 V i 230 V · FAAC 400 CBAC · Key STAR KSTAR3224ES
 ### Mere i video primeri dvokrilnih kapija
 
 ### Pogoni za krila po seriji
-
-Kod nejednakih krila proverite svako posebno. Za izbor nosača važna je udaljenost šarke od unutrašnje ivice stuba.
-
-Primeri merenja kapije
 
 Dokumentacija i izvori:
 
@@ -758,7 +756,7 @@ Nice motori za klizne i dvokrilne kapije, garažna vrata Spido i Spider i parkin
 
 NICE • MOTORI I AUTOMATIKA
 
-Nice Road 400 za klizne kapije do 400 kg – 550 €; Nice Robo 600 za klizne kapije do 600 kg – 650 €. Oba paketa uključuju motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača. Doplata za BiDi Wi-Fi je 50 € po paketu (ukupno 600 € ili 700 €). Nice TOO 3024 za dvokrilne kapije – 850 €, sa BiDi Wi-Fi 900 €. Sadržaj kompleta i pogodnost za konkretnu dvokrilnu kapiju potvrđujemo prema dimenzijama krila, stubovima i uslovima montaže. Cene važe za navedene pakete sa ugradnjom. Konačna ponuda zavisi od stanja i dimenzija kapije i eventualnih dodatnih radova ili opreme. Cena samo opreme i dostupnost potvrđuju se na upit.
+Nice Road 400 za klizne kapije do 400 kg – 550 €; Nice Robo 600 za klizne kapije do 600 kg – 650 €. Oba paketa uključuju motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača. Doplata za BiDi Wi-Fi je 50 € po paketu (ukupno 600 € ili 700 €). Nice TOO 3024 za dvokrilne kapije – 850 €, sa BiDi Wi-Fi 900 €. Sadržaj kompleta i pogodnost za konkretnu dvokrilnu kapiju potvrđujemo prema dimenzijama krila, stubovima i uslovima montaže. Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru. Konačna ponuda zavisi od stanja i dimenzija kapije i eventualnih dodatnih radova ili opreme. Cena samo opreme i dostupnost potvrđuju se na upit.
 
 Poređenje Nice, FAAC, Key i Cardin motora →
 
@@ -792,8 +790,6 @@ Robus RBS600HS | Klizna, 24 V DC, Hi-Speed | Do 600 kg; do 8 m; brža izvedba od
 
 Robo 600 (RO600) | Klizna, 230 V | Do 600 kg; elektromehanički krajnji prekidač | Originalni katalog / uputstvo
 
-Robo 1000 / 1500 | Klizna | Do 1000 / 1500 kg, prema modelu | Uputstva
-
 Dokumentacija i izvori:
 
 - [Originalni Nice katalog Spido / Spider (PDF) →](https://www.niceforyou.com/sites/default/files/upload/catalogues-brochures/Nice_Brochure_Spido_Spider_EN.pdf)
@@ -818,13 +814,15 @@ Dokumentacija i izvori:
 
 Izvor: https://pericsistemi.rs/nice-robo-600.html
 
-Nice Robo 600 do 600 kg: komplet sa ugradnjom 650 €. 4 m letve, fotoćelije, lampa, 2 daljinca. BiDi Wi-Fi +50 €. Tehnički podaci i uputstvo.
+Nice Robo 600 do 600 kg: paket sa ugradnjom 650 € do 100 km od Kostolca. 4 m letve, fotoćelije, lampa, 2 daljinca. BiDi Wi-Fi +50 €.
 
 NICE • ROBO 600
 
 Paket uključuje motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača.
 
 Doplata za BiDi Wi-Fi: 50 €. Ukupno sa BiDi Wi-Fi: 700 €.
+
+Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru.
 
 24 meseca garancije na montažu. Cena same opreme i dostupnost na upit. Dodatni radovi i oprema se potvrđuju u ponudi.
 
@@ -900,13 +898,15 @@ Dokumentacija i izvori:
 
 Izvor: https://pericsistemi.rs/nice-road-400.html
 
-Nice Road 400 do 400 kg: komplet sa ugradnjom 550 €. 4 m letve, fotoćelije, lampa, 2 daljinca. BiDi Wi-Fi +50 €. Tehnički podaci i uputstvo.
+Nice Road 400 do 400 kg: paket sa ugradnjom 550 € do 100 km od Kostolca. 4 m letve, fotoćelije, lampa, 2 daljinca. BiDi Wi-Fi +50 €.
 
 NICE • ROAD 400
 
 Paket uključuje motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača.
 
 Doplata za BiDi Wi-Fi: 50 €. Ukupno sa BiDi Wi-Fi: 600 €.
+
+Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru.
 
 24 meseca garancije na montažu. Cena same opreme i dostupnost na upit. Dodatni radovi i oprema se potvrđuju u ponudi.
 
@@ -1768,7 +1768,7 @@ Dokumentacija i izvori:
 
 Izvor: https://pericsistemi.rs/koliko-kosta-motor-za-kapiju.html
 
-Nice paketi sa ugradnjom: Road 400 – 550 €, Robo 600 – 650 €, TOO 3024 – 850 €. BiDi Wi-Fi +50 €. Uporedite sadržaj i zatražite procenu.
+Cene paketa sa ugradnjom do 100 km od Kostolca: Road 400 550 €, Robo 600 650 €, TOO 3024 850 €, G-BAT 300 900 €. Dalje po dogovoru.
 
 VODIČ ZA KUPOVINU
 
@@ -1792,23 +1792,27 @@ Centrala, prijemnik, daljinski upravljači, fotocelije, signalna lampa i drugi e
 
 Priprema napajanja, kabliranje, mehanička priprema i dodatni radovi utiču na obim ugradnje.
 
-### Potvrđeni Nice paketi sa ugradnjom
+### Potvrđeni paketi sa ugradnjom
 
-Model | Paket sa ugradnjom | BiDi Wi-Fi | Ukupno sa Wi-Fi
+Model | Paket sa ugradnjom | Dodatno upravljanje | Ukupno sa dodatkom
 
-Nice Road 400 | 550 € | +50 € | 600 €
+Nice Road 400 | 550 € | BiDi Wi-Fi +50 € | 600 €
 
-Nice Robo 600 | 650 € | +50 € | 700 €
+Nice Robo 600 | 650 € | BiDi Wi-Fi +50 € | 700 €
 
-Nice TOO 3024 | 850 € | +50 € | 900 €
+Nice TOO 3024 | 850 € | BiDi Wi-Fi +50 € | 900 €
+
+FAAC / Genius G-BAT 300 (230 V) | 900 € | GSM od 80 € | od 980 €
 
 Road 400 i Robo 600 uključuju motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača.
 
-Sadržaj kompleta i pogodnost za konkretnu dvokrilnu kapiju potvrđujemo prema dimenzijama krila, stubovima i uslovima montaže.
+Za Nice TOO 3024 sadržaj i pogodnost potvrđujemo prema geometriji krila i uslovima montaže.
+
+FAAC / Genius G-BAT 300 (230 V) za dvokrilne kapije – 900 € sa ugradnjom. Paket uključuje G-BAT 300, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača. GSM modul uz doplatu od 80 € (ukupno od 980 €). Cena paketa važi samo za navedenu varijantu G-BAT 300 na 230 V.
 
 Na montažne radove koje izvrši Perić Sistemi dajemo garanciju od 24 meseca. Garancija na opremu iznosi 2 godine, prema garantnim uslovima proizvođača i pratećoj dokumentaciji.
 
-Cene važe za navedene pakete sa ugradnjom. Konačna ponuda zavisi od stanja i dimenzija kapije i eventualnih dodatnih radova ili opreme. Cena samo opreme i dostupnost potvrđuju se na upit.
+Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru. Konačna ponuda zavisi od stanja i dimenzija kapije i eventualnih dodatnih radova ili opreme. Cena samo opreme i dostupnost potvrđuju se na upit.
 
 Pogledajte ponude i tehničke detalje →
 
@@ -1837,18 +1841,6 @@ Početna cena ne znači da je svaka stavka uključena u svaki posao. Sadržaj ko
 Motor mora odgovarati stvarnim uslovima rada. Pogrešan izbor može dovesti do lošeg rada sistema, nepotrebnog opterećenja pogona ili dodatnih troškova naknadnih radova.
 
 ### Kako dobiti realnu procenu?
-
-Za početnu procenu pošaljite fotografije kapije, približnu dužinu i masu ako su poznate, tip mehanike i informaciju koliko se kapija koristi. Nakon toga se može odrediti odgovarajuća grupa opreme i obim montaže.
-
-### Želite konkretnu ponudu?
-
-Pošaljite fotografije kapije putem WhatsApp-a. Za preciznu ponudu potrebni su podaci o konkretnoj kapiji i uslovima montaže.
-
-### Povezane stranice
-
-### Pripremite uporedivu ponudu
-
-### Sledeći korak
 
 
 
@@ -2250,7 +2242,7 @@ Izvor: https://pericsistemi.rs/oprema.html
 
 Motori za kapije, parking rampe, garažna vrata, fotoćelije, daljinci i centrale. FAAC, Nice, Cardin i Key Automation – oprema sa ili bez montaže.
 
-Za opremu bez ugradnje cena i dostupnost potvrđuju se na upit. Cene tri Nice paketa sa ugradnjom navedene su uz odgovarajuće modele. Na montažne radove koje izvrši Perić Sistemi dajemo garanciju od 24 meseca.
+Za opremu bez ugradnje cena i dostupnost potvrđuju se na upit. Cene potvrđenih paketa sa ugradnjom navedene su uz odgovarajuće modele. Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru. Na montažne radove koje izvrši Perić Sistemi dajemo garanciju od 24 meseca.
 
 Tražite rezervni deo za FAAC? Otvorite katalog delova →
 
@@ -2272,9 +2264,9 @@ Video se učitava sa Instagrama kada otvorite prikaz.
 
 Otvori originalni snimak na Instagramu ↗ · Video radovi Perić Sistemi →
 
-Paket sa ugradnjom: 550 €BiDi Wi-Fi +50 € (ukupno 600 €)
+Paket sa ugradnjom: 550 €BiDi Wi-Fi +50 € (ukupno 600 €)Do 100 km od Kostolca; dalje po dogovoru.
 
-Paket sa ugradnjom: 650 €BiDi Wi-Fi +50 € (ukupno 700 €)
+Paket sa ugradnjom: 650 €BiDi Wi-Fi +50 € (ukupno 700 €)Do 100 km od Kostolca; dalje po dogovoru.
 
 Napomena: kod kliznih kapija masa nije jedini kriterijum. Proveravaju se dužina, stanje mehanike, nagib, zupčasta letva, intenzitet rada i konkretna verzija pogona.
 
@@ -2286,7 +2278,9 @@ Video se učitava sa Instagrama kada otvorite prikaz.
 
 Otvori originalni snimak na Instagramu ↗ · Video radovi Perić Sistemi →
 
-Paket sa ugradnjom: 850 €BiDi Wi-Fi +50 € (ukupno 900 €)
+Paket sa ugradnjom: 850 €BiDi Wi-Fi +50 € (ukupno 900 €)Do 100 km od Kostolca; dalje po dogovoru.
+
+Samo G-BAT 300 (230 V): paket sa ugradnjom 900 €GSM modul od 80 € (ukupno od 980 €)Do 100 km od Kostolca; dalje po dogovoru.
 
 Kod krilnih kapija proveravaju se masa i dužina svakog krila, položaj šarki, geometrija, ugao otvaranja, vetrovno opterećenje i intenzitet korišćenja.
 
@@ -2321,12 +2315,6 @@ Ne morate da naručite i ugradnju. Možete kupiti samo motor, komplet, daljinske
 ### Uporedite modele pre kupovine
 
 Izaberite modele iste kategorije i uporedite primenu, dimenzije, brzinu, napon i opcije povezivanja.
-
-### Tehnički alati i dokumentacija
-
-### Katalog po proizvođaču
-
-Pregledaj modele po brendu. Na stranicama proizvođača nalaze se modeli, tehničke karakteristike, fotografije proizvoda gde su dostupne i linkovi ka originalnim katalozima i uputstvima.
 
 Dokumentacija i izvori:
 
@@ -2489,6 +2477,8 @@ Izbor rampe, dijagnostika postojeće automatike i provera kompatibilnosti dodatn
 ### Šta poslati pre izlaska na teren?
 
 ### Važne informacije o dolasku
+
+Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru. Terenski rad širom Srbije je i dalje dostupan uz prethodni dogovor.
 
 Miloš Perić, vlasnik i monter, samostalno vodi Perić Sistemi i izvodi radove na terenu iz Kostolca. Sa njim direktno dogovarate izbor opreme, montažu i servis.
 
@@ -2780,15 +2770,21 @@ Nice TOO 3024: 850 €
 
 Sa BiDi Wi-Fi: 900 € (+50 €)
 
+FAAC / Genius G-BAT 300 (230 V): 900 €
+
+GSM modul od 80 €; ukupno od 980 €.
+
+Paket: G-BAT 300, fotoćelije, signalna lampa i 2 daljinska upravljača.
+
 Road 400 i Robo 600 uključuju motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača.
 
 Sadržaj kompleta i pogodnost za konkretnu dvokrilnu kapiju potvrđujemo prema dimenzijama krila, stubovima i uslovima montaže.
 
 24 meseca garancije na montažu.
 
-Cene važe za navedene pakete sa ugradnjom. Konačna ponuda zavisi od stanja i dimenzija kapije i eventualnih dodatnih radova ili opreme. Cena samo opreme i dostupnost potvrđuju se na upit.
+Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru. Konačna ponuda zavisi od stanja i dimenzija kapije i eventualnih dodatnih radova ili opreme. Cena samo opreme i dostupnost potvrđuju se na upit.
 
-Za opciju BiDi Wi-Fi navedite želju u dodatnom opisu.
+Za BiDi Wi-Fi ili GSM modul navedite želju u dodatnom opisu. Za G-BAT paket navedite G-BAT 300 (230 V), jer katalog obuhvata i druge varijante.
 
 Pozovite 065 576 4215
 
@@ -5858,6 +5854,8 @@ Sadržaj kompleta i pogodnost za konkretnu dvokrilnu kapiju potvrđujemo prema d
 
 Doplata za BiDi Wi-Fi: 50 €. Ukupno sa BiDi Wi-Fi: 900 €.
 
+Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru.
+
 24 meseca garancije na montažu. Cena same opreme i dostupnost na upit. Dodatni radovi i oprema se potvrđuju u ponudi.
 
 Tri teleskopska elektromehanička pogona za jednokrilne i dvokrilne kapije. Pravi izbor određuju geometrija montaže, dužina i masa svakog krila, učestalost korišćenja i odgovarajuća centrala.
@@ -5911,10 +5909,6 @@ Zavisi od položaja šarki i raspoloživog prostora za nosače, hoda i ugla otva
 Cena zavisi od modela, broja krila, centrale, dodatne opreme, dužine instalacije, lokacije i stanja kapije. Za tačnu ponudu pošaljite fotografije, mere krila i stubova.
 
 ### Pošaljite fotografije krila i stubova
-
-Uz približnu širinu krila, lokaciju i namenu kapije možemo pripremiti početnu procenu i dogovoriti pregled.
-
-### Video primer iz naših radova
 
 Dokumentacija i izvori:
 
@@ -7182,11 +7176,13 @@ Dokumentacija i izvori:
 
 Izvor: https://pericsistemi.rs/proizvod-nice-too3024.html
 
-Nice TOO 3024 za dvokrilne kapije: paket sa ugradnjom 850 €, BiDi Wi-Fi +50 €. Specifikacije, dokumentacija i ponuda.
+Nice TOO 3024 za dvokrilne kapije: paket 850 € sa ugradnjom do 100 km od Kostolca. BiDi Wi-Fi +50 €. Dalje cena po dogovoru.
 
 Sadržaj kompleta i pogodnost za konkretnu dvokrilnu kapiju potvrđujemo prema dimenzijama krila, stubovima i uslovima montaže.
 
 Doplata za BiDi Wi-Fi: 50 €. Ukupno sa BiDi Wi-Fi: 900 €.
+
+Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru.
 
 24 meseca garancije na montažu. Cena same opreme i dostupnost na upit. Dodatni radovi i oprema se potvrđuju u ponudi.
 
@@ -7362,11 +7358,19 @@ Dokumentacija i izvori:
 
 Izvor: https://pericsistemi.rs/proizvod-genius-g-bat-300-324-faac.html
 
-Genius G-BAT 300 / 324 (FAAC): G-BAT 300: 230 V AC; G-BAT 324: 24 V DC; linearni pogon; hod 300 mm. Cena na upit i stručna provera.
+FAAC / Genius G-BAT 300 (230 V): paket sa ugradnjom 900 € do 100 km od Kostolca. GSM modul od 80 €. Dalje cena po dogovoru.
+
+Paket uključuje G-BAT 300, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača.
+
+GSM modul: doplata od 80 €. Ukupno sa GSM modulom od 980 €.
+
+Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru.
+
+24 meseca garancije na montažu. Cena se odnosi isključivo na G-BAT 300 na 230 V; cena drugih varijanti i same opreme, dostupnost i dodatni radovi potvrđuju se na upit.
 
 Genius · Motori za krilne kapije
 
-Cena i dostupnost na upit
+Cena same opreme i dostupnost na upit
 
 G-BAT 300: 230 V AC; G-BAT 324: 24 V DC.
 
@@ -9901,6 +9905,8 @@ Dokumentacija i izvori:
 Izvor: https://pericsistemi.rs/video-faac-g-bat.html
 
 Primer ugradnje FAAC G-BAT pogona za dvokrilnu kapiju.
+
+Za potvrđeni paket G-BAT 300 (230 V): 900 € sa ugradnjom; GSM modul uz doplatu od 80 € (ukupno od 980 €). Cene sa ugradnjom važe za udaljenost do 100 km od Kostolca. Za veće udaljenosti cena je po dogovoru. Pogledajte ponudu za G-BAT 300.
 
 Primer ugradnje FAAC G-BAT pogona za dvokrilnu kapiju.
 
