@@ -10,13 +10,23 @@
 
 
 
+## Potvrđeni komercijalni podaci
+
+- Miloš Perić, vlasnik i monter, samostalno vodi Perić Sistemi i izvodi radove na terenu iz Kostolca. Sa njim direktno dogovarate izbor opreme, montažu i servis.
+- Radno vreme: 08–17 h. Odgovor na upit u roku od 1 sata tokom radnog vremena.
+- Za klizne kapije do 400 kg početna cena automatizacije sa ugradnjom je od 550 €. Paket uključuje motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača. Model motora i konačna cena potvrđuju se prema stanju, dimenzijama i načinu korišćenja kapije. Dodatne radove i opremu preciziramo u ponudi.
+- Na montažne radove koje izvrši Perić Sistemi dajemo garanciju od 24 meseca. Garancija na opremu iznosi 2 godine, prema garantnim uslovima proizvođača i pratećoj dokumentaciji.
+- Pojedinačni modeli: cena i dostupnost na upit.
+
 ## Motori za kapije i garažna vrata širom Srbije
 
 Izvor: https://pericsistemi.rs/
 
-Motori za klizne i dvokrilne kapije, parking rampe i garažna vrata. Prodaja, ugradnja i servis širom Srbije. Procena, kalkulator i 2 godine garancije na opremu.
+Motori za kapije, rampe i garažna vrata širom Srbije. Klizne kapije sa ugradnjom od 550 €. Garancija na montažu 24 meseca. Katalog, procena i servis.
 
 Ugradnja automatike za klizne i krilne kapije, motora za garažna vrata Nice Spido i Spider, automatskih parking rampi i elektroinstalacije za automatizovane ulaze. Terenski rad širom Srbije.
+
+24 meseca garancije na montažu · Odgovor u roku od 1 sata u radno vreme (08–17 h).
 
 ### 200+
 
@@ -26,13 +36,31 @@ Ugradnja automatike za klizne i krilne kapije, motora za garažna vrata Nice Spi
 
 ### Godina iskustva u instalaciji
 
-### 2
+### 24
 
-### Godine garancije na opremu
+### Meseca garancije na montažu
 
 ### RS
 
 ### Terenski rad širom Srbije
+
+### Automatizacija kapije: šta dobijate za cenu ugradnje?
+
+Uporedite kompletnu ponudu, a ne samo cenu motora. Izbor pogona zavisi od vaše kapije.
+
+### Klizna kapija do 400 kg
+
+24 meseca garancije na montažu
+
+### Dvokrilna kapija
+
+Konfiguraciju i sadržaj kompleta određujemo prema dimenzijama krila, stubovima, šarkama i uslovima montaže.
+
+### Dodatne opcije i zahtevniji sistemi
+
+Upravljanje telefonom, Wi-Fi ili GSM, dodatni daljinci, kompatibilno rezervno napajanje i pogoni za zahtevnije kapije – prema konkretnom modelu i objektu.
+
+Model motora i konačna cena potvrđuju se prema stanju, dimenzijama i načinu korišćenja kapije. Dodatne radove i opremu preciziramo u ponudi. Kako se formira cena ugradnje?
 
 ### Automatika za kapije, garažna vrata i parking rampe
 
@@ -100,26 +128,6 @@ Direktne stranice za najčešće potrebe korisnika.
 
 ### Od procene do gotove automatike
 
-Jasan proces smanjuje greške u izboru opreme i pripremi instalacije.
-
-### Procena kapije
-
-Razgovor o potrebama, pregled fotografija i provera tipa, dimenzija, mase, mehanike i uslova na objektu.
-
-### Izbor sistema i ponuda
-
-Predlog odgovarajućeg pogona i sigurnosne opreme, uz definisanje obima radova, cene i termina.
-
-### Montaža i povezivanje
-
-Mehanička ugradnja pogona, centrale i dodatne opreme, kao i povezivanje napajanja i upravljačkih elemenata.
-
-### Programiranje i testiranje
-
-Podešavanje hoda, provera komandi i sigurnosnih elemenata i funkcionalno testiranje sistema.
-
-### Dve godine garancije na opremu
-
 Dokumentacija i izvori:
 
 - [Kalkulator A/B kotaFabričke mere i geometrija montaže krilne kapije.](https://pericsistemi.rs/kalkulator-ab-kota.html)
@@ -131,6 +139,8 @@ Dokumentacija i izvori:
 Izvor: https://pericsistemi.rs/usluge.html
 
 Ugradnja motora za klizne i krilne kapije, garažna vrata Nice Spido i Spider, parking rampe, servis kapijske automatike i elektroinstalacije širom Srbije.
+
+Za klizne kapije do 400 kg paket automatizacije sa ugradnjom je od 550 €.
 
 Ugradnja motora za klizne i krilne kapije, garažna vrata, automatske parking rampe, servis kapijske automatike i elektroinstalaciona priprema automatizovanih ulaza.
 
@@ -184,9 +194,13 @@ Informacije koje pomažu pri izboru, pripremi i održavanju automatike.
 
 Izvor: https://pericsistemi.rs/o-nama.html
 
-Perić Sistemi: 200+ ugradnji, 7+ godina iskustva i 2 godine garancije na opremu. Montaža automatike širom Srbije.
+Perić Sistemi iz Kostolca – Miloš Perić, vlasnik i monter. Automatizacija kapija širom Srbije, 24 meseca garancije na montažu.
 
 PERIĆ SISTEMI • AUTOMATIKA I ELEKTROINSTALACIJE
+
+Miloš Perić, vlasnik i monter, samostalno vodi Perić Sistemi i izvodi radove na terenu iz Kostolca. Sa njim direktno dogovarate izbor opreme, montažu i servis.
+
+Stvarni radovi · Kontakt
 
 Perić Sistemi se bavi ugradnjom, servisom i podešavanjem automatike za kapije i pratećih elektroinstalacija. Iza nas je više od 200 realizovanih ugradnji i preko 7 godina iskustva u instalaciji automatike. Radimo na terenu širom Srbije.
 
@@ -240,11 +254,15 @@ Ugradnja motora, centrale i prateće opreme, uz povezivanje potrebnih instalacij
 
 Programiranje, provera hoda i funkcionalno testiranje sigurnosnih elemenata.
 
-### Garancija na opremu
+### Garancija na montažu i opremu
 
-Na ugrađenu opremu obezbeđena je garancija od 2 godine, u skladu sa važećim garantnim uslovima proizvođača i dokumentacijom koja prati proizvod. Garancija na opremu ne znači automatski i dvogodišnju garanciju na montažne radove.
+Na montažne radove koje izvrši Perić Sistemi dajemo garanciju od 24 meseca. Garancija na opremu iznosi 2 godine, prema garantnim uslovima proizvođača i pratećoj dokumentaciji.
 
 ### Područje rada
+
+Radno vreme: 08–17 h. Odgovor na upit u roku od 1 sata tokom radnog vremena.
+
+Termin ugradnje ili servisa dogovara se prema lokaciji i raspoloživosti.
 
 Baza firme je u Kostolcu, a montažu i servis organizujemo na teritoriji cele Srbije. Za udaljenije lokacije termin i obim radova dogovaraju se prema konkretnom zahtevu.
 
@@ -260,20 +278,6 @@ Miloš Perić PR Nespecijalizovana trgovina na veliko Perić sistemi Kostolac
 
 ### Matični broj
 
-68783291
-
-### Registrovana adresa
-
-Partizanska 61, Kostolac
-
-Registrovana poslovna adresa; nije prijemna lokacija za kupce. Usluge se obavljaju na lokaciji objekta uz prethodni dogovor.
-
-### Kontakt
-
-065 576 4215
-
-### Potrebna vam je automatika za kapiju?
-
 
 
 ## Galerija – ugradnja motora za kapije
@@ -285,6 +289,8 @@ Galerija radova Perić Sistemi: fotografije ugradnje motora za kapije, automatik
 Primeri stvarnih radova: ugradnja motora za klizne kapije, priprema kapije za automatizaciju, povezivanje sigurnosne opreme i servis automatike. Perić Sistemi izvodi montažu i servis širom Srbije.
 
 ### Stvarni radovi – ugradnja i servis automatike za kapije
+
+Pogledajte detalje sa terena i primere ugradnje automatike za klizne kapije. Za sličnu ugradnju pošaljite fotografiju svoje kapije i mesto montaže putem brze procene.
 
 ### Video radovi – pogledajte ugradnje uživo
 
@@ -308,6 +314,10 @@ Izvor: https://pericsistemi.rs/kontakt.html
 
 Kontaktirajte Perić Sistemi za motore za kapije, automatiku, ugradnju, servis i elektroinstalacije. Telefon 065 576 4215.
 
+Radno vreme: 08–17 h. Odgovor na upit u roku od 1 sata tokom radnog vremena.
+
+Termin ugradnje ili servisa potvrđuje se prema lokaciji i raspoloživosti.
+
 Kontaktirajte nas za kupovinu motora i prateće opreme, čak i ako vam nije potrebna ugradnja. Dostupni su upiti za pojedinačne uređaje, kompletne setove i rezervne delove.
 
 Prodaja opreme bez ugradnje: pošaljite naziv modela, fotografiju postojeće centrale ili oznaku uređaja. Odgovorićemo sa cenom, dostupnošću i uslovima isporuke.
@@ -322,6 +332,8 @@ Ne primamo klijente kao maloprodajna poslovnica.
 
 Pogledajte područja rada →
 
+Već ste koristili naše usluge? Podelite svoje iskreno iskustvo na Google-u.
+
 ### Pošaljite upit
 
 Popunite sva polja. Otvoriće se nacrt u vašoj aplikaciji za e-poštu. Ako koristite webmail, kopirajte upit i pošaljite ga na info@pericsistemi.rs.
@@ -332,7 +344,7 @@ Popunite sva polja. Otvoriće se nacrt u vašoj aplikaciji za e-poštu. Ako kori
 
 Izvor: https://pericsistemi.rs/ugradnja-motora-za-kapije.html
 
-Profesionalni izbor i ugradnja motora za klizne i dvokrilne kapije. Procena mehanike, montaža, programiranje i servis širom Srbije.
+Ugradnja motora za klizne i dvokrilne kapije širom Srbije. Klizne od 550 € sa ugradnjom, 24 meseca garancije na montažu. Zatražite procenu.
 
 PERIĆ SISTEMI • AUTOMATIKA ZA KAPIJE
 
@@ -358,9 +370,9 @@ Ugradnja motora, centrale, letve/pogona i potrebne opreme.
 
 Programiranje hoda i provera rada sigurnosnih elemenata.
 
-### Garancija na ugrađenu opremu
+### Garancija na montažu i ugrađenu opremu
 
-Na opremu ugrađenu kroz Perić Sistemi obezbeđena je garancija od 2 godine, u skladu sa važećim garantnim uslovima proizvođača i dokumentacijom koja prati opremu. Garancija se odnosi na opremu; uslovi za eventualne montažne radove definišu se zasebno.
+Na montažne radove koje izvrši Perić Sistemi dajemo garanciju od 24 meseca. Garancija na opremu iznosi 2 godine, prema garantnim uslovima proizvođača i pratećoj dokumentaciji.
 
 ### Ugradnja prema tipu kapije
 
@@ -438,23 +450,13 @@ Radimo sa automatizacijom renomiranih proizvođača, uključujući Nice, FAAC, B
 
 ### Koliko košta ugradnja motora za kliznu kapiju?
 
+Za klizne kapije do 400 kg početna cena automatizacije sa ugradnjom je od 550 €. Paket uključuje motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača. Model motora i konačna cena potvrđuju se prema stanju, dimenzijama i načinu korišćenja kapije. Dodatne radove i opremu preciziramo u ponudi.
+
+Na montažne radove koje izvrši Perić Sistemi dajemo garanciju od 24 meseca. Garancija na opremu iznosi 2 godine, prema garantnim uslovima proizvođača i pratećoj dokumentaciji.
+
 Cena zavisi od izabranog motora, dimenzija i stanja kapije, potrebne zupčaste letve, sigurnosne opreme, elektroinstalacije i složenosti montaže. Za početnu procenu pošaljite fotografiju kapije, približne dimenzije i informaciju o tome koliko se često koristi. Više informacija o formiranju cene nalazi se u našem vodiču koliko košta motor za kapiju.
 
 ### Ugradnja motora za klizne kapije širom Srbije
-
-Terenske radove organizujemo širom Srbije uz prethodni dogovor o lokaciji, uslovima na objektu i terminu. Pogledajte područja u kojima radimo ili primere ugradnji u našoj galeriji radova.
-
-### Česta pitanja
-
-### Da li motor može da se ugradi na svaku kliznu kapiju?
-
-Ne bez prethodne provere. Kapija mora imati odgovarajuću konstrukciju i ispravnu mehaniku, a pogon se bira prema njenim karakteristikama.
-
-### Da li je važna samo težina kapije?
-
-Ne. Važni su i dužina, otpor pri kretanju, kvalitet šine i točkića, broj ciklusa i uslovi montaže.
-
-### Šta treba da pošaljem za procenu?
 
 
 
@@ -465,6 +467,8 @@ Izvor: https://pericsistemi.rs/motori-za-dvokrilne-kapije.html
 Motori za jednokrilne i dvokrilne kapije: Nice, FAAC, Cardin i Key. Početna cena dvokrilne automatike od 850 €. Procena prema geometriji krila i montaža.
 
 AUTOMATIKA ZA KRILNE KAPIJE
+
+Na montažne radove koje izvrši Perić Sistemi dajemo garanciju od 24 meseca. Garancija na opremu iznosi 2 godine, prema garantnim uslovima proizvođača i pratećoj dokumentaciji.
 
 Uporedite motore za krilne kapije po tehničkim karakteristikama →
 
@@ -648,6 +652,10 @@ Pregled počinje identifikacijom proizvođača, modela i upravljačke centrale. 
 
 ### Koje podatke poslati pre dogovora?
 
+Radno vreme: 08–17 h. Odgovor na upit u roku od 1 sata tokom radnog vremena.
+
+Termin ugradnje ili servisa potvrđuje se prema lokaciji i raspoloživosti.
+
 Za bržu početnu procenu pošaljite fotografiju oznake motora, fotografiju centrale, kratak video simptoma i opis kada se kvar javlja. Navedite grad ili mesto i da li je sistem ranije radio normalno. Ako je poznato, navedite i model daljinskog upravljača ili prikaz greške na displeju.
 
 ### Servis prema modelu i dostupnosti delova
@@ -661,8 +669,6 @@ Mogućnost popravke zavisi od starosti uređaja, tačne verzije elektronike, dos
 Možemo da proverimo mogućnost intervencije i na postojećem sistemu drugog izvođača. Odluka zavisi od modela, stanja instalacije, dokumentacije i dostupnosti delova.
 
 ### Da li je motor sigurno neispravan ako kapija neće da se otvori?
-
-Ne. Uzrok može biti napajanje, prijemnik, daljinski, fotoćelija, centrala ili mehanički otpor kapije. Zato se prvo radi dijagnostika celog sistema.
 
 Dokumentacija i izvori:
 
@@ -830,7 +836,7 @@ Cena i dostupnost na upit
 
 Nice Robo 600 je elektromehanički motor sa reduktorom za automatizaciju kliznih kapija. Zvanična dokumentacija navodi granicu težine do 600 kg i granicu krila do 8 m, uz ograničenja koja zavise od dužine i mase kapije.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Tehnički podaci
 
@@ -906,7 +912,7 @@ Cena i dostupnost na upit
 
 Nice ROAD400 je elektromehanički motoreduktor za automatizaciju stambenih kliznih kapija sa ugrađenom upravljačkom jedinicom i radio prijemnikom.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Tehnički podaci
 
@@ -1038,7 +1044,7 @@ Cena i dostupnost na upit
 
 Nice Robus 800 je deo nove Robus generacije za klizne kapije. Zvanična Nice dokumentacija navodi Robus 800 za kapije do 800 kg.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Šta je potvrđeno u aktuelnoj dokumentaciji?
 
@@ -1176,7 +1182,7 @@ Cena i dostupnost na upit
 
 FAAC 740 postoji u različitim fabričkim izvedbama, uključujući 740 C i 740 E. Obe su 230 V pogoni za klizne kapije do 500 kg i do 15 m, ali se razlikuju po elektronici, snazi i dozvoljenoj učestalosti rada.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Tehnički podaci – dve fabričke izvedbe
 
@@ -1252,7 +1258,7 @@ Cena i dostupnost na upit
 
 FAAC 741 postoji u različitim fabričkim izvedbama, uključujući 741 C i 741 E. Obe su 230 V pogoni za klizne kapije do 900 kg i do 15 m, ali se razlikuju po elektronici, snazi i dozvoljenoj učestalosti rada.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Tehnički podaci – dve fabričke izvedbe
 
@@ -1398,7 +1404,7 @@ Cena i dostupnost na upit
 
 Cardin SL524 je 24 V DC automatika za klizne kapije. Zvanična Cardin dokumentacija navodi primenu za kapije do 500 kg i maksimalni hod do 12 m.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Tehnički podaci
 
@@ -1460,7 +1466,7 @@ Cena i dostupnost na upit
 
 Cardin tehnička arhiva navodi SLX824 i SLX824CB kao 24 V DC motore za klizne kapije do 800 kg, sa LCD programiranjem u navedenoj verziji dokumentacije.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 Fotografija modela sa distributerskog prikaza; za identifikaciju konkretne revizije merodavna je oznaka na uređaju i Cardin dokumentacija.
 
@@ -1522,7 +1528,7 @@ Cena i dostupnost na upit
 
 Cardin tehnička arhiva vodi ACEFAST kao 24 V brzi motoreduktor za klizne kapije. Na ovoj stranici navodimo samo podatke koje možemo potvrditi iz zvaničnog Cardin arhiva.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Potvrđeni podaci
 
@@ -1604,7 +1610,7 @@ Cena i dostupnost na upit
 
 BL824 je Cardin 24 V DC pogon iz BL porodice za krilne kapije. Tačna konfiguracija sistema zavisi od geometrije stubova, položaja šarki, dimenzija krila i zahteva instalacije.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 Nosivost krila: Do 200 kg po krilu; dužina do 2 m, odnosno 2,5 m sa zglobnom rukom i električnom bravom prema uputstvu BL824 M/S. Nije namenjen kontinuiranom radu. Fabrička dokumentacija ↗
 
@@ -1656,7 +1662,7 @@ Cena i dostupnost na upit
 
 Cardin tehnička dokumentacija obuhvata SLX1524 i SLX1524CB, 24 V DC automatiku za klizne kapije do 1500 kg u odgovarajućim konfiguracijama.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Za veće klizne kapije
 
@@ -1783,6 +1789,14 @@ Centrala, prijemnik, daljinski upravljači, fotocelije, signalna lampa i drugi e
 Priprema napajanja, kabliranje, mehanička priprema i dodatni radovi utiču na obim ugradnje.
 
 ### Početna cena automatizacije
+
+Paket uključuje motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača.
+
+Na montažne radove koje izvrši Perić Sistemi dajemo garanciju od 24 meseca. Garancija na opremu iznosi 2 godine, prema garantnim uslovima proizvođača i pratećoj dokumentaciji.
+
+Model motora i konačna cena potvrđuju se prema stanju, dimenzijama i načinu korišćenja kapije. Dodatne radove i opremu preciziramo u ponudi.
+
+Pregled osnovnog paketa i dodatnih opcija →
 
 Dvokrilne kapije: od 850 €.
 
@@ -2028,6 +2042,8 @@ Automatske rampe za parking i parking barijere FAAC, Nice i Cardin. Cena komplet
 
 PARKING RAMPE I KONTROLA PRISTUPA
 
+Na montažne radove koje izvrši Perić Sistemi dajemo garanciju od 24 meseca. Garancija na opremu iznosi 2 godine, prema garantnim uslovima proizvođača i pratećoj dokumentaciji.
+
 Perić Sistemi vrši procenu, izbor opreme, ugradnju i podešavanje automatskih parking rampi za privatne parkinge, stambene zajednice, firme, magacine i poslovne komplekse. U ponudi su rešenja proizvođača FAAC, Nice i Cardin, sa izborom prema širini prolaza, broju prolazaka i načinu kontrole pristupa.
 
 ### Kako izabrati parking rampu?
@@ -2119,8 +2135,6 @@ Zaštitni elementi i pravilno podešavanje važni su za bezbedan prolaz vozila i
 Postupak se prilagođava objektu. Pre montaže proveravamo prolaz, mesto za stub i oslonac, napajanje, broj dnevnih ciklusa i željeni način kontrole pristupa.
 
 Tačan obim pripreme, povezivanja i eventualnih građevinskih radova utvrđujemo prema lokaciji i dogovaramo pre montaže.
-
-### Koliko košta postavljanje automatske parking rampe?
 
 Dokumentacija i izvori:
 
@@ -2226,6 +2240,8 @@ Izvor: https://pericsistemi.rs/oprema.html
 
 Motori za kapije, parking rampe, garažna vrata, fotoćelije, daljinci i centrale. FAAC, Nice, Cardin i Key Automation – oprema sa ili bez montaže.
 
+Za opremu cena i dostupnost potvrđuju se na upit. Na montažne radove koje izvrši Perić Sistemi dajemo garanciju od 24 meseca.
+
 Tražite rezervni deo za FAAC? Otvorite katalog delova →
 
 Oprema za klizne i krilne kapije, garažna vrata, parking rampe i prateće elektronske i sigurnosne komponente. Kupovina opreme je moguća i bez ugradnje.
@@ -2299,8 +2315,6 @@ Pregledaj modele po brendu. Na stranicama proizvođača nalaze se modeli, tehni�
 FAAC rampe – katalog modela → · Nice rampe – S4BAR, M-BAR i L9BAR → · Ugradnja parking rampi → · FAAC dodatna oprema → · Key SUN i TURBO S – modeli →
 
 ### Kako biramo automatiku za kapiju
-
-Ne biramo motor samo prema kilogramima. Za pravilno dimenzionisanje proveravamo tip kapije, dužinu i masu krila, stanje šarki ili klizne mehanike, nagib, trenje, vetrovno opterećenje, broj ciklusa, potreban nivo bezbednosti i kompatibilnost fotoćelija, daljinskih upravljača i centrale.
 
 Dokumentacija i izvori:
 
@@ -2463,6 +2477,10 @@ Izbor rampe, dijagnostika postojeće automatike i provera kompatibilnosti dodatn
 ### Šta poslati pre izlaska na teren?
 
 ### Važne informacije o dolasku
+
+Miloš Perić, vlasnik i monter, samostalno vodi Perić Sistemi i izvodi radove na terenu iz Kostolca. Sa njim direktno dogovarate izbor opreme, montažu i servis.
+
+Radno vreme: 08–17 h. Odgovor na upit u roku od 1 sata tokom radnog vremena.
 
 Perić Sistemi posluje iz Kostolca i ne prima kupce u lokalnoj maloprodajnoj poslovnici u navedenim gradovima. Radovi se izvode na lokaciji objekta uz prethodni dogovor. Dostupnost, vreme dolaska, obim radova i eventualni putni trošak potvrđuju se pre termina. Navođenje grada na sajtu ne predstavlja garanciju da je termin odmah dostupan.
 
@@ -2736,7 +2754,13 @@ Za pripremu poruke uključite JavaScript ili koristite telefon, WhatsApp ili e-m
 
 ### Šta se dešava nakon slanja?
 
-Klizne kapije do 400 kg: od 550 €
+Radno vreme: 08–17 h. Odgovor na upit u roku od 1 sata tokom radnog vremena.
+
+Klizne kapije do 400 kg: od 550 € sa ugradnjom
+
+Paket: Motor, 4 m zupčaste letve, fotoćelije, signalnu (blink) lampu i 2 daljinska upravljača.
+
+24 meseca garancije na montažu.
 
 Dvokrilne kapije: od 850 €
 
@@ -3196,7 +3220,7 @@ Cena i dostupnost na upit
 
 Elektromehanička rampa sa 24 V DC motorom i integrisanim enkoderom, namenjena kontrolisanom pristupu vozila i intenzivnom korišćenju.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Tehnički podaci
 
@@ -3250,7 +3274,7 @@ Cena i dostupnost na upit
 
 Hidraulička rampa za kontrolu pristupa u stambenim i poslovnim objektima, u Standard i Rapid izvedbi.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Tehnički podaci
 
@@ -3302,7 +3326,7 @@ Cena i dostupnost na upit
 
 Hidraulička serija za poslovne i parking ulaze sa zahtevnijim intenzitetom prolaza.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Tehnički podaci
 
@@ -3356,7 +3380,7 @@ Cena i dostupnost na upit
 
 Hibridni sistem koji kombinuje hidrauličku tehnologiju i brushless motor za intenzivnu upotrebu na parking, poslovnim i industrijskim ulazima.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Tehnički podaci
 
@@ -3406,7 +3430,7 @@ Cena i dostupnost na upit
 
 Elektromehanička rampa 24 V DC za kontrolu pristupa vozilima, sa integrisanom upravljačkom jedinicom i sistemima detekcije prepreka.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Potvrđene karakteristike
 
@@ -5296,7 +5320,7 @@ Cena i dostupnost na upit
 
 FAAC 392 C je 24 V elektromehanički pogon sa zglobnom rukom za spoljašnju automatizaciju krilnih kapija. Verzija 392 C sadrži integrisanu E034 upravljačku jedinicu i transformator. Za dvokrilnu kapiju FAAC prikazuje konfiguraciju sa jednim pogonom 392 C i drugim pogonom 392 bez zasebne upravljačke jedinice.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 Nosivost krila: Do 350 kg po krilu; dužina i masa se proveravaju prema grafikonu A, a iznad 2 m potrebna je električna brava. Fabrička dokumentacija ↗
 
@@ -5470,6 +5494,8 @@ Prodaja i ugradnja Nice Spido i Spider motora za garažna vrata širom Srbije. I
 
 PERIĆ SISTEMI • NICE GARAŽNA AUTOMATIKA
 
+Na montažne radove koje izvrši Perić Sistemi dajemo garanciju od 24 meseca. Garancija na opremu iznosi 2 godine, prema garantnim uslovima proizvođača i pratećoj dokumentaciji.
+
 Ugrađujemo automatiku za segmentna i odgovarajuća podizna garažna vrata. Izbor pogona zavisi od dimenzija i konstrukcije vrata, njihovog balansa, opruga, vodilica, prostora ispod plafona i učestalosti korišćenja.
 
 ### Koji motor za garažna vrata odgovara mom objektu?
@@ -5525,14 +5551,6 @@ Terenski rad se organizuje širom Srbije po prethodnom dogovoru. Termin i eventu
 Nice – katalog Spido i Spider (PDF) →
 
 Nice – zvanična biblioteka uputstava za garažnu automatiku →
-
-### Zatražite ponudu za ugradnju
-
-Pošaljite fotografije i dimenzije vrata za početnu procenu.
-
-### Video primer iz naših radova
-
-### Garažni pogoni po modelu
 
 Dokumentacija i izvori:
 
@@ -5888,7 +5906,7 @@ Cena i dostupnost na upit
 
 Hidraulični FAAC 400 CBAC sa blokadom u oba krajnja položaja koristi mrežni motor 230 V. Ova standardna izvedba se ne sme poistovetiti sa dužim 400 CBAC L ili nezaključavajućim modelima 400 SB/SBS.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 Nosivost krila: Fabrički tehnički list ne deklariše jednu univerzalnu maksimalnu masu krila. Izbor zavisi od dužine, geometrije, otpora i opterećenja vetrom; sila pogona u N nije masa kapije u kg. Fabrička dokumentacija ↗
 
@@ -5970,7 +5988,7 @@ Cena i dostupnost na upit
 
 FAAC 415 L je linearni elektromehanički pogon sa hodom klipa od 400 mm. Postoje dve električno različite verzije, a duga izvedba omogućava krilo do 4 m uz odgovarajuću električnu bravu.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 Nosivost krila: Fabrički tehnički listovi ne deklarišu jednu univerzalnu maksimalnu masu krila. Izbor zavisi od dužine, geometrije, otpora i opterećenja vetrom; sila pogona nije masa kapije. Fabrička dokumentacija ↗
 
@@ -6056,7 +6074,7 @@ Cena i dostupnost na upit
 
 Trofazni pogon za velike industrijske kapije, sa E844 3PH centralom i uljnim kvačilom. Deklarisana gornja granica mase je 3.500 kg, a krila dužine 42 m, pod uslovima iz dokumentacije.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 Kupovina opreme ili montaža: cena i dostupnost na upit; 2 godine garancije na opremu prema garantnim uslovima.
 
@@ -6132,7 +6150,7 @@ Cena i dostupnost na upit
 
 STAR komplet sa dva linearna 24 V pogona i centralom CT20224, predviđen za krila do 3 m, uz ograničenja mase, oblika i vetra. Šifra kompleta je 900KSTAR3224ES.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 Kupovina opreme ili montaža: cena i dostupnost na upit; 2 godine garancije na opremu prema garantnim uslovima.
 
@@ -6212,7 +6230,7 @@ Cena i dostupnost na upit
 
 Nova generacija Nice Robus 400 koristi motor 24 V DC, mrežni dovod 230 V AC, magnetne krajnje prekidače i integrisanu centralu sa radio-prijemnikom. Predviđena je za klizne kapije do 400 kg i dužine do 8 m, uz proveru radnog režima.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 Kupovina opreme ili montaža: cena i dostupnost na upit; 2 godine garancije na opremu prema garantnim uslovima.
 
@@ -6302,7 +6320,7 @@ Cena i dostupnost na upit
 
 Nova generacija Nice Robus 600 koristi motor 24 V DC, mrežni dovod 230 V AC, magnetne krajnje prekidače i integrisanu centralu sa radio-prijemnikom. Predviđena je za klizne kapije do 600 kg i dužine do 8 m, uz proveru radnog režima.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 Kupovina opreme ili montaža: cena i dostupnost na upit; 2 godine garancije na opremu prema garantnim uslovima.
 
@@ -6390,7 +6408,7 @@ Cena i dostupnost na upit
 
 Mrežni dovod 220–240 V AC.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -6466,7 +6484,7 @@ Cena i dostupnost na upit
 
 230 V AC.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -6524,7 +6542,7 @@ Cena i dostupnost na upit
 
 230 V AC.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -6588,7 +6606,7 @@ Cena i dostupnost na upit
 
 24 V DC.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -6650,7 +6668,7 @@ Cena i dostupnost na upit
 
 24 V DC.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -6708,7 +6726,7 @@ Cena i dostupnost na upit
 
 24 V DC.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -6774,7 +6792,7 @@ Cena i dostupnost na upit
 
 Industrijski motor za klizne kapije. 230 V AC.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -6830,7 +6848,7 @@ Cena i dostupnost na upit
 
 Motor za kliznu kapiju. 24 V DC motor.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -6882,7 +6900,7 @@ Cena i dostupnost na upit
 
 24 V DC motor.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -6960,7 +6978,7 @@ Cena i dostupnost na upit
 
 24 V DC.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 Nosivost krila: Do 500 kg po krilu; dozvoljena masa opada sa dužinom prema fabričkom dijagramu. Fabrička dokumentacija ↗
 
@@ -7022,7 +7040,7 @@ Cena i dostupnost na upit
 
 24 V DC.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 Nosivost krila: Do 500 kg po krilu za TO5024; nije 600 kg deklarisanih za TO5024I. Dozvoljena masa opada sa dužinom prema fabričkom dijagramu. Fabrička dokumentacija ↗
 
@@ -7084,7 +7102,7 @@ Cena i dostupnost na upit
 
 Motor sa zglobnom rukom za krilnu kapiju. 24 V DC.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 Nosivost krila: Dozvoljena masa određuje se iz fabričkog dijagrama za HY7024 prema dužini i geometriji. Katalog ne daje jednu univerzalnu nosivost; 800 kg iz iste krive pripada drugoj izvedbi HY7005, ne HY7024. Fabrička dokumentacija ↗
 
@@ -7142,7 +7160,7 @@ Cena i dostupnost na upit
 
 24 V DC.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -7198,7 +7216,7 @@ Cena i dostupnost na upit
 
 TOO4500: 230 V AC; TOO4524: 24 V DC.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -7254,7 +7272,7 @@ Cena i dostupnost na upit
 
 G-BAT 400: 230 V AC; G-BAT 424: 24 V DC.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 Nosivost krila: Fabrički tehnički list ne deklariše jednu univerzalnu maksimalnu masu krila za ove varijante. Nosivost zavisi od dužine, geometrije i otpora kapije; sila potiska nije masa krila. Fabrička dokumentacija ↗
 
@@ -7316,7 +7334,7 @@ Cena i dostupnost na upit
 
 G-BAT 300: 230 V AC; G-BAT 324: 24 V DC.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 Nosivost krila: Fabrički tehnički list ne deklariše jednu univerzalnu maksimalnu masu krila za ove varijante. Nosivost zavisi od dužine, geometrije i otpora kapije; sila potiska nije masa krila. Fabrička dokumentacija ↗
 
@@ -7382,7 +7400,7 @@ Cena i dostupnost na upit
 
 Hidraulična rampa.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -7438,7 +7456,7 @@ Cena i dostupnost na upit
 
 24 V elektromehanička rampa.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -7494,7 +7512,7 @@ Cena i dostupnost na upit
 
 Hidraulični potapajući stubić. Prečnik 275 mm.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -7548,7 +7566,7 @@ Cena i dostupnost na upit
 
 230 V AC mrežno napajanje.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -7602,7 +7620,7 @@ Cena i dostupnost na upit
 
 230 V AC mrežno napajanje.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -7658,7 +7676,7 @@ Cena i dostupnost na upit
 
 600 N.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -7710,7 +7728,7 @@ Cena i dostupnost na upit
 
 800 N. Prema katalogu Nice: segmentna vrata do 11,4 m² i podizna vrata do 12,6 m². Spider 800W ima ugrađen Wi‑Fi.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -7756,7 +7774,7 @@ Cena i dostupnost na upit
 
 1200 N, brushless pogon i ugrađen Wi‑Fi. Katalog navodi do 16,9 m² za segmentna i do 19,5 m² za podizna vrata, uz do 150 ciklusa dnevno prema specifikaciji proizvođača.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -7800,7 +7818,7 @@ Cena i dostupnost na upit
 
 Pogon za segmentna garažna vrata. Rezidencijalna balansirana segmentna vrata.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -7854,7 +7872,7 @@ Cena i dostupnost na upit
 
 XP20D: napajanje 24 V DC/AC, domet do 20 m, IP54, horizontalno podešavanje ±90°, dimenzije 41 × 130 × 42 mm. XP20B D LC: BUS 2easy, dve nepolarizovane žice 24 V, do 16 parova na jednom sistemu.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -7904,7 +7922,7 @@ Cena i dostupnost na upit
 
 Baterijski ili žični predajnik; CR2 3 V baterija kada nije pripremljen kabl. Domet do 20 m na standardnom napajanju, do 10 m na bateriji. IP54.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -7952,7 +7970,7 @@ Cena i dostupnost na upit
 
 BlueBUS fotoćelije za kapije. Domet do 15 m.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8006,7 +8024,7 @@ Cena i dostupnost na upit
 
 Podesive infracrvene fotoćelije. Domet 10 m.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8056,7 +8074,7 @@ Cena i dostupnost na upit
 
 BUS fotoćelije za automatiku. Dvožilni BUS 2easy interfejs za kompatibilne FAAC centrale. Dobavljač navodi stubnu montažu; tačnu fabričku oznaku i domet potvrđujemo pre naručivanja. Ne mešati sa standardnim XP20D relejnim modelom.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8106,7 +8124,7 @@ Cena i dostupnost na upit
 
 Uske relejne fotoćelije. Domet do 15 m.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8160,7 +8178,7 @@ Cena i dostupnost na upit
 
 2-kanalni XT2 (787017) i 4-kanalni XT4 (787018). Dvostruka frekvencija 433,92 / 868,35 MHz, FDS protokol.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8210,7 +8228,7 @@ Cena i dostupnost na upit
 
 Dvokanalni daljinski upravljač. 2 kanala.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8258,7 +8276,7 @@ Cena i dostupnost na upit
 
 Četvorokanalni daljinski upravljač. 4 kanala.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8308,7 +8326,7 @@ Cena i dostupnost na upit
 
 Daljinski upravljač sa promenljivim kodom. 4 funkcije.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8360,7 +8378,7 @@ Cena i dostupnost na upit
 
 Dvokanalni radio predajnik. 2 kanala.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8414,7 +8432,7 @@ Cena i dostupnost na upit
 
 Četvorokanalni radio predajnik. 433 MHz.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8462,7 +8480,7 @@ Cena i dostupnost na upit
 
 2 kanala.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8516,7 +8534,7 @@ Cena i dostupnost na upit
 
 Eksterni prijemnici sa 2 ili 4 kanala, 433,92 / 868,35 MHz, 12–24 V AC/DC i IP44. Memorija do 248 kodova prema konfiguraciji.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8566,7 +8584,7 @@ Cena i dostupnost na upit
 
 Spoljni radio-prijemnik. 868,35 MHz.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8622,7 +8640,7 @@ Cena i dostupnost na upit
 
 433,92 MHz.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8674,7 +8692,7 @@ Cena i dostupnost na upit
 
 433,92 MHz.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8730,7 +8748,7 @@ Cena i dostupnost na upit
 
 M4.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8784,7 +8802,7 @@ Cena i dostupnost na upit
 
 M4.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8838,7 +8856,7 @@ Cena i dostupnost na upit
 
 Upravljačke jedinice za različite porodice pogona. Verzija i kompatibilnost proveravaju se po tačnoj oznaci motora i centrale.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8888,7 +8906,7 @@ Cena i dostupnost na upit
 
 Centrala za jedan ili dva elektromotora. 230 V AC.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8942,7 +8960,7 @@ Cena i dostupnost na upit
 
 Centrala za krilne kapije. Mrežni dovod 230 V AC.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -8992,7 +9010,7 @@ Cena i dostupnost na upit
 
 24 V DC / 115 V AC / 230 V AC, 40 LED, IP54, ugrađena antena 433/868 MHz.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -9040,7 +9058,7 @@ Cena i dostupnost na upit
 
 Artikal 712650, komplet sa podnim prihvatnikom.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -9088,7 +9106,7 @@ Cena i dostupnost na upit
 
 Simply Connect moduli za kompatibilne FAAC centrale; daljinsko upravljanje preko aplikacije ili web interfejsa. Nisu univerzalni samostalni prijemnici.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -9138,7 +9156,7 @@ Cena i dostupnost na upit
 
 LED signalna lampa. 12–36 V DC.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -9188,7 +9206,7 @@ Cena i dostupnost na upit
 
 Žičana kodna tastatura sa interfejsom. Do 1.000 korisničkih kodova.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -9238,7 +9256,7 @@ Cena i dostupnost na upit
 
 Čitač kartica i privezaka. 125 kHz.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 
@@ -9290,7 +9308,7 @@ Cena i dostupnost na upit
 
 Wi-Fi interfejs za upravljanje i proveru statusa kompatibilne Nice automatike sa BusT4 priključkom. Programiranje i upravljanje telefonom; proverava se model centrale i aplikacija.
 
-Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.
+Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima. Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.
 
 ### Opis i namena proizvoda
 

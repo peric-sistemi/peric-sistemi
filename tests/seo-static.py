@@ -108,3 +108,17 @@ assert f'Sitemap: {SITE}images-sitemap.xml' in robots
 for loc in ET.parse(ROOT/'images-sitemap.xml').findall('.//{*}loc'):
     if loc.text.startswith(SITE): assert local(loc.text).is_file(),loc.text
 print(f'PASS: {len(urls)} canonical URLs; {count["BreadcrumbList"]} breadcrumb pages; {count["FAQ questions"]} visible FAQ entries; unique meta; JSON-LD; image sitemap; AI indexes')
+
+# Confirmed commercial facts are visible and the catalogue stays enquiry-only.
+for f in ('index.html','ugradnja-motora-za-kapije.html','motori-za-klizne-kapije.html','koliko-kosta-motor-za-kapiju.html','brza-procena.html'):
+    txt = normal(' '.join(Page((ROOT/f).read_text()).visible))
+    assert '550 €' in txt and '4 m zupčaste letve' in txt and '24 meseca' in txt, f
+    assert 'fotoćelije' in txt.lower() and '2 daljinska upravljača' in txt, f
+for f in ('index.html','kontakt.html','o-nama.html','brza-procena.html'):
+    txt = normal(' '.join(Page((ROOT/f).read_text()).visible))
+    assert '08–17 h' in txt and '1 sata' in txt, f
+for u in urls:
+    s=local(u).read_text()
+    if 'Kupovina opreme ili ponuda sa ugradnjom. Garancija na opremu: 2 godine prema garantnim uslovima.' in s:
+        assert 'Garancija na montažu koju izvrši Perić Sistemi: 24 meseca.' in s, u
+print('PASS: confirmed package, installation warranty, response hours and catalogue consistency')
