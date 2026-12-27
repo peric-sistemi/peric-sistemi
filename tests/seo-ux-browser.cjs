@@ -48,13 +48,13 @@ const files=['/','/usluge.html','/oprema.html','/brza-procena.html','/galerija.h
  await gbat.locator('img').scrollIntoViewIfNeeded();
  assert(await gbat.locator('img').evaluate(async im=>{await im.decode();return im.naturalWidth>0}));
  await gbat.locator('.ps-offer-link').click();
- assert.equal(await p.locator('#estimate-model').inputValue(),'genius-g-bat-300-324-faac');
+ await p.waitForFunction(expected=>document.querySelector('#estimate-model')?.value===expected,'genius-g-bat-300-324-faac',{timeout:10000});assert.equal(await p.locator('#estimate-model').inputValue(),'genius-g-bat-300-324-faac');
  assert((await p.locator('.estimate-aside').innerText()).includes('od 980 €'));
  assert((await p.locator('.estimate-aside').innerText()).includes('100 km od Kostolca'));
  await p.goto('https://pericsistemi.rs/');
   await offers.locator('.ps-offer-main .ps-offer-link').click();
  assert.equal(new URL(p.url()).pathname,'/brza-procena.html');
- assert.equal(await p.locator('#estimate-model').inputValue(),'nice-road-rd400');
+ await p.waitForFunction(expected=>document.querySelector('#estimate-model')?.value===expected,'nice-road-rd400',{timeout:10000});assert.equal(await p.locator('#estimate-model').inputValue(),'nice-road-rd400');
  assert((await p.locator('.estimate-aside').innerText()).includes('24 meseca garancije na montažu'));
   await p.goto('https://pericsistemi.rs/usluge.html');
  assert.equal(await p.locator('.service:has(h2:text-is("Ugradnja motora za krilne kapije")) .fa-door-open').count(),1);
@@ -62,7 +62,7 @@ const files=['/','/usluge.html','/oprema.html','/brza-procena.html','/galerija.h
  await p.fill('#catalog-search-input','Nice Road');
  assert(await p.locator('#proizvod-nice-road-rd400').isVisible());
  const link=p.locator('#proizvod-nice-road-rd400 .ps-catalog-quote');assert.equal(await link.getAttribute('href'),'/brza-procena.html?model=nice-road-rd400');
- await link.click();assert.equal(await p.locator('#estimate-model').inputValue(),'nice-road-rd400');
+ await link.click();await p.waitForFunction(expected=>document.querySelector('#estimate-model')?.value===expected,'nice-road-rd400',{timeout:10000});assert.equal(await p.locator('#estimate-model').inputValue(),'nice-road-rd400');
  assert.equal(await p.locator('#estimate-type').inputValue(),'Klizna kapija');
  await p.fill('#estimate-city','PRIVATE_TEST_CITY');await p.fill('#estimate-phone','0601112223');await p.fill('#estimate-details','PRIVATE_TEST_DETAIL');
  await p.locator('#estimate-form button[type=submit]').click();
@@ -84,7 +84,7 @@ const files=['/','/usluge.html','/oprema.html','/brza-procena.html','/galerija.h
  await p.fill('#estimate-city','');assert(await p.locator('#estimate-preview').isHidden());assert(await p.locator('#estimate-wa').isDisabled());
  // Invalid input cannot produce an outgoing message. Model interpolation must be catalog-only.
  await p.goto('https://pericsistemi.rs/brza-procena.html?model=PRIVATE_TEST_UNKNOWN');
- assert.equal(await p.locator('#estimate-model').inputValue(),'');
+ await p.waitForFunction(()=>document.querySelector('#estimate-model')?.options.length>1);assert.equal(await p.locator('#estimate-model').inputValue(),'');
  await p.locator('#estimate-form button[type=submit]').click();assert(await p.locator('#estimate-preview').isHidden());
  await p.goto('https://pericsistemi.rs/oprema.html?kat=all#catalog-products');
  await p.selectOption('#ps-brand','FAAC');assert(await p.locator('#proizvod-faac-392-c').isVisible());
