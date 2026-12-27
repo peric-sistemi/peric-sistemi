@@ -32,6 +32,9 @@ const files=['/','/usluge.html','/oprema.html','/brza-procena.html','/galerija.h
  await p.fill('#estimate-city','PRIVATE_TEST_CITY');await p.fill('#estimate-phone','0601112223');await p.fill('#estimate-details','PRIVATE_TEST_DETAIL');
  await p.locator('#estimate-form button[type=submit]').click();
  assert(await p.locator('#estimate-preview').isVisible());
+ assert.equal(await p.locator('.estimate-aside li').first().evaluate(el=>getComputedStyle(el).color),'rgb(231, 237, 244)');
+ assert.equal(await p.locator('.estimate-aside p').first().evaluate(el=>getComputedStyle(el).color),'rgb(231, 237, 244)');
+ assert.equal(await p.locator('#estimate-preview-title').evaluate(el=>getComputedStyle(el).marginTop),'0px');
  const msg=await p.locator('#estimate-copy').inputValue();assert(msg.includes('Nice Road RD400')&&msg.includes('PRIVATE_TEST_CITY')&&msg.includes('0601112223'));
  assert((await p.locator('#estimate-status').textContent()).includes('još nije poslat'));
  assert(await p.locator('#estimate-wa').isEnabled()&&await p.locator('#estimate-email').isEnabled());
