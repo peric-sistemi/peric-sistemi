@@ -138,3 +138,19 @@ for f,pairs in {
         assert str(base)+' €' in txt and str(total)+' €' in txt and '50 €' in txt, f
         assert total == base+50
 print('PASS: Nice package prices and BiDi Wi-Fi totals')
+
+# Published G-BAT price belongs only to the confirmed 230 V variant, GSM is a starting surcharge.
+for f in ('index.html','motori-za-dvokrilne-kapije.html','proizvod-genius-g-bat-300-324-faac.html','brza-procena.html','koliko-kosta-motor-za-kapiju.html','oprema.html','faac-automatika.html'):
+    txt=normal(' '.join(Page((ROOT/f).read_text()).visible))
+    for phrase in ('G-BAT 300','230 V','900 €','80 €','od 980 €','100 km od Kostolca'):
+        assert phrase in txt,f'{f}: missing {phrase}'
+for u in urls:
+    page=Page(local(u).read_text())
+    txt=normal(' '.join(page.visible))
+    if re.search(r'\b(?:550|650|850|900)\s*€',txt):
+        assert '100 km od Kostolca' in txt, u
+for fn in ('llms.txt','llms-full.txt'):
+    txt=(ROOT/fn).read_text()
+    assert '100 km od Kostolca' in txt and 'od 980 €' in txt and 'Za veće udaljenosti cena je po dogovoru' in txt,fn
+assert 'paket sa ugradnjom 900 €' not in (ROOT/'proizvod-genius-g-bat-400-424-faac.html').read_text()
+print('PASS: G-BAT 300 (230 V), starting GSM surcharge and distance scope')

@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'), assert=require('node:assert/strict'), fs=require('node:fs'), path=require('node:path');
 const site=path.resolve(__dirname,'..');
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.webp':'image/webp','.svg':'image/svg+xml','.png':'image/png'};
-const files=['/','/usluge.html','/oprema.html','/brza-procena.html','/galerija.html','/priprema-temelja-i-kablova.html','/nice-road-400.html','/upravjacke-centrale-za-kapije.html','/digitalni-projektant-kapije.html','/kalkulator-ab-kota.html','/kontakt.html','/o-nama.html','/ugradnja-motora-za-kapije.html','/motori-za-klizne-kapije.html','/koliko-kosta-motor-za-kapiju.html','/nice-robo-600.html','/proizvod-nice-too3024.html'];
+const files=['/','/usluge.html','/oprema.html','/brza-procena.html','/galerija.html','/priprema-temelja-i-kablova.html','/nice-road-400.html','/upravjacke-centrale-za-kapije.html','/digitalni-projektant-kapije.html','/kalkulator-ab-kota.html','/kontakt.html','/o-nama.html','/ugradnja-motora-za-kapije.html','/motori-za-klizne-kapije.html','/koliko-kosta-motor-za-kapiju.html','/nice-robo-600.html','/proizvod-nice-too3024.html','/proizvod-genius-g-bat-300-324-faac.html'];
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  try{
@@ -39,7 +39,20 @@ const files=['/','/usluge.html','/oprema.html','/brza-procena.html','/galerija.h
    await card.locator('img').scrollIntoViewIfNeeded();
    assert(await card.locator('img').evaluate(async im=>{await im.decode();return im.naturalWidth>0}));
  }
- await offers.locator('.ps-offer-main .ps-offer-link').click();
+ assert.equal(await offers.locator('.ps-offer-card').count(),4);
+ const gbat=offers.locator('[data-package="genius-g-bat-300-324-faac"]');
+ assert(await gbat.isVisible());
+ for (const label of ['G-BAT 300','230 V','900 €','GSM modul','od 80 €','od 980 €']) assert((await gbat.innerText()).includes(label),label);
+ assert((await offers.locator('.ps-commercial-intro').innerText()).includes('100 km od Kostolca'));
+ assert((await offers.locator('.ps-commercial-intro').innerText()).includes('Za veće udaljenosti cena je po dogovoru'));
+ await gbat.locator('img').scrollIntoViewIfNeeded();
+ assert(await gbat.locator('img').evaluate(async im=>{await im.decode();return im.naturalWidth>0}));
+ await gbat.locator('.ps-offer-link').click();
+ assert.equal(await p.locator('#estimate-model').inputValue(),'genius-g-bat-300-324-faac');
+ assert((await p.locator('.estimate-aside').innerText()).includes('od 980 €'));
+ assert((await p.locator('.estimate-aside').innerText()).includes('100 km od Kostolca'));
+ await p.goto('https://pericsistemi.rs/');
+  await offers.locator('.ps-offer-main .ps-offer-link').click();
  assert.equal(new URL(p.url()).pathname,'/brza-procena.html');
  assert.equal(await p.locator('#estimate-model').inputValue(),'nice-road-rd400');
  assert((await p.locator('.estimate-aside').innerText()).includes('24 meseca garancije na montažu'));
