@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://pericsistemi.rs/brza-procena.html">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=20261223b">
+<link rel="stylesheet" href="css/style.css?v=20261227ux">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -28,6 +28,7 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Početna","item":"https://pericsistemi.rs/"},{"@type":"ListItem","position":2,"name":"Brza procena","item":"https://pericsistemi.rs/brza-procena.html"}]}
 </script>
 <style>
+.estimate-form[hidden],.estimate-preview[hidden]{display:none!important}
 .estimate-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:28px;align-items:start;margin-top:28px}
 .estimate-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:#151d28;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:26px}
 .estimate-field{display:flex;flex-direction:column;gap:7px}
@@ -52,6 +53,15 @@
 .estimate-status{grid-column:1/-1;color:#bdebd0;min-height:1.4em}
 @media(max-width:850px){.estimate-layout{grid-template-columns:1fr}}
 @media(max-width:600px){.estimate-form{grid-template-columns:1fr;padding:18px}.estimate-field.full{grid-column:auto}.estimate-form button,.estimate-status{grid-column:auto}}
+ .estimate-field{min-width:0}.estimate-form select{max-width:100%;min-width:0}
+.estimate-preview{grid-column:1/-1;min-width:0;padding:14px;border:1px solid #677181;border-radius:10px}
+.estimate-preview h2,.estimate-preview label,.estimate-preview p{color:#fff!important;font-size:15px;text-align:left}
+.estimate-preview textarea{width:100%;border:1px solid #596273;background:#0d1117;color:#fff;padding:12px;font:inherit;border-radius:9px;resize:vertical}
+.estimate-channel-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.estimate-channel-actions a,.estimate-channel-actions button{grid-column:auto;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;text-align:center;color:#fff!important;background:#384554;border:1px solid #657284;border-radius:8px;padding:10px;min-height:44px;overflow-wrap:anywhere}
+.estimate-channel-actions #estimate-wa{background:#168846}.estimate-channel-actions #estimate-open,.estimate-channel-actions #estimate-copy-button{background:#6442a6}
+.estimate-status{color:#bdebd0!important;margin:0;min-height:0}
+@media(max-width:600px){.estimate-channel-actions{grid-template-columns:1fr}}
 </style>
 <meta property="og:locale" content="sr_RS">
 <meta name="twitter:title" content="Brza procena za kapije, garažna vrata i parking rampe | Perić Sistemi">
@@ -79,10 +89,10 @@
 <nav class="breadcrumbs" aria-label="Putanja"><a href="/">Početna</a><span>›</span><span>Brza procena</span></nav>
 <p class="eyebrow">UPIT ZA PONUDU</p>
 <h1>Zatražite procenu automatike za kapiju</h1>
-<p class="lead">Unesite osnovne podatke o kapiji i lokaciji. Sajt će pripremiti poruku koju možete poslati preko WhatsApp-a ili kopirati za Viber.</p>
+<p class="lead">Unesite osnovne podatke o kapiji i lokaciji. Sajt priprema poruku koju pregledate i sami šaljete preko WhatsApp-a, Vibera ili e-maila.</p>
 <p>Što su podaci precizniji, lakše je pripremiti početnu procenu. Ako ne znate masu ili tačne dimenzije, ostavite polje prazno. Posle slanja poruke možete dodati fotografije kapije, motora i postojeće centrale.</p><div class="cta-box"><h2>Ne znate koji motor ili rampu da izaberete?</h2><p>Koristite interaktivni kalkulator opreme za početni izbor modela Nice, FAAC, Cardin i Key Automation prema tipu sistema, dimenzijama i intenzitetu korišćenja.</p><a href="/kalkulator-opreme.html" class="call-btn">Otvori kalkulator opreme</a></div>
 <div class="estimate-layout">
-<form class="estimate-form" id="estimate-form">
+<noscript><p>Za pripremu poruke uključite JavaScript ili koristite <a href="tel:+381655764215">telefon</a>, <a href="https://wa.me/381655764215">WhatsApp</a> ili <a href="mailto:info@pericsistemi.rs">e-mail</a>.</p></noscript><form class="estimate-form" id="estimate-form" hidden>
 <div class="estimate-field full">
 <label for="estimate-type">Šta želite da automatizujete? *</label>
 <select id="estimate-type" name="type" required>
@@ -100,7 +110,7 @@
 </div>
 <div class="estimate-field">
 <label for="estimate-width">Širina otvora / prolaza (m)</label>
-<input id="estimate-width" name="width" type="number" min="0" max="100" step="0.1" placeholder="Npr. 4.2">
+<input id="estimate-width" name="width" type="number" min="0.1" max="100" step="0.1" placeholder="Npr. 4.2">
 </div>
 <div class="estimate-field">
 <label for="estimate-weight">Približna masa (kg)</label>
@@ -123,22 +133,25 @@
 <label for="estimate-city">Grad / mesto objekta *</label>
 <input id="estimate-city" name="city" type="text" required maxlength="80" placeholder="Npr. Požarevac, Beograd, Novi Sad">
 </div>
+<div class="estimate-field full"><label for="estimate-model">Model (opciono)</label><select id="estimate-model" name="model"><option value="">Nisam izabrao model / potreban savet</option></select></div>
+<div class="estimate-field full"><label for="estimate-phone">Kontakt telefon za odgovor (opciono)</label><input id="estimate-phone" name="phone" type="tel" maxlength="32" autocomplete="tel" placeholder="Npr. 06… (po želji)"></div>
 <div class="estimate-field full">
 <label for="estimate-details">Dodatni opis (opciono)</label>
 <textarea id="estimate-details" name="details" maxlength="700" placeholder="Za rampu navedite širinu prolaza, broj prolazaka dnevno, željeni brend FAAC/Nice i način upravljanja. Dodajte fotografiju ulaza u WhatsApp-u."></textarea>
 </div>
-<button type="submit">Pripremi WhatsApp upit</button>
-<button type="submit" value="viber" style="background:#6442a6;color:white">Pripremi Viber upit</button>
-<textarea id="estimate-copy" readonly hidden aria-label="Poruka za Viber"></textarea>
-<a hidden id="estimate-open" href="viber://chat?number=%2B381655764215">Otvori Viber i nalepi poruku →</a>
+<button type="submit">Pripremi upit</button>
+<section id="estimate-preview" class="estimate-preview" hidden aria-labelledby="estimate-preview-title">
+<h2 id="estimate-preview-title">Pregled poruke</h2><label for="estimate-copy">Tekst upita (za kopiranje)</label><textarea id="estimate-copy" readonly rows="9"></textarea>
+<div class="estimate-channel-actions"><button type="button" id="estimate-wa">Otvori WhatsApp</button><button type="button" id="estimate-email">Otvori e-mail</button><button type="button" id="estimate-copy-button">Kopiraj tekst za Viber</button><a id="estimate-open" href="viber://chat?number=%2B381655764215">Otvori Viber</a></div>
+<p>Fotografije dodajte u izabranoj aplikaciji. Poruku šaljete sami.</p></section>
 <p class="estimate-status" id="estimate-status" role="status" aria-live="polite"></p>
 </form>
 <aside class="estimate-aside">
 <h2>Šta se dešava nakon slanja?</h2>
 <ul>
 <li>Podaci koje unesete ne čuvaju se na ovom sajtu.</li>
-<li>Za Viber kopirajte pripremljen tekst i nalepite ga u razgovor. WhatsApp će se otvoriti sa pripremljenom porukom. Pre slanja možete da je pregledate i izmenite.</li>
-<li>Fotografije kapije, motora ili mesta za montažu možete dodati direktno u WhatsApp razgovoru.</li>
+<li>Pregledajte pripremljeni tekst. WhatsApp i e-mail otvaraju poruku, a za Viber kopirajte tekst i nalepite ga u razgovor. Pre slanja možete da je izmenite.</li>
+<li>Fotografije kapije, motora ili mesta za montažu možete dodati direktno u izabranoj aplikaciji.</li>
 <li>Tačan model i konačnu ponudu određujemo nakon provere kapije, mehanike, dimenzija i načina korišćenja.</li>
 </ul>
 <div class="price-note">
@@ -165,39 +178,8 @@
 <div><h3>Povezano</h3><p><a href="/oprema.html">Oprema</a></p><p><a href="/usluge.html">Usluge</a></p><p><a href="/gradovi-ugradnja-motora-za-kapije.html">Područje rada</a></p></div>
 </div><p style="text-align:center;margin:12px 0"><a href="/politika-privatnosti.html">Politika privatnosti</a></p><div class="copyright">© 2026 Perić Sistemi. Sva prava zadržana.</div></footer>
 <a href="https://wa.me/381655764215" class="floating-whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp – Perić Sistemi"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
-<script src="js/script.js?v=20261223b"></script>
-<script>
-document.getElementById("estimate-form").addEventListener("submit", function(event) {
-  event.preventDefault();
-  const value = (id) => document.getElementById(id).value.trim();
-  const lines = [
-    "Poštovanje, želim početnu procenu i ponudu za automatiku ili elektroinstalacije.",
-    "Tip sistema: " + value("estimate-type"),
-    "Širina/dužina: " + (value("estimate-width") ? value("estimate-width") + " m" : "Nije poznato"),
-    "Približna masa: " + (value("estimate-weight") ? value("estimate-weight") + " kg" : "Nije poznato"),
-    "Broj otvaranja dnevno: " + (value("estimate-cycles") || "Nije poznato"),
-    "Vrsta upita: " + value("estimate-service"),
-    "Lokacija: " + value("estimate-city"),
-    "Dodatni opis: " + (value("estimate-details") || "Nema dodatnog opisa"),
-    "Fotografije kapije i postojeće opreme mogu poslati u razgovoru."
-  ];
-  const copy = document.getElementById('estimate-copy');
-  const chat = document.getElementById('estimate-open');
-  copy.hidden = chat.hidden = event.submitter?.value !== 'viber';
-  if (!copy.hidden) {
-    copy.value = lines.join("\n");
-    copy.select();
-    const status = document.getElementById('estimate-status');
-    status.textContent = 'Kopirajte tekst, otvorite Viber i nalepite ga u razgovor.';
-    navigator.clipboard?.writeText(copy.value).then(() => {
-      if (!copy.hidden) status.textContent = 'Tekst je kopiran. Otvorite Viber, nalepite poruku i pošaljite je.';
-    }).catch(()=>{});
-    return;
-  }
-  const url = "https://wa.me/381655764215?text=" + encodeURIComponent(lines.join("\n"));
-  document.getElementById("estimate-status").textContent = "Otvara se WhatsApp sa pripremljenim podacima. Pregledajte poruku i sami je pošaljite.";
-  window.open(url, "_blank", "noopener,noreferrer");
-});
-</script>
+<script src="js/script.js?v=20261227ux"></script>
+<script src="/js/equipment-catalog.js"></script>
+<script src="/js/estimate.js?v=20261227"></script>
 </body>
 </html>

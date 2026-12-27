@@ -37,7 +37,9 @@ const scenarios = [
     [
       "Klizna kapija 4 m 400 kg WiFi"
     ],
-    "Nice Robus RBS600"
+    // Robo 600 + BiDi-WiFi is a confirmed compatible alternative, with reserve over 400 kg.
+    "Nice Robo 600",
+    "BiDi-WiFi"
   ],
   [
     [

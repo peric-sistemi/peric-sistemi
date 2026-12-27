@@ -290,6 +290,10 @@ Primeri stvarnih radova: ugradnja motora za klizne kapije, priprema kapije za au
 
 Video primeri ugradnji Nice, FAAC, Cardin i Key Automation motora, uključujući pametno upravljanje preko aplikacije.
 
+### Kataloški prikazi opreme
+
+Ovo su prikazi kompleta opreme, a ne fotografije završenih montaža.
+
 ### Oprema prikazana na fotografijama
 
 Pogledajte motore za klizne kapije, sigurnosne fotoćelije, upravljačke centrale i pripremu kablova. Tačan model i konfiguracija biraju se za svaki objekat posebno.
@@ -1820,6 +1824,8 @@ Pošaljite fotografije kapije putem WhatsApp-a. Za preciznu ponudu potrebni su p
 
 ### Pripremite uporedivu ponudu
 
+### Sledeći korak
+
 
 
 ## Priprema instalacije za motor za kapiju
@@ -1968,6 +1974,8 @@ Pošaljite fotografiju kapije i motora/centrale kako bismo mogli da procenimo ko
 
 Kod zamene proverite tačnu oznaku centrale i način povezivanja. Dve žice same po sebi ne potvrđuju kompatibilnost između različitih sistema.
 
+### Sledeći korak
+
 
 
 ## Motor za kapiju do 400 kg
@@ -2007,6 +2015,8 @@ Proizvođači za svaki model propisuju konkretne granice i uslove rada. Pre kupo
 ### Imate kapiju oko 400 kg?
 
 Pošaljite fotografije, približnu dužinu i podatke koje imate. Na osnovu toga možemo odrediti koji tip pogona treba razmatrati.
+
+### Sledeći korak
 
 
 
@@ -2160,6 +2170,8 @@ Broj „600 kg“ treba posmatrati kao početnu informaciju. Konačan izbor mora
 
 Pošaljite fotografije kapije, približne dimenzije i informaciju o masi putem WhatsApp-a.
 
+### Sledeći korak
+
 
 
 ## Motor za kapiju 1000 kg
@@ -2204,23 +2216,19 @@ Broj „1000 kg“ treba posmatrati kao početnu informaciju. Konačan izbor mor
 
 Pošaljite fotografije kapije, približne dimenzije i informaciju o masi putem WhatsApp-a.
 
+### Sledeći korak
+
 
 
 ## Oprema za automatizaciju kapija, garažnih vrata i parking rampi
 
 Izvor: https://pericsistemi.rs/oprema.html
 
-Pronađite motor za kliznu ili dvokrilnu kapiju, parking rampu, garažna vrata, fotoćelije, daljinske i centrale. FAAC, Nice, Cardin i Key Automation – kupovina opreme sa ili bez montaže.
+Motori za kapije, parking rampe, garažna vrata, fotoćelije, daljinci i centrale. FAAC, Nice, Cardin i Key Automation – oprema sa ili bez montaže.
 
 Tražite rezervni deo za FAAC? Otvorite katalog delova →
 
 Oprema za klizne i krilne kapije, garažna vrata, parking rampe i prateće elektronske i sigurnosne komponente. Kupovina opreme je moguća i bez ugradnje.
-
-### Uporedite modele pre kupovine
-
-Izaberite modele iste kategorije i uporedite primenu, dimenzije, brzinu, napon i opcije povezivanja.
-
-### Tehnički alati i dokumentacija
 
 ### Pronađite opremu po kategoriji
 
@@ -2278,6 +2286,12 @@ Otvori originalni snimak na Instagramu ↗ · Video radovi Perić Sistemi →
 
 Ne morate da naručite i ugradnju. Možete kupiti samo motor, komplet, daljinske upravljače, fotoćelije, centralu, signalnu lampu ili drugi deo opreme. Pošaljite model ili fotografiju postojeće automatike i dobićete odgovor o ceni i dostupnosti.
 
+### Uporedite modele pre kupovine
+
+Izaberite modele iste kategorije i uporedite primenu, dimenzije, brzinu, napon i opcije povezivanja.
+
+### Tehnički alati i dokumentacija
+
 ### Katalog po proizvođaču
 
 Pregledaj modele po brendu. Na stranicama proizvođača nalaze se modeli, tehničke karakteristike, fotografije proizvoda gde su dostupne i linkovi ka originalnim katalozima i uputstvima.
@@ -2289,8 +2303,6 @@ FAAC rampe – katalog modela → · Nice rampe – S4BAR, M-BAR i L9BAR → · 
 Ne biramo motor samo prema kilogramima. Za pravilno dimenzionisanje proveravamo tip kapije, dužinu i masu krila, stanje šarki ili klizne mehanike, nagib, trenje, vetrovno opterećenje, broj ciklusa, potreban nivo bezbednosti i kompatibilnost fotoćelija, daljinskih upravljača i centrale.
 
 Dokumentacija i izvori:
-
-- [Kalkulator A/B kotaFabričke mere i geometrija montaže krilne kapije.](https://pericsistemi.rs/kalkulator-ab-kota.html)
 
 - [Nice – zvanični katalog 2025](https://www.niceforyou.com/sites/default/files/upload/catalogues-brochures/Nice_brochure_robus_range_EN.pdf)
 
@@ -2305,6 +2317,8 @@ Dokumentacija i izvori:
 - [Zvanična stranica proizvoda](https://keyautomation.com/en/products/gate/scorrevoli/slide/turbo50/24v/900tus6324)
 
 - [Zvanična stranica proizvoda](https://keyautomation.com/en/products/gate/scorrevoli/slide/sun50/24v/900sun5024)
+
+- [Uputstvo / dokumentacija](https://keyautomation.com/en/products/gate/scorrevoli/slide/sun50/24v/900sun5024)
 
 
 
@@ -2710,13 +2724,15 @@ Zatražite ponudu za motor za kapiju, Nice garažna vrata, FAAC ili Nice parking
 
 UPIT ZA PONUDU
 
-Unesite osnovne podatke o kapiji i lokaciji. Sajt će pripremiti poruku koju možete poslati preko WhatsApp-a ili kopirati za Viber.
+Unesite osnovne podatke o kapiji i lokaciji. Sajt priprema poruku koju pregledate i sami šaljete preko WhatsApp-a, Vibera ili e-maila.
 
 Što su podaci precizniji, lakše je pripremiti početnu procenu. Ako ne znate masu ili tačne dimenzije, ostavite polje prazno. Posle slanja poruke možete dodati fotografije kapije, motora i postojeće centrale.
 
 ### Ne znate koji motor ili rampu da izaberete?
 
 Koristite interaktivni kalkulator opreme za početni izbor modela Nice, FAAC, Cardin i Key Automation prema tipu sistema, dimenzijama i intenzitetu korišćenja.
+
+Za pripremu poruke uključite JavaScript ili koristite telefon, WhatsApp ili e-mail.
 
 ### Šta se dešava nakon slanja?
 
@@ -2769,6 +2785,8 @@ Da. Možete filtrirati svih 29 kartica dodatne opreme ili ih videti uz rezultat 
 ### Želite proveru pre kupovine ili ugradnje?
 
 Pošaljite fotografije kapije ili ulaza, dimenzije i rezultat kalkulatora. Perić Sistemi proverava konfiguraciju i priprema ponudu za opremu i ugradnju širom Srbije.
+
+### Sledeći korak
 
 Dokumentacija i izvori:
 
@@ -2880,11 +2898,15 @@ Upravljačka centrala određuje kako motor radi, kako prima komande i kako reagu
 
 FAAC centrale se razlikuju prema generaciji motora i ugrađenoj elektronici. Sledeće oznake su iz FAAC cenovnika 2026; pre zamene centrale proverava se tačna verzija motora i ploče.
 
+Pregled porodice i tehnički podaci · Fotografija na izvornom sajtu ↗
+
 ### FAAC E781S LC
 
 Artikli 63003530 / 63003478
 
 63003530 za odgovarajuće 740 C i 741 C izvedbe; 63003478 za odgovarajuće 746 C i 844 C izvedbe. Niskopotrošna centrala sa displejem i podrškom za Simply Connect.
+
+Pregled porodice i tehnički podaci · Fotografija na izvornom sajtu ↗
 
 ### FAAC 740D
 
@@ -2892,11 +2914,15 @@ Artikal 202269
 
 Elektronska kontrolna jedinica za odgovarajuće generacije/konfiguracije FAAC 740 i 741. Ne zamenjuje automatski 740S ili E781S LC novijih izvedbi.
 
+Pregled porodice i tehnički podaci · Fotografija na izvornom sajtu ↗
+
 ### FAAC E034
 
 Artikal 102011
 
 Upravljačka jedinica za odgovarajuće 24 V sisteme krilnih kapija. Kod FAAC 392 C centrala je integrisana u pogon; proveriti konfiguraciju pre poručivanja.
+
+Pregled porodice i tehnički podaci · Fotografija na izvornom sajtu ↗
 
 ### FAAC E721
 
@@ -2904,11 +2930,15 @@ Artikal 63002485
 
 Elektronska upravljačka jedinica za porodicu C720/C721; u cenovniku je navedena kao integrisana jedinica u odgovarajućem pogonu.
 
+Pregled porodice i tehnički podaci · Fotografija na izvornom sajtu ↗
+
 ### FAAC XMBX4 GSM / LTE
 
 Artikal 787510
 
 GSM/LTE 4G povezivanje sa integrisanom eSIM karticom i BLE 4.2. Radi uz kompatibilne FAAC centrale; nije univerzalni GSM relej.
+
+Pregled porodice i tehnički podaci · Fotografija na izvornom sajtu ↗
 
 ### FAAC XWBL Wi‑Fi / LAN
 
@@ -2939,12 +2969,6 @@ Može biti integrisan u centralu ili zaseban modul. Protokol i frekvencija moraj
 Programiranje hoda, sile, usporavanja i režima rada sprovodi se prema uputstvu konkretnog modela.
 
 ### Pre zamene elektronike prvo se radi dijagnostika
-
-Motor koji ne reaguje ne znači automatski da je centrala neispravna. Uzrok može biti napajanje, osigurač, daljinski, prijemnik, sigurnosni ulaz, ožičenje, motor ili mehanički otpor kapije. Nasumična zamena ploče može da ne reši kvar i napravi dodatni trošak.
-
-### Šta treba poslati za identifikaciju centrale?
-
-### Kompatibilnost sa Nice, FAAC, Cardin i Key Automation
 
 
 
@@ -5560,7 +5584,7 @@ Video primeri stvarnih ugradnji motora Nice, FAAC, Cardin i Key Automation, kao 
 
 STVARNI RADOVI • VIDEO
 
-Pogledajte primere ugradnji motora za klizne i dvokrilne kapije, garažna vrata i prikaz pametnog upravljanja. Svaki snimak je povezan sa modelom ili funkcijom koju prikazuje.
+Pogledajte primere ugradnji motora za klizne i dvokrilne kapije, garažna vrata i prikaz pametnog upravljanja. Svaki snimak je povezan sa modelom ili funkcijom koju prikazuje. Fotografije u karticama predstavljaju opremu; stvarni snimak otvarate izborom videa.
 
 ### Nice Robo 600
 
@@ -9308,7 +9332,7 @@ Dokumentacija i izvori:
 
 Izvor: https://pericsistemi.rs/kalkulator-ab-kota.html
 
-Fabričke A/B kote za motore krilnih kapija FAAC 415, 415 L, 400 CBAC, Genius G-BAT i Nice TOO, sa originalnim dijagramima Nice, Cardin i Key Automation i proverom ugla otvaranja.
+Fabričke A/B kote za FAAC 415, 415 L, 400 CBAC, Genius G-BAT i Nice TOO. Originalni dijagrami Nice, Cardin i Key Automation i provera ugla otvaranja.
 
 PERIĆ SISTEMI • TEHNIČKI ALAT
 
@@ -9327,6 +9351,8 @@ Za prikaz kalkulatora potrebno je omogućiti JavaScript; originalna dokumentacij
 ### Provera geometrije pre ugradnje
 
 Pošaljite fotografije stuba, šarke i krila, širinu i masu krila, kao i izmerene kote. Pomoći ćemo pri izboru i proveri pogona.
+
+### Sledeći korak
 
 Dokumentacija i izvori:
 
@@ -9409,6 +9435,8 @@ Ponekad, uz stručno ugrađen odgovarajući spoljašnji prijemnik i potvrđene p
 Nije utvrđena kombinacija na osnovu dostupnih fabričkih podataka. To ne znači nužno da je nemoguća, ali ne treba kupovati bez provere.
 
 Katalog daljinaca · Kalkulator opreme · Poređenje motora
+
+### Sledeći korak
 
 Dokumentacija i izvori:
 
@@ -9614,6 +9642,8 @@ Nema rezultata. Pokušajte samo sa šifrom modela ili otvorite zvaničnu arhivu 
 
 Ne možete pronaći tačan dokument? Pošaljite fotografiju nalepnice motora i centrale. Kontaktirajte Perić Sistemi →
 
+### Sledeći korak
+
 Dokumentacija i izvori:
 
 - [Uputstvo RBS400 / RBS600 / RBS800 (EN) ↗](https://www.niceforyou.com/sites/default/files/upload/manuals/IDV0777A01END.pdf)
@@ -9662,6 +9692,8 @@ Biblioteka fabričkih uputstava → · Servis automatike →
 
 Opšti bezbednosni princip: HSE – bezbednost pogonjenih kapija. Dijagnostika nije potvrda uzroka niti uputstvo za popravku.
 
+### Sledeći korak
+
 Dokumentacija i izvori:
 
 - [Biblioteka fabričkih uputstava →](https://pericsistemi.rs/biblioteka-uputstava.html)
@@ -9698,6 +9730,8 @@ Ne. Fabrički modul zahteva odgovarajući BUS T4 priključak i kompatibilnu cent
 
 Fotoćelije u katalogu → · Originalna dokumentacija →
 
+### Sledeći korak
+
 
 
 ## Digitalni projektant kapije
@@ -9715,6 +9749,8 @@ Za interaktivni deo omogućite JavaScript. Informacije i originalna dokumentacij
 Najveća deklarisana masa i dužina ne znače da su oba maksimuma istovremeno dozvoljena. Krilne kapije zahtevaju proveru fabričkog dijagrama i geometrije; pune kapije zahtevaju posebnu procenu vetra. Projekat izdvaja samo kandidate koji ne prelaze poznate granice, uz odvojenu listu za stručnu proveru.
 
 Detaljno poređenje modela → · Postojeći kalkulator opreme →
+
+### Sledeći korak
 
 Dokumentacija i izvori:
 
@@ -10016,6 +10052,8 @@ Odvojeno tražite cenu kućišta, kraka, oslonca, detekcije vozila, kontrole pri
 
 Pošaljite podatke i fotografije; tehničku konfiguraciju i cenu potvrđujemo prema objektu.
 
+### Sledeći korak
+
 
 
 ## Servis parking rampi
@@ -10059,6 +10097,8 @@ Pošaljite grad, model rampe, fotografiju oznake dostupne bez otvaranja kućišt
 ### Zatražite stručnu procenu
 
 Pošaljite podatke i fotografije; tehničku konfiguraciju i cenu potvrđujemo prema objektu.
+
+### Sledeći korak
 
 
 
@@ -10104,6 +10144,8 @@ Trošak zavisi od stanja konstrukcije, potrebnog pogona, sigurnosnih uređaja, n
 
 Pošaljite podatke i fotografije; tehničku konfiguraciju i cenu potvrđujemo prema objektu.
 
+### Sledeći korak
+
 
 
 ## Zamena motora za kapiju
@@ -10144,6 +10186,8 @@ Pošaljite punu oznaku motora, sliku pristupačne pločice uređaja, opis simpto
 
 Pošaljite podatke i fotografije; tehničku konfiguraciju i cenu potvrđujemo prema objektu.
 
+### Sledeći korak
+
 
 
 ## Fotografije rada na automatici kliznih kapija
@@ -10177,6 +10221,8 @@ Sigurnosni uređaji biraju se i testiraju prema konkretnoj konfiguraciji.
 ### Pripremimo plan vaše ugradnje
 
 Pošaljite podatke i fotografije; tehničku konfiguraciju i cenu potvrđujemo prema objektu.
+
+### Sledeći korak
 
 
 
@@ -10275,6 +10321,8 @@ Brzine su primeri za poređenje. Stvarni udari mogu biti veći. Dvostruka brzina
 Jaču klasu predlažemo za proveru kod pune ispune, otvorenog terena, širine od 2,5 m ili zatvorene površine od 2 m². To su orijentacioni kriterijumi ovog alata. Za bravu je merodavno uputstvo odabranog modela.
 
 Proverite A/B kote · Pripremite instalaciju · Zatražite proveru pogona
+
+### Sledeći korak
 
 
 

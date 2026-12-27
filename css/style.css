@@ -1764,3 +1764,32 @@ body a.ps-viber:hover{filter:brightness(.85)}
  .ps-plan .ps-work h2{font-size:14pt}
  .ps-plan .ps-work p{font:11pt/1.35 Arial,sans-serif;margin:0 0 6pt}
 }
+
+/* 2026-12-27: scoped conversion and small-screen usability refinements. */
+.ps-services-page main>.breadcrumbs{width:min(92%,1240px);margin:12px auto 0!important}
+.ps-services-page #usluge{padding:clamp(26px,5vw,64px) 0}
+.ps-services-page .services{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ps-services-page .service{min-width:0;padding:clamp(16px,2.5vw,30px);overflow-wrap:anywhere}
+.ps-services-page .service h2{font-size:clamp(19px,2vw,25px);line-height:1.25;margin:0 0 12px}
+.ps-services-page .service i{font-size:42px;margin-bottom:14px}
+.ps-services-page .service p{line-height:1.6}
+.ps-services-page .knowledge-grid>*{min-width:0;overflow-wrap:anywhere}
+.ps-next-step{padding:24px!important;margin:20px auto 30px;border:1px solid var(--premium-line);background:#fff;border-radius:12px}
+.ps-next-step h2{text-align:left;font-size:clamp(21px,2.3vw,28px);margin:0 0 12px}
+.ps-next-links{display:flex;flex-wrap:wrap;gap:10px}
+.ps-next-links a,.ps-next-primary,.ps-catalog-quote{display:inline-flex;align-items:center;justify-content:center;padding:11px 14px;border:1px solid #d8d3cd;border-radius:8px;color:#8a3d00!important;font-size:14px;font-weight:700;text-decoration:none;min-height:44px;overflow-wrap:anywhere}
+.ps-next-links .ps-next-primary,.ps-next-primary,.ps-catalog-quote{border-color:#ec751a;background:#fff3e7}
+.ps-next-links a:hover,.ps-next-primary:hover,.ps-catalog-quote:hover{background:#ffe0c4;text-decoration:underline}
+.ps-catalog .ps-catalog-quote{margin-top:10px;width:100%;text-align:center}
+.ps-detail-contact .ps-catalog-quote{background:#fff3e7}
+.ps-gallery-catalog{margin:32px 0}
+.ps-gallery-catalog .gallery{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}
+.ps-gallery-catalog .gallery .item img{object-fit:contain!important;background:#fff}
+.ps-home .gallery .item:nth-child(-n+2) img{object-fit:cover;background:transparent}
+.ps-board-source{font-size:13px;overflow-wrap:anywhere}
+.ps-board-source a{text-decoration:underline}
+@media(max-width:850px){.ps-services-page .services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ps-services-page .services{grid-template-columns:minmax(0,1fr)}.ps-next-step{padding:16px!important}.ps-next-links{display:grid;grid-template-columns:minmax(0,1fr)}.ps-gallery-catalog .gallery{grid-template-columns:1fr}}
+/* The consent prompt takes precedence over floating contact controls. */
+@media(max-width:650px){body:has(#ps-analytics-choice:not([hidden])) #ps-savetnik,body:has(#ps-analytics-choice:not([hidden])) .floating-whatsapp{visibility:hidden}}
+.ps-catalog-reset{border:1px solid #d8d3cd;border-radius:8px;background:#fff;color:#8a3d00;padding:9px 13px;margin-top:8px;min-height:44px;font:inherit;font-size:14px;font-weight:650;cursor:pointer}
