@@ -100,7 +100,65 @@ else{msg='Podatak iz kataloga o centrali: '+(d.controller||'Nije potvrđeno')+'.
 heading('Rezultat provere',state,status);add('h3',m?.name||'Tačan model nije poznat');add('p',msg);linkRow(m,links);add('p','Rezultat ne zamenjuje fabričku dokumentaciju, stručnu proveru i test svih zaštita nakon montaže.');actions(['PERIĆ SISTEMI – provera kompatibilnosti','Model: '+(m?.name||'Nepoznat'),'Oprema: '+label('#c-kind'), 'Izbor: '+(k==='wifi'?label('#c-wifi')+' / '+label('#c-board'):k==='photo'?label('#c-photo')+' / '+label('#c-protocol'):'Potrebna provera'),status,msg].join('\n'))})}
 if(root.dataset.tool==='project'){
  const type=$('#p-type'),leaves=$('#p-leaves'),geo=$('#p-geometry'),photo=$('#p-photo'),img=$('#p-image'),stage=$('#p-stage');let photoUrl='',points=[];
- function updateType(){const swing=type.value==='swing';geo.hidden=!swing;leaves.disabled=!swing;if(!swing)leaves.value='1';}updateType();type.addEventListener('change',updateType);
+ function geometry(group,len){
+   const swing=group==='swing',two=swing&&leaves.value==='2',right=set('#p-side')==='right';
+   const gap=Number(set('#p-gap'))||null,space=set('#p-space')===''?null:Number(set('#p-space'));
+   const angle=Number(set('#p-angle'))||0,rad=angle*Math.PI/180;
+   const depth=swing&&angle?len*Math.sin(Math.min(rad,Math.PI/2)):len;
+   const n=v=>Number(v.toFixed(3)).toLocaleString('sr-Latn-RS')+' m';
+   const notes=[],warnings=[];
+   if(gap)notes.push('Svetli otvor '+n(gap));
+   if(space!==null)notes.push((swing?'Dubina dvorišta ':'Prostor za povlačenje ')+n(space));
+   if(!two)notes.push((swing?'Šarka ':'Povlačenje ')+(right?'desno':'levo')+' gledano iz dvorišta');
+   for(const [field,title,u] of [['post','Širina stuba',' mm'],['depth','Dubina stuba',' mm'],['feed','Trasa dovoda',' m'],['cross','Trasa između stubova',' m'],['note','Napomena','']]){
+     const v=set('#p-'+field);if(v)notes.push(title+': '+v+u);
+   }
+   if(space!==null&&(!swing||angle)&&space+1e-6<depth)warnings.push('Uneti prostor je manji od putanje krila za '+n(depth-space)+'. Potrebna je druga geometrija ili novo merenje.');
+   if(!swing&&gap&&gap>len)warnings.push('Krilo je kraće od svetlog otvora. Proverite meru krila i način preklapanja.');
+   if(swing&&gap&&Math.abs(gap-len*Number(leaves.value))>.001)notes.push('Razlika između otvora i ukupne dužine krila: '+n(gap-len*Number(leaves.value))+'. Proveriti zazore i položaj osa šarki.');
+   if(gap&&set('#p-cross')&&Number(set('#p-cross'))<gap)warnings.push('Trasa između stubova kraća je od svetlog otvora. Proverite mere.');
+   if(swing&&angle)notes.push('Dubina koju opisuje krilo do '+angle+'° iznosi '+n(depth)+' od ose šarke, bez sigurnosnih razmaka.');
+   if(swing&&angle>90)notes.push('Proveriti slobodan prostor iza linije stuba za ugao preko 90°.');
+   if(!swing&&space!==null)notes.push('Prostor za povlačenje umanjen za dužinu krila: '+n(space-len)+'. Proveriti zadnji deo krila, graničnike i potrebne razmake.');
+   return {notes,warnings,draw(){
+     add('h3','Osnova kretanja · pogled odozgo');
+     if(swing&&!angle){add('p','Unesite ugao otvaranja za prikaz luka kretanja.');return}
+     const opening=gap||(two?2:1)*len;
+     const scale=swing?Math.min(218/len,480/(opening+2*len*Math.max(0,-Math.cos(rad))),480/((two?2:1)*len)):460/(len+Math.max(opening,len));
+     const span=opening*scale,L=len*scale,base=65,x0=swing?300-span/2:right?70:70+L;
+     const lines=[],line=(x,y,u,v,col,dash='',weight=6)=>lines.push('<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+col+'" stroke-width="'+weight+'" stroke-dasharray="'+dash+'" />');
+     const ink='#26333e',orange='#cb5703';
+     line(x0,30,x0+span,30,ink,'',1.5);
+     for(const x of [x0,x0+span]){
+       line(x,24,x,38,ink,'',2);
+       lines.push('<rect x="'+(x-7)+'" y="50" width="14" height="30" fill="#8c99a4" rx="2"/>');
+     }
+     if(swing){
+       for(const dir of (two?[1,-1]:[right?-1:1])){
+         const x=dir===1?x0:x0+span,end=x+dir*L*Math.cos(rad),z=base+L*Math.sin(rad);
+         line(x,base,x+dir*L,base,ink);
+         lines.push('<path d="M '+(x+dir*L)+' '+base+' A '+L+' '+L+' 0 0 '+(dir===1?1:0)+' '+end+' '+z+'" fill="none" stroke="'+orange+'" stroke-dasharray="6 5" stroke-width="2"/>');
+         line(x,base,end,z,orange);
+       }
+     }else{
+       const start=right?x0:x0+span-L,end=right?x0+span:x0-L;
+       line(start,base,start+L,base,ink);line(end,106,end+L,106,orange);
+       const tip=end+L/2;
+       line(start+L/2,90,tip,90,orange,'7 4',2);
+       for(const d of [-1,1])line(tip,90,tip+(right?-9:9),90+d*5,orange,'',2);
+     }
+     const fig=add('div');
+     fig.innerHTML='<svg style="width:100%;max-width:680px;height:auto;display:block;background:#f5f6f7;border-radius:12px;margin:14px auto" viewBox="0 0 600 '+(swing?310:137)+'" role="img" aria-label="Putanja krila prema unetim merama">'+lines.join('')+'</svg>';
+     add('p','Tamno – zatvoreno. Narandžasto – otvoreno. '+(gap?'Svetli otvor '+n(gap)+'.':'Otvor je skiciran prema dužini krila. Unesite svetli otvor radi provere.')+' Oznake stubova su simbolične. Skica ne predstavlja izvođački crtež.');
+     if(warnings.length){add('h3','Proverite mere pre izbora pogona');list(warnings)}
+     add('h3','Za dogovor sa izvođačem');
+     list(['Bravar – potvrditi geometriju, zazore, stabilnost i ručni hod pre izbora automatike.',
+       swing?'Projektant – potvrditi ose šarki, ugao, kote A/B, nosače i opterećenje vetrom.':'Projektant – potvrditi povlačenje celog krila, položaj zupčaste letve, oslonaca i temelja.',
+       'Elektroizvođač – ucrtati napajanje, signalne trase i položaj zaštita prema fabričkoj dokumentaciji. Dužine trasa nisu dužine kablova.']);
+     linkRow(null,[['/priprema-temelja-i-kablova.html#'+(swing?'krilna':'klizna'),'Priprema i fabrički crteži →'],['/priprema-temelja-i-kablova.html#kablovi','Trase i instalacije →'],[swing?'/kalkulator-vetra-za-krilne-kapije.html':'/priprema-temelja-i-kablova.html#beton',swing?'Procena vetra →':'Temelj pogona →']]);
+   }};
+ }
+ function updateType(){const swing=type.value==='swing';geo.hidden=!swing;$('#p-space-label').textContent=swing?'Slobodna dubina od linije šarki (m)':'Slobodan prostor za povlačenje (m)';$('#p-side').disabled=swing&&leaves.value==='2';leaves.disabled=!swing;if(!swing)leaves.value='1';}updateType();type.addEventListener('change',updateType);leaves.addEventListener('change',updateType);
  function clearPoints(){points=[];stage.querySelectorAll('.gt-marker').forEach(n=>n.remove());$('#p-photo-status').textContent=photoUrl?'Fotografija je lokalno učitana. Obeležite do tri tačke.':''}
  function removePhoto(){if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl='';img.removeAttribute('src');photo.value='';$('#p-preview').hidden=true;clearPoints()}
  photo.addEventListener('change',()=>{const f=photo.files?.[0];if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>15*1024*1024){removePhoto();$('#p-photo-status').textContent='Izaberite JPG, PNG ili WebP do 15 MB.';return}if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(f);img.src=photoUrl;$('#p-preview').hidden=false;clearPoints()});img.addEventListener('error',()=>{removePhoto();$('#p-photo-status').textContent='Fotografija nije mogla da se otvori.'});
@@ -108,12 +166,13 @@ if(root.dataset.tool==='project'){
  function hourlyMax(m,len){switch(m.id){case 'nice-robus-rbs400-2025':case 'nice-robus-rbs800-2025':return len<=4?35:20;case 'nice-robus-rbs600-2025':return len<=4?40:20;case 'nice-robo-600-ro600':return len<=4?40:len<=6?25:20;case 'faac-740-c-740-e':case 'faac-741-c-741-e':return 56;default:return null}}
  function matches(m,kg,len){const vs=m.variants||[m],known=vs.filter(v=>Number.isFinite(v.maxKg)&&Number.isFinite(v.maxM));const passing=known.filter(v=>kg<=v.maxKg&&len<=v.maxM);if(passing.length)return {m,variant:m.variants?passing.map(v=>v.label).join(' / '):'',cap:Math.min(...passing.map(v=>v.maxKg))};return null}
  form.addEventListener('submit',e=>{e.preventDefault();const group=type.value,kg=Number(set('#p-weight')),len=Number(set('#p-length')),cycles=Number(set('#p-cycles')),condition=set('#p-condition'),brand=set('#p-brand'),supply=set('#p-supply'),wind=set('#p-wind'),use=set('#p-use'),known=kg>0&&len>0;
+ const plan=geometry(group,len);
  const pool=catalog.filter(m=>m.group===group&&(!brand||m.brand===brand||(brand==='FAAC'&&m.brand==='Genius'))), candidates=[],review=[],excluded=[];
- if(known&&condition!=='bad')for(const m of pool){const v=matches(m,kg,len);const d=details[m.id]||{};if(/3PH/.test(m.name)&&supply!=='400'){continue}if(v){const limit=hourlyMax(m,len);if(cycles>0&&limit!==null&&cycles>limit){excluded.push(m.name+' – deklarisano najviše '+limit+' ciklusa/h za ovaj opseg ili najbolju varijantu');continue}if(group==='swing'||use!=='home'||cycles>0||wind!=='open'||condition!=='good'||supply==='unknown'||kg===v.cap)review.push(v);else candidates.push(v)}else if(!m.variants&&(!Number.isFinite(m.maxKg)||!Number.isFinite(m.maxM))&&(!Number.isFinite(m.maxKg)||kg<=m.maxKg)&&(!Number.isFinite(m.maxM)||len<=m.maxM))review.push({m,variant:'',cap:Infinity,missing:true})}
+ if(known&&condition!=='bad'&&!plan.warnings.length)for(const m of pool){const v=matches(m,kg,len);const d=details[m.id]||{};if(/3PH/.test(m.name)&&supply!=='400'){continue}if(v){const limit=hourlyMax(m,len);if(cycles>0&&limit!==null&&cycles>limit){excluded.push(m.name+' – deklarisano najviše '+limit+' ciklusa/h za ovaj opseg ili najbolju varijantu');continue}if(group==='swing'||use!=='home'||cycles>0||wind!=='open'||condition!=='good'||supply==='unknown'||kg===v.cap)review.push(v);else candidates.push(v)}else if(!m.variants&&(!Number.isFinite(m.maxKg)||!Number.isFinite(m.maxM))&&(!Number.isFinite(m.maxKg)||kg<=m.maxKg)&&(!Number.isFinite(m.maxM)||len<=m.maxM))review.push({m,variant:'',cap:Infinity,missing:true})}
  const sorted=a=>a.sort((a,b)=>a.cap-b.cap||a.m.name.localeCompare(b.m.name,'sr'));sorted(candidates);sorted(review);
  heading('Preliminarni projekat automatike','warn',condition==='bad'?'Prvo popravka mehanike':!known?'Potrebna masa krila':'Za konačan izbor potrebna stručna provera');
- const summary=['Tip: '+label('#p-type'),'Krila: '+leaves.value,'Dužina krila: '+len+' m','Masa: '+(kg?kg+' kg':'nepoznata'),'Namena: '+label('#p-use'),'Vršni ciklusi/h: '+(cycles||'nepoznato'),'Mehanika: '+label('#p-condition'),'Vetar / obloga: '+label('#p-wind'),'Napajanje: '+label('#p-supply'),'Željena marka: '+(brand||'sve'),'Grad: '+(set('#p-city')||'nije unet')];if(group==='swing')summary.push('Ugao: '+(set('#p-angle')||'nije unet')+'°','A/B: '+(set('#p-a')||'nepoznato')+' / '+(set('#p-b')||'nepoznato')+' mm (samo prema crtežu tačnog modela)');add('div',summary.join('\n'),'gt-summary');
- if(condition==='bad')add('p','Automatizacija oštećene ili blokirane kapije nije preporučena. Potreban je pregled mehanike pre odabira pogona.');else if(!known)add('p','Bez mase krila ne izdvajamo konkretne modele. Pošaljite dimenzije i fotografiju za procenu.');else {
+ const summary=['Tip: '+label('#p-type'),'Krila: '+leaves.value,'Dužina krila: '+len+' m','Masa: '+(kg?kg+' kg':'nepoznata'),'Namena: '+label('#p-use'),'Vršni ciklusi/h: '+(cycles||'nepoznato'),'Mehanika: '+label('#p-condition'),'Vetar / obloga: '+label('#p-wind'),'Napajanje: '+label('#p-supply'),'Željena marka: '+(brand||'sve'),'Grad: '+(set('#p-city')||'nije unet')];if(group==='swing')summary.push('Ugao: '+(set('#p-angle')||'nije unet')+'°','A/B: '+(set('#p-a')||'nepoznato')+' / '+(set('#p-b')||'nepoznato')+' mm (samo prema crtežu tačnog modela)');summary.push(...plan.notes);add('div',summary.join('\n'),'gt-summary');summary.push(...plan.warnings);plan.draw();
+ if(condition==='bad')add('p','Automatizacija oštećene ili blokirane kapije nije preporučena. Potreban je pregled mehanike pre odabira pogona.');else if(plan.warnings.length)add('p','Predizbor modela je zaustavljen dok ne proverite unete mere.');else if(!known)add('p','Bez mase krila ne izdvajamo konkretne modele. Pošaljite dimenzije i fotografiju za procenu.');else {
  const render=(arr,title,desc)=>{if(!arr.length)return;add('h3',title);add('p',desc);const grid=el('div',undefined,'gt-candidates');arr.forEach(v=>{const m=v.m,d=details[m.id]||{},card=el('article',undefined,'gt-candidate'),pic=el('img');pic.src=m.img;pic.alt=m.alt||m.name;pic.width=76;pic.height=76;pic.loading='lazy';const div=el('div'),h=el('h3');h.append(src('/'+m.url.replace(/^\//,''),m.name+(v.variant?' – '+v.variant:'')));div.append(h,el('p','Masa / dužina: '+(d.mass||'nije potvrđeno')+' / '+(d.length||'nije potvrđeno')),el('p',m.reason||'Potrebna provera fabričkog dijagrama i uslova korišćenja.'));if(v.missing)div.append(el('p','Deo granica nije deklarisan – model nije automatski preporučen.'));if(d.duty)div.append(el('p','Radni režim: '+d.duty));if(d.sources?.[0])div.append(src(d.sources[0],'Fabrički izvor ↗'));card.append(pic,div);grid.append(card)});out.append(grid)}
  render(candidates,'Kandidati prema poznatim merama','Ovo je predizbor po pojedinačnim deklarisanim granicama, ne potvrda da su kombinovane dozvoljene.');
  render(review,'Kandidati za dodatnu stručnu proveru','Zbog geometrije, korišćenja, vetra, napajanja, granica ili nepotpunih podataka ne može se doneti automatska odluka.');if(!candidates.length&&!review.length)add('p','Nema potvrđenog kandidata sa unetim parametrima u izabranom katalogu. Zatražite individualnu procenu.');if(excluded.length){add('h3','Izostavljeno zbog deklarisanog broja ciklusa');list(excluded)}}

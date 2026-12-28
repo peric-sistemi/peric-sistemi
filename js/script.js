@@ -360,7 +360,7 @@
       const results=rows.filter(r=>(tab==='Sve'||r.group===tab||(tab==='Sačuvano'&&favorites.has(r.url)))&&
         (words.every(w=>r.text.includes(w))||r.compact.includes(flat)));
       if(q){
-        const score=r=>(r.titleKey.startsWith(flat)?60:r.titleKey.includes(flat)?30:0)+(r.group==='Oprema'?10:0)+(r.url==='/ugradnja-motora-za-kapije-'+q.replaceAll(' ','-')+'.html'?100:0);
+        const score=r=>(/^(?:b614|740|741|b680h|615|620)$/.test(flat)&&r.url==='/faac-'+flat+'.html'?120:0)+(r.titleKey.startsWith(flat)?60:r.titleKey.includes(flat)?30:0)+(r.group==='Oprema'?10:0)+(r.url==='/ugradnja-motora-za-kapije-'+q.replaceAll(' ','-')+'.html'?100:0);
         results.sort((a,b)=>score(b)-score(a)||a.title.length-b.title.length);
       }
       list.replaceChildren();
@@ -406,6 +406,26 @@
           return {url,title,group,code,kind,text,compact:text.replaceAll(' ',''),titleKey:psText(title).replaceAll(' ','')};
         });loaded=true;
       }catch{}finally{loading=false;render()}
+    }
+    let cameraLoading=false;
+    function camera(){
+      if(cameraLoading)return;
+      dialog.close();
+      if(window.psCamera)return window.psCamera();
+      cameraLoading=true;
+      const s=document.createElement('script');
+      s.src='/js/prepoznaj-motor.js';
+      s.onload=()=>{cameraLoading=false};
+      s.onerror=()=>{cameraLoading=false;open('Oprema');status.textContent='Prepoznavanje trenutno nije dostupno. Unesite oznaku modela.'};
+      document.head.append(s);
+    }
+    const byImage=button('Prepoznaj motor sa slike →',camera);
+    byImage.style.color='#913c00';get('.top').append(byImage);
+    const target=document.querySelector('#d-model,#c-model,#catalog-search-input,#rd-form');
+    if(target){
+      const b=button('Prepoznaj motor sa slike',camera);
+      b.style.cssText='display:block;width:fit-content;max-width:100%;font:600 14px system-ui;color:#fff;background:#23272b;padding:12px 16px;margin:10px 0;border:0;border-radius:9px;cursor:pointer';
+      if(target.id==='rd-form')target.before(b);else target.after(b);
     }
     get('.strip button:first-child').onclick=()=>open('Sve');
     get('.strip button:last-child').onclick=()=>open('Sačuvano');

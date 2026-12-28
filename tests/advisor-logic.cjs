@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const script = fs.readFileSync(path.join(__dirname,'../js/script.js'),'utf8');
-const recommend = new Function(script.slice(script.indexOf('function PSRecommend('),script.indexOf('function productLinks('))+'\nreturn PSRecommend;')();
+const recommend = new Function(script.slice(script.indexOf('const normalizeGate='),script.indexOf('function productLinks('))+'\nreturn PSRecommend;')();
 const scenarios = [
   [
     [
@@ -69,7 +69,7 @@ const scenarios = [
     [
       "Klizna kapija 3 m 200 kg zapinje"
     ],
-    "mehanički otpor",
+    "pozovite servisera",
     null,
     false
   ],
@@ -197,3 +197,13 @@ for (const [history, expected, second, ready] of scenarios) {
  else {assert.ok(r?.odgovor.includes(expected),history.join(' | ')); if(second)assert.ok(r.odgovor.includes(second)); if(ready!==undefined)assert.equal(r.ready,ready); for(const [,url] of r.links)assert.ok(fs.existsSync(path.join(__dirname,'..',url)),url);}
 }
 console.log(scenarios.length+' chatbot scenarios passed');
+
+const guard = new Function(script.slice(script.indexOf('const normalizeGate='),script.indexOf('function PSRecommend('))+'\nreturn serviceReply;')();
+for(const text of ['Kapija sama kreće','Рампа не стаје','Kapija udara','Motor dimi','Kapija ne reaguje na prepreku']){
+ const r=guard(text);assert.match(r.odgovor,/Obustavite korišćenje/);assert.equal(r.ready,false);
+}
+for(const text of ['Motor ne radi','Kako da resetujem centralu?','Како да премостим сензор?']){
+ const r=guard(text);assert.equal(r.links[0][1],'dijagnostika-kapije.html');assert.equal(r.ready,false);
+}
+assert.equal(guard('Klizna kapija 3 m 200 kg sa WiFi'),null);
+console.log('PASS service guard');

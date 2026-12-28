@@ -237,7 +237,7 @@
 <section class="reviews-section" aria-labelledby="reviews-title" style="background:#fff;padding:64px 0">
 <div class="container">
 <h2 id="reviews-title" style="text-align:center">Iskustva naših klijenata</h2>
-<p class="subtitle" style="text-align:center">Poverenje klijenata potvrđuju njihove Google recenzije.</p>
+<p class="subtitle" style="text-align:center">Pogledajte <a href="/video-radovi.html" style="color:#8e3900">snimke naših montaža</a> i iskustva klijenata na Google profilu.</p>
 <div class="ps-review-feature">
 <div class="ps-review-top">
 <div>
@@ -245,14 +245,14 @@
 <p class="ps-review-date">Provereno na Google profilu 20.12.2026.</p>
 </div>
 <div class="ps-review-controls">
-<button type="button" id="ps-google-reviews-toggle" aria-expanded="false" aria-controls="ps-google-reviews-live" data-google-map="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1452794.7700018813!2d20.66019775!3d44.668774899999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8445c6a70188990b%3A0x74a3525b645bb91b!2sPeri%C4%87%20sistemi!5e0!3m2!1ssr!2srs!4v1797800818001!5m2!1ssr!2srs" hidden>Učitaj aktuelne Google ocene</button>
+<button type="button" id="ps-google-reviews-toggle" aria-expanded="false" aria-controls="ps-google-reviews-live" data-google-map="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1452794.7700018813!2d20.66019775!3d44.668774899999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8445c6a70188990b%3A0x74a3525b645bb91b!2sPeri%C4%87%20sistemi!5e0!3m2!1ssr!2srs!4v1797800818001!5m2!1ssr!2srs" hidden>Učitaj trenutnu ocenu i broj recenzija</button>
 <a href="https://www.google.com/maps/place/Peri%C4%87+sistemi/@44.6687749,20.6601977,8z/data=!3m1!4b1!4m6!3m5!1s0x8445c6a70188990b:0x74a3525b645bb91b!8m2!3d44.6687749!4d20.6601977!16s%2Fg%2F11nr7w5wq6" target="_blank" rel="noopener noreferrer">Pogledajte sve recenzije i ostavite svoju ↗</a>
 <small>Prikaz uživo učitava se direktno iz Google Maps-a na vaš zahtev. Google može obrađivati tehničke podatke; <a href="/politika-privatnosti.html">privatnost</a>.</small>
 </div>
 </div>
 <div id="ps-google-reviews-live" hidden></div>
 </div>
-<p class="ps-review-source">Izabrana iskustva sa Google profila; za najnovije recenzije otvorite aktuelni prikaz.</p>
+<p class="ps-review-source">Ispod su izdvojene recenzije. Za nove komentare otvorite sve recenzije na Google profilu.</p>
 <div class="reviews-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">
 <article style="padding:22px;border:1px solid #e3e8ed;border-radius:14px;background:#fff">
 <div style="color:#c96308;letter-spacing:2px" aria-label="5 od 5 zvezdica">★★★★★</div>
@@ -342,7 +342,7 @@
       panel.replaceChildren();
       panel.hidden = true;
       toggle.setAttribute("aria-expanded", "false");
-      toggle.textContent = "Učitaj aktuelne Google ocene";
+      toggle.textContent = "Učitaj trenutnu ocenu i broj recenzija";
       return;
     }
     const frame = document.createElement("iframe");
@@ -355,6 +355,10 @@
     frame.src = toggle.dataset.googleMap;
     panel.replaceChildren(frame);
     panel.hidden = false;
+    const direct=toggle.parentElement.querySelector('a').cloneNode(true);
+    direct.textContent='Otvori recenzije na Google Maps ↗';
+    direct.style.cssText='color:#843700;display:block;padding:12px;text-decoration:underline;text-align:center';
+    panel.append(direct);
     toggle.setAttribute("aria-expanded", "true");
     toggle.textContent = "Zatvori Google prikaz";
   });

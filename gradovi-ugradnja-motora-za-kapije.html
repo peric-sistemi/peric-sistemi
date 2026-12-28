@@ -60,6 +60,50 @@
 <main>
 <section class="page-hero"><div class="container"><p class="eyebrow">TERENSKA UGRADNJA I SERVIS</p><h1>Ugradnja motora za kapije u gradovima širom Srbije</h1><p>Perić Sistemi pruža terensku ugradnju, podešavanje i servis automatike za klizne i krilne kapije, kao i montažu automatskih parking rampi i prateće opreme. Ispod su prikazana područja rada i gradovi u kojima možete poslati upit. Dostupnost i termin potvrđuju se prema adresi i vrsti posla.</p></div></section>
 <section class="content-page"><div class="container"><nav class="breadcrumbs" aria-label="Putanja"><a href="/">Početna</a><span>›</span><span>Područje rada</span></nav>
+<div id="mapa-usluge">
+<style>
+#mapa-usluge{color:#20272e;background:#fff;padding:clamp(16px,3vw,30px);border:1px solid #dedcd9;border-top:4px solid #f88728;border-radius:16px;scroll-margin-top:110px;margin:24px 0}
+#mapa-usluge h2,#mapa-usluge p,#mapa-usluge label{color:#20272e;text-align:left;margin:0 0 14px}
+#mapa-usluge .ps-area{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+#mapa-usluge select,#mapa-usluge button{font:600 16px/1.4 system-ui;color:#1c242b;min-height:46px;border:1px solid #d6d6d6;background:#fafaf9;padding:10px 14px;border-radius:9px;max-width:100%}
+#mapa-usluge button{background:#ff9037;cursor:pointer;border-color:#ff9037}
+#mapa-usluge a{color:#8e3900!important;font-weight:650;text-decoration:underline}
+#mapa-usluge iframe{width:100%;height:clamp(290px,48vh,480px);border:0;border-radius:12px;margin:14px 0}
+</style>
+<h2>Mapa područja usluge</h2>
+<p>Izaberite grad za dogovor o montaži ili servisu. Karta prikazuje šire područje grada. Adrese klijenata i pojedinačne montaže nisu označene.</p>
+<label for="ps-place">Grad ili mesto u okolini</label>
+<div class="ps-area"><select id="ps-place"></select><button id="ps-map-load" type="button">Prikaži na mapi</button></div>
+<small>Karta se na vaš zahtev učitava sa OpenStreetMap-a. Pri tom se prenose tehnički podaci o vezi.</small>
+<div id="ps-area-frame"></div>
+<div class="ps-area"><a id="ps-area-details" href="/branicevo-podunavlje.html">Uslovi za dolazak</a><a href="/brza-procena.html">Zatražite procenu</a><a href="/video-radovi.html">Snimci sa terena</a></div>
+<script>
+(()=>{
+ const areas=[
+ ['branicevo-podunavlje','Kostolac:44.715:21.17|Požarevac:44.62:21.19|Smederevo:44.66:20.93|Veliko Gradište:44.76:21.52|Golubac:44.65:21.63|Kučevo:44.48:21.67|Petrovac na Mlavi:44.38:21.42|Žagubica:44.2:21.79|Kovin:44.75:20.98'],
+ ['ugradnja-motora-za-kapije-beograd','Beograd:44.81:20.46'],
+ ['sumadija-pomoravlje','Aranđelovac:44.31:20.56|Kragujevac:44.01:20.91|Jagodina:43.98:21.26|Ćuprija:43.93:21.37|Paraćin:43.86:21.41'],
+ ['istocna-srbija','Bor:44.07:22.1|Zaječar:43.9:22.28|Negotin:44.23:22.53'],
+ ['zapadna-centralna-srbija','Valjevo:44.27:19.89|Šabac:44.75:19.69|Čačak:43.89:20.35|Kraljevo:43.73:20.69|Kruševac:43.58:21.33|Vrnjačka Banja:43.62:20.89'],
+ ['vojvodina','Pančevo:44.87:20.64|Novi Sad:45.26:19.84|Petrovaradin:45.25:19.88|Sremski Karlovci:45.2:19.94|Ruma:45.01:19.82|Sremska Mitrovica:44.97:19.61|Inđija:45.05:20.08|Stara Pazova:44.99:20.16|Vršac:45.12:21.3'],
+ ['udaljene-lokacije-nis-uzice','Niš:43.32:21.9|Užice:43.85:19.84']];
+ const places=areas.flatMap(([url,line])=>line.split('|').map(t=>[...t.split(':'),url])).sort((a,b)=>a[0].localeCompare(b[0],'sr-Latn'));
+ const city=document.getElementById('ps-place'),map=document.getElementById('ps-area-frame'),details=document.getElementById('ps-area-details'),button=document.getElementById('ps-map-load');
+ places.forEach(([name],i)=>city.add(new Option(name,i,false,name==='Kostolac')));
+ function show(open){
+   const [name,y,x,path]=places[city.value];details.href='/'+path+'.html';details.textContent=name+' · uslovi dolaska';
+   map.replaceChildren();button.textContent=open?'Zatvori mapu':'Prikaži na mapi';button.setAttribute('aria-expanded',String(open));
+   if(!open)return;
+   const box=[x-.29,y-.18,Number(x)+.29,Number(y)+.18].map(v=>v.toFixed(3)).join(',');
+   const frame=document.createElement('iframe');frame.title='Područje usluge · '+name;
+   frame.src='https://www.openstreetmap.org/export/embed.html?layer=mapnik&bbox='+encodeURIComponent(box);
+   const big=document.createElement('a');big.href='https://www.openstreetmap.org/#map=11/'+y+'/'+x;
+   big.textContent='Veća karta · © OpenStreetMap saradnici ↗';big.target='_blank';big.rel='noopener noreferrer';map.append(frame,big);
+ }
+ city.onchange=()=>show(!!map.firstChild);button.onclick=()=>show(!map.firstChild);show(false);
+})();
+</script>
+</div>
 <h2>Beograd – svih 17 gradskih opština</h2><p>Za Beograd postoji poseban pregled svih gradskih opština sa lokalnim informacijama za pripremu procene.</p><p><a class="service-link" href="/ugradnja-motora-za-kapije-beograd.html">Izaberite beogradsku opštinu →</a></p>
 <h2>Ostala područja terenskog rada</h2><p>Regionalne stranice grupišu mesta radi lakšeg snalaženja i organizacije terenskog rada. Ovo je praktična podela područja usluge, a ne prikaz zvaničnih administrativnih granica ili sedišta firme.</p>
 <div class="services"><article class="service"><h3><a href="/branicevo-podunavlje.html">Braničevo i Podunavlje</a></h3><p><a href="/branicevo-podunavlje.html#grad-kostolac">Kostolac</a> · <a href="/branicevo-podunavlje.html#grad-pozarevac">Požarevac</a> · <a href="/branicevo-podunavlje.html#grad-smederevo">Smederevo</a> · <a href="/branicevo-podunavlje.html#grad-veliko-gradiste">Veliko Gradište</a> · <a href="/branicevo-podunavlje.html#grad-golubac">Golubac</a> · <a href="/branicevo-podunavlje.html#grad-kucevo">Kučevo</a> · <a href="/branicevo-podunavlje.html#grad-petrovac-na-mlavi">Petrovac na Mlavi</a> · <a href="/branicevo-podunavlje.html#grad-zagubica">Žagubica</a> · <a href="/branicevo-podunavlje.html#grad-kovin">Kovin</a> · <a href="/branicevo-podunavlje.html#grad-smederevska-palanka">Smederevska Palanka</a> · <a href="/branicevo-podunavlje.html#grad-velika-plana">Velika Plana</a></p><span class="text-link"><a href="/branicevo-podunavlje.html">Pogledajte područje i gradove →</a></span></article>
