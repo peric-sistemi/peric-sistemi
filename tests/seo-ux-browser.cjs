@@ -29,12 +29,12 @@ const files=['/','/usluge.html','/oprema.html','/brza-procena.html','/galerija.h
  assert((await offers.locator('.ps-offer-main').innerText()).includes('24 meseca garancije na montažu'));
  assert((await offers.locator('.ps-offer-main').innerText()).includes('4 m zupčaste letve'));
  assert((await p.locator('.ps-commercial-hero').innerText()).includes('08–17 h'));
- for (const [model,price,total] of [['nice-road-rd400',550,600],['nice-robo-600-ro600',650,700],['nice-too3024',850,900]]) {
+ for (const [model,price,total] of [['nice-road-rd400',550,640],['nice-robo-600-ro600',650,740],['nice-too3024',850,940]]) {
    const card=offers.locator('[data-package="'+model+'"]');
    assert(await card.isVisible());
    assert((await card.innerText()).includes(price+' €'));
    assert((await card.innerText()).includes(total+' €'));
-   assert((await card.innerText()).includes('+50 €'));
+   assert((await card.innerText()).includes('+90 €'));
    assert.equal(await card.locator('.ps-offer-link').getAttribute('href'),'/brza-procena.html?model='+model);
    await card.locator('img').scrollIntoViewIfNeeded();
    assert(await card.locator('img').evaluate(async im=>{await im.decode();return im.naturalWidth>0}));

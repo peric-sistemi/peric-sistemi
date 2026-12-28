@@ -125,18 +125,18 @@ print('PASS: confirmed package, installation warranty, response hours and catalo
 
 # Exact confirmed installation package prices, never the equipment-only price.
 for f,pairs in {
-    'index.html': [(550,600),(650,700),(850,900)],
-    'brza-procena.html': [(550,600),(650,700),(850,900)],
-    'koliko-kosta-motor-za-kapiju.html': [(550,600),(650,700),(850,900)],
-    'oprema.html': [(550,600),(650,700),(850,900)],
-    'nice-road-400.html': [(550,600)],
-    'nice-robo-600.html': [(650,700)],
-    'proizvod-nice-too3024.html': [(850,900)],
+    'index.html': [(550,640),(650,740),(850,940)],
+    'brza-procena.html': [(550,640),(650,740),(850,940)],
+    'koliko-kosta-motor-za-kapiju.html': [(550,640),(650,740),(850,940)],
+    'oprema.html': [(550,640),(650,740),(850,940)],
+    'nice-road-400.html': [(550,640)],
+    'nice-robo-600.html': [(650,740)],
+    'proizvod-nice-too3024.html': [(850,940)],
 }.items():
     txt=normal(' '.join(Page((ROOT/f).read_text()).visible))
     for base,total in pairs:
-        assert str(base)+' €' in txt and str(total)+' €' in txt and '50 €' in txt, f
-        assert total == base+50
+        assert str(base)+' €' in txt and str(total)+' €' in txt and '90 €' in txt, f
+        assert total == base+90
 print('PASS: Nice package prices and BiDi Wi-Fi totals')
 
 # Published G-BAT price belongs only to the confirmed 230 V variant, GSM is a starting surcharge.
