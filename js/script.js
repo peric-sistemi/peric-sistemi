@@ -623,11 +623,23 @@ function reset(){
  $('small').textContent=api?'AI savetnik • katalog + OpenAI':'Demo • vođeni razgovor'
  $('footer').textContent=api?'Poruke obrađuju Cloudflare i OpenAI. Bez ličnih podataka. AI može pogrešiti. Izbor potvrđuje monter.':'Bez AI veze. Odgovori ostaju u ovom prozoru dok ne otvorite WhatsApp.'
  say('Dobar dan! Za koji ulaz birate automatiku?'+(api?' Možete i odmah opisati kapiju.':' Izaberite jednu od tri opcije.'))
- choices(['Klizna kapija','Dvokrilna kapija','Parking rampa','Garažna vrata']);form.hidden=!api;input.placeholder='Opišite ulaz…'
+ choices(['Klizna kapija','Dvokrilna kapija','Parking rampa','Garažna vrata','Prijava kvara']);form.hidden=!api;input.placeholder='Opišite ulaz…'
+}
+
+ const normalizeGate=s=>String(s).toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[а-яђјљњћџ]/g,c=>({'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ж':'z','з':'z','и':'i','ј':'j','к':'k','л':'l','љ':'lj','м':'m','н':'n','њ':'nj','о':'o','п':'p','р':'r','с':'s','т':'t','ћ':'c','у':'u','ф':'f','х':'h','ц':'c','ч':'c','џ':'dz','ш':'s','ђ':'dj'})[c]||c).replace(/(\d),(\d)/g,'$1.$2');
+function serviceReply(text,output=false){
+ const s=normalizeGate(text).replace(/đ/g,'dj').replace(/[^a-z0-9]+/g,' ').trim()
+ const danger=/\bdim(?:i|io|ljenje|a)?\b|\bgori\b|varnic|iskri|poz[a]?r\b|paljevin|gorevin|udara|povred|nekontrol|sam[ao] (?:se |od sebe )?(?:otvar|zatvar|krece|pokrec|spusta|pada)|ne staje|ne zaustav|ne reaguje na prepreku|ostecen|prignjec|zaglav|polom|otkin|pokidan|zapin|smoke|burning|sparks|crush|uncontrolled|bez (?:foto|senz|zastit)|(?:foto|senz|zastit).*ne rad[ie]|ne rad[ie].*(?:foto|senz|zastit)/.test(s)
+ const technical=/mosti|mostov|stav.*most|\bmost\b|prespoj|kratko spoj|premos|zaobid|zaobil|iskljuc|onesposob|premost|brik|bajpas|bypass|jumper|bridge|disable|wire |wiring|short circuit|force setting|programir|programuj|programovat|reset|resetuj|memorisi|memoris|kopir|upari|kodira|iskljuc|programming|disable|jumper|force adjustment|open the housing|premosti|spajan|spoji|povezivanje|podesavanj|ucenje hoda|start up|push button|pritisni|drzi taster|drzite|ozi[cč]|otpusti|rashod|ukloni.*senz|bez sigurnos|trimer|dip switch|osigurac|kondenzator|otvori.*(?:kucist|poklop|central)|(?:snag|sil)[auoei]?\b.*(?:pojac|povec|podes)|(?:pojac|povec|podes|smanj).*(?:snag|sil|hod|zatvar|otvar|motor|central)|\b(?:fsw|com|stop|gnd|nc|no contact|0v|l1|l2)\b|kleme|terminal|zic[aeu]|prikljuc|spojim|spojiti|spojite|povezem|povezati|povezite|vezem|shemu|sema povez|raspored pin|servisn[ia] (?:korak|uput)|otklon|poprav|rastav|odvrn|zameni[mti]|izmer|multimet|premosc|blokira[mjt]|deblok|ukloni.*zastit|obris.*memorij/.test(s)
+ const fault=/servis|kvar|gresk|treper|problem|otkaz|nece|nece da|otkaz|prijava kvara|ne (?:radi|reag|otvar|zatvar|ide|krece|pokrec|mogu|pomera|mrda|funkcion|spusta|dize)|stane|staje|vraca|zuj|skrip|trza|uspor|zaglavi|tesko (?:ide|se|krece)|pokvaren|doesn t|won t|malfunction|repair|fault|error/.test(s)
+ if(!danger&&!technical&&(output||!fault))return null
+ return {odgovor:danger?'Obustavite korišćenje. Udaljite se i upozorite druge da ne prilaze. Ne dodirujte uređaj i ne pokrećite ga radi provere ili snimanja. Ako postoji požar ili neposredna opasnost po ljude, odmah pozovite hitne službe. Servis 065 576 4215.':
+ 'Za ovaj problem potreban je serviser. Ne pokrećite uređaj radi provere, ne otvarajte kućište i ne menjajte zaštitu ili podešavanja. '+(/zatvar|foto/.test(s)?'Sa bezbednog mesta možete pogledati da li je prolaz zaklonjen. ':'')+'U prijavi navedite model ako ga znate i šta ste primetili. Za povratak na izbor opreme pokrenite novi razgovor.',
+ links:[['Prijavite kvar','dijagnostika-kapije.html']],ready:false}
 }
 
 function PSRecommend(history) {
- const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/[а-яђјљњћџ]/g,c=>({'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ж':'z','з':'z','и':'i','ј':'j','к':'k','л':'l','љ':'lj','м':'m','н':'n','њ':'nj','о':'o','п':'p','р':'r','с':'s','т':'t','ћ':'c','у':'u','ф':'f','х':'h','ц':'c','ч':'c','џ':'dz','ш':'s','ђ':'dj'})[c]||c).replace(/(\d),(\d)/g,'$1.$2');
+ const norm=normalizeGate
  const val=(s,re)=>{const m=s.match(re);return m?Number(m[1]):undefined};
  const number='(\\d+(?:\\.\\d+)?)',unit='\\s*(?:m\\b|metara\\b|metra\\b|metar\\b)', kg='\\s*(?:kg\\b|kilograma\\b|kilogram\\b|kila\\b)';
  const field=(s,pattern,u)=>val(s,new RegExp('(?:'+pattern+')[^\\d.;!?]{0,28}'+number+u))??val(s,new RegExp(number+u+'[^\\d.;!?]{0,15}(?:'+pattern+')'));
@@ -690,7 +702,7 @@ function PSRecommend(history) {
  if(d.kind==='sliding'){
    const m=d.mass,L=d.length||d.width, high=d.intense||d.hour>8||d.day>50;
    if(d.length&&d.width&&d.length<d.width)return result('Podaci se ne slažu: krilo '+d.length+' m ne može potpuno zatvoriti prolaz od '+d.width+' m. Proverite ukupnu dužinu pokretnog krila i širinu prolaza.'+(m>=400&&m<=600?' Za tu masu preliminarni kandidati su Nice Robo 600, Nice Robus RBS800 ili FAAC 741 C, ali tek posle potvrde mera i ciklusa.':' Nemojte još kupovati motor.'));
-   if(d.risk)return result('Kapija se teško kreće. Najpre otklonite mehanički otpor i proverite vođice/točkiće. Jači motor nije rešenje za zaglavljivanje. Kada se slobodno kreće, biramo motor prema masi, dužini i radnom režimu.');
+   if(d.risk)return result('Kapija se teško kreće. Prekinite korišćenje i pozovite servisera da proveri mehaniku. Jači motor nije rešenje za zaglavljivanje. Kada se slobodno kreće, biramo motor prema masi, dužini i radnom režimu.');
    if(!m||!L)return result(!m?'Kolika je približna masa klizne kapije u kg (ili materijal i ispuna)?':'Kolika je ukupna dužina pokretnog krila u metrima?');
    if(m>3500||L>42)return result('U katalogu nemamo potvrđen pogon za ovu kombinaciju mase i dužine. Potreban je poseban industrijski proračun.');
    let p,a, note='',wifi='';
@@ -761,7 +773,7 @@ async function send(t){
  const id=run;busy=true;choices([]);input.value='';input.disabled=true;say(t,true);say('Pišem odgovor…');const pending=log.lastChild
  try{
  const data=[...history,t];
- let a=PSRecommend(data);
+ let a=serviceReply(data.filter((_,i)=>i%2===0).join(' '))||PSRecommend(data);
  // Catalog-backed recommendations do not depend on the remote AI or a lead form.
  if(!a){
    const remote=data.slice(-21);
@@ -776,6 +788,9 @@ async function send(t){
      a.odgovor='Mogu pomoći pri izboru konkretnog modela. Opišite šta želite da saznate (vrstu ulaza, dimenzije i masu ili oznaku postojećeg motora/centrale). Za tehničku proveru ne morate odmah slati upit.';
    }
    if(/ponud|upit|whats/i.test(t)&&a.sazetak)a.ready=true;
+   const shield=serviceReply([a.odgovor,a.sazetak||''].join(' '),true);
+   if(shield)a=shield;
+   else a.links=[];
  }
  if(id!==run)return;
  pending.remove();log.querySelector('.quote')?.remove();say(a.odgovor);history.push(t,a.odgovor);productLinks(a.links);

@@ -15,21 +15,72 @@ function list(items){const l=el('ul');items.forEach(t=>l.append(el('li',t)));out
 function heading(title,state,message){out.replaceChildren();const brand=el('div',undefined,'gt-report-brand'),logo=el('img');logo.src='/images/responsive/logo-192.webp';logo.alt='Perić Sistemi';logo.width=52;logo.height=52;brand.append(logo,el('span','PERIĆ SISTEMI · pericsistemi.rs · 065 576 4215'));out.append(brand);add('h2',title);add('span',message,'gt-status '+state)}
 function linkRow(m,extra=[]){const line=el('div',undefined,'gt-actions');if(m){line.append(src('/'+m.url.replace(/^\//,''),'Detalji modela →'));(details[m.id]?.sources||[]).slice(0,4).forEach((u,i)=>line.append(src(u,'Fabrički izvor '+(i+1)+' ↗')))}extra.forEach(([u,t])=>line.append(src(u,t)));if(line.childNodes.length)out.append(line)}
 function actions(msg,isPrint=true){const nav=el('div',undefined,'gt-actions');const wa=src('https://wa.me/381655764215?text='+encodeURIComponent(msg),'Pošalji na WhatsApp');wa.className='gt-primary';const mail=src('mailto:info@pericsistemi.rs?subject='+encodeURIComponent('Perić Sistemi – tehnički upit')+'&body='+encodeURIComponent(msg),'Pošalji email');mail.className='gt-secondary';nav.append(wa,mail);if(isPrint){const b=el('button','Štampaj / sačuvaj PDF','gt-secondary');b.type='button';b.addEventListener('click',()=>window.print());nav.append(b)}out.append(nav);out.hidden=false;const resultEvent={diagnosis:'diagnosis_completed',compat:'compatibility_checked',project:'project_created'}[root.dataset.tool];if(resultEvent&&typeof CustomEvent==='function'&&typeof window.dispatchEvent==='function')window.dispatchEvent(new CustomEvent('ps-tool-result',{detail:resultEvent}));out.focus({preventScroll:true});out.scrollIntoView({block:'start',behavior:'auto'})}
-const symptoms={
- dead:['Nema reakcije','Mogući uzroci: prekid napajanja, sigurnosni ulaz, upravljanje ili kvar motora.', ['Sa bezbednog mesta proverite da li na objektu ima struje.','Zabeležite da li uobičajeni spoljni indikator svetli.','Nemojte otvarati motor ili ponavljati komande ako je mehanizam blokiran.']],
- remote:['Daljinac ne radi','Mogući uzroci: baterija, oštećen daljinac, radio-prijemnik ili neodgovarajući protokol.', ['Proverite bateriju prema uputstvu samog daljinca.','Zabeležite da li problem postoji sa svim daljincima ili samo jednim.','Ne brišite memoriju prijemnika.']],
- close:['Ne zatvara','Mogući uzroci: prepreka u zoni, problem sigurnosnog uređaja ili upravljačke logike.', ['Sa bezbednog mesta vizuelno pregledajte zonu i spoljašnja stakla fotoćelija.','Zabeležite da li signalizacija treperi, bez ponovnog pokretanja.','Ne koristite automatiku ako zaštita nije ispravna.']],
- stop:['Krene pa stane','Mogući uzroci: mehanički otpor, detekcija prepreke, greška krajnjeg položaja ili napajanja.', ['Zabeležite na kojoj poziciji se zaustavila pri poslednjem pokušaju.','Sa bezbedne udaljenosti pogledajte da li je šina vidljivo preprečena ili oštećena.','Ne povećavajte silu i ne pokušavajte dalje ako zapinje.']],
- reverse:['Vrati se pri zatvaranju','Mogući uzroci: detekcija prepreke, fotoćelije ili neispravna geometrija/krajnji položaj.', ['Zaustavite korišćenje dok se ne utvrdi uzrok.','Zabeležite položaj na kome je promenila smer.','Ne podešavajte zaštite niti silu.']],
- photo:['Problem sa fotoćelijom','Mogući uzroci: prepreka, prljavština, neusklađenost, napajanje ili greška komunikacije.', ['Sa bezbedne udaljenosti zabeležite oznaku fotoćelije i vidljivo stanje indikatora.','Ne dirajte kablove i ne premošćavajte sigurnosni ulaz.','Ako je fotoćelija neispravna, prekinite korišćenje do stručne provere.']],
- lamp:['Problem sa signalnom lampom','Mogući uzroci: oštećenje lampe, signalizacija greške ili upravljački izlaz.', ['Zabeležite ritam treperenja, trajanje i oznaku lampe bez pokretanja kapije.','Ne otvarajte lampu ili centralu.','Ako signalizacija nije ispravna, organizujte pregled pre daljeg korišćenja.']],
- noise:['Motor se čuje, kapija se ne pomera','Mogući uzroci: mehanička blokada, prenos, motor ili napajanje.', ['Prekinite pokušaje otvaranja i udaljite se od pokretnih delova.','Zabeležite vrstu zvuka koji ste čuli.','Ne pomerajte krilo silom.']],
- err:['Kod greške / LED signal','Značenje zavisi od tačnog modela, centrale, revizije i ritma signala. Uneta oznaka služi za servisni upit, ne za automatsko tumačenje koda.', ['Zapišite punu oznaku modela i kod, ili snimite signal sa bezbednog mesta.','Pronađite odgovarajuće originalno uputstvo.','Ne resetujte grešku radi ponovnog pokretanja bez utvrđivanja uzroka.']],
- irregular:['Povremen ili spor rad','Mogući uzroci: otpor, temperatura, zaštitna funkcija, napajanje ili upravljanje.', ['Zabeležite vreme, vremenske uslove i učestalost problema.','Prekinite upotrebu ako se pojavi trzanje ili nekontrolisano kretanje.','Ne menjajte podešavanja brzine, sile ili zaštite.']],
- power:['Nakon nestanka struje','Mogući uzroci: napajanje, zaštitna funkcija ili promena stanja upravljanja.', ['Zabeležite kada je struja vraćena i stanje spoljašnjih indikatora.','Ne otvarajte razvod ili centralu i ne resetujte podešavanja.','Ako se kapija ne ponaša normalno, pozovite servis.']],
- danger:['Potencijalno opasno stanje','Ne koristite automatiku dok kvalifikovani serviser ne otkloni uzrok i proveri zaštite.', ['Udaljite ljude i vozila od zone kretanja.','Obezbedite da drugi ne pokreću kapiju.','Pozovite servis; u slučaju neposredne opasnosti obratite se nadležnoj hitnoj službi.']]
-};
-if(root.dataset.tool==='diagnosis'){modelOptions($('#d-model'));form.addEventListener('submit',e=>{e.preventDefault();const m=modelBy(set('#d-model')),k=set('#d-symptom'),v=symptoms[k];if(!v)return;heading('Servisni izveštaj','warn',k==='danger'?'Prekinite korišćenje – prioritetan pregled':'Preliminarna dijagnostika');add('h3',(m?m.name+' · ':'')+v[0]);add('p',v[1]);add('h3','Bezbedne prve provere');list(v[2]);if(set('#d-code'))add('p','Evidentirani signal: '+set('#d-code')+'. Nije automatski protumačen.');add('p','Napomena: opis nije potvrda uzroka; tehničar proverava mehaniku, napajanje i sigurnosne uređaje.');linkRow(m,[['/biblioteka-uputstava.html','Biblioteka uputstava →']]);const msg=['PERIĆ SISTEMI – servisni izveštaj','Model: '+(m?.name||'Nepoznat'),'Simptom: '+v[0],'Početak: '+set('#d-when'),'Kod/LED: '+(set('#d-code')||'nije unet'),'Grad: '+(set('#d-city')||'nije unet'),'Napomena: '+(set('#d-note')||'nije uneta'),'Molim stručnu proveru i termin servisa.'].join('\n');add('div',msg,'gt-summary');actions(msg)})}
+if(root.dataset.tool==='diagnosis'){
+ const brand=$('#d-brand'),model=$('#d-model'),sym=$('#d-symptom'),risk=$('#d-risk'),media=$('#d-media');
+ modelOptions(model);
+ for(const name of [...new Set([...models.map(m=>m.brand),'FAAC','Nice','Cardin','Key','BFT','Genius','Hörmann','Videx'])].sort())brand.add(new Option(name,name));
+ brand.add(new Option('Drugi proizvođač','Drugi'));
+ brand.onchange=()=>{
+   model.value='';
+   for(const o of model.options) if(o.value)o.disabled=o.hidden=!!brand.value&&modelBy(o.value).brand!==brand.value;
+   for(const g of model.querySelectorAll('optgroup'))g.hidden=![...g.children].some(o=>!o.hidden);
+ };
+ model.onchange=()=>{if(model.value&&!brand.value){const v=model.value;brand.value=modelBy(v).brand;brand.onchange();model.value=v}};
+ const observations={
+ remote:'Pogledajte da li je kućište daljinca oštećeno. Ako već znate da li problem ima samo jedan daljinac, upišite to u napomenu.',
+ close:'Sa bezbednog mesta pogledajte da li nešto zaklanja fotoćelije ili se na njima vidi prljavština. Ne ulazite u prolaz.',
+ dead:'Da li je i u ostatku objekta nestala struja? Zabeležite šta ste već primetili, bez otvaranja ormara.',
+ stop:'Navedite gde je kapija stala i da li se to ranije ponavljalo.',
+ reverse:'Navedite na kom delu puta se smer promenio. Ne izazivajte ponovo isti kvar.',
+ lamp:'Opišite boju i ritam signalne lampe samo ako su već vidljivi spolja.',
+ err:'Prepišite oznaku samo sa spolja vidljivog ekrana. Tumačenje zavisi od modela i verzije centrale.',
+ noise:'Opišite zvuk koji se čuo pre zaustavljanja. Ne pokušavajte da pomerite krilo.',
+ irregular:'Navedite da li ste promenu primetili posle mraza, kiše ili dužeg rada.',
+ power:'Navedite približno vreme prekida i povratka napajanja. Ne resetujte uređaj.',
+ obstacle:'Samo pogledajte da li predmet zaklanja prolaz ili je spoljašnji deo fotoćelije zaprljan. Ne prilazite pokretnim delovima.'
+ };
+ const red='Obustavite korišćenje',orange='Potreban je servis',green='Samo vizuelna provera';
+ const urgent='Udaljite se i upozorite druge da ne prilaze. Ne dodirujte uređaj i ne pokušavajte da ga pokrenete. Ako postoji neposredna opasnost po ljude ili požar, odmah pozovite hitne službe.';
+ function level(){
+   const s=(set('#d-note')+' '+set('#d-code')).toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
+   if(risk.value==='yes'||['photo','danger','smoke'].includes(sym.value)||/\bdim|\bgori\b|gorevin|paljevin|varnic|iskri|pozar|udara|prignjec|povred|zgnjec|otkin|nekontrol|sam[ao] se|sam[ao] (otvara|zatvara)|ne staje|ne zaustav|ostecen|пожар|дим|паљевин|варнич|неконтрол|удара|оштећ|не стаје|сам[ао] се|искри|гори|прегор|пригњеч|zaglav|pokidan|polom|zapin|ne rad[iеe].*foto|foto.*ne rad[ie]|не рад[ие].*фото|фото.*не рад[ие]|senzor.*ne radi|bez senzora|bez foto|ne reaguje na prepreku/.test(s))return red;
+   return risk.value==='no'&&['remote','obstacle'].includes(sym.value)&&!s.trim()?green:orange;
+ }
+ function refresh(){
+   out.hidden=true;out.replaceChildren();
+   $('#d-alert').hidden=level()!==red;
+   $('#d-attach').hidden=level()===red;
+   if(level()===red)media.value='';
+ }
+ form.addEventListener('input',refresh);
+ refresh();
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const l=level(), high=l===red,m=modelBy(model.value);
+  const device=[m?.name||brand.value||'Nepoznat proizvođač',set('#d-other').trim()].filter(Boolean).join(' · ');
+  const info=['Molim za dogovor o terminu servisa.','Procena hitnosti — '+l,'Uređaj — '+device,'Simptom — '+label('#d-symptom'),'Rizik — '+label('#d-risk'),'Početak — '+label('#d-when')];
+  for(const [id,name] of [['code','Signal'],['city','Mesto'],['note','Opis'],['time','Željeni termin']])if(set('#d-'+id).trim())info.push(name+' — '+set('#d-'+id).trim());
+  const msg=info.join('\n');
+  heading('Prijava kvara',high?'bad':l===green?'good':'warn',l);
+  add('h3',device+' · '+label('#d-symptom'));
+  add('p',high?urgent:observations[sym.value]);
+  if(!high)add('p','Ne pokrećite sistem radi provere. Ne otvarajte kućište i ne menjajte podešavanja. Ako postoji sumnja u zaštitu, udaljite se i obustavite upotrebu.');
+  add('p','Ovo je procena po opisu. Ispravnost i uzrok kvara potvrđuje serviser.');
+  const call=src('tel:+381655764215','Pozovite servis · 065 576 4215');call.className='gt-primary';out.append(call);
+  add('h3','Zatražite termin servisa');
+  add('p','Pregledajte podatke pre slanja. Termin važi nakon potvrde servisera.');
+  const summary=add('p',msg);summary.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';
+  const files=Array.from(media.files);
+  if(files.length&&!high){
+    add('p','Izabrano priloga — '+files.length+'. WhatsApp i e-pošta ispod otvaraju samo tekst. Dodajte priloge u razgovoru pre slanja.');
+    if(navigator.canShare?.({files,text:msg})){
+     const share=add('button','Podelite prijavu sa prilozima','gt-secondary');share.type='button';
+     share.onclick=async()=>{try{await navigator.share({files,text:msg})}catch(err){if(err.name!=='AbortError')add('p','Dodajte snimak ručno u poruku.')}};
+    }
+  }
+  actions(msg);
+ };
+}
 const niceWifi='https://www.niceforyou.com/sites/default/files/upload/manuals/IDV0785A00EN.pdf#page=3', keyWifi='https://keyautomation.com/en/news/novita-2026-47', faacWifi='https://www.faac.biz/simply-connect', nicePhoto='https://www.niceforyou.com/sites/default/files/upload/catalogues-brochures/nice_cat_gate_door_en.pdf#page=201', faacPhoto='https://www.faac.help/en/products/xp-20-d', keyPhoto='https://www.keyautomation.com/media/area-download/pdf/000CATG000E25_REV03_Low1707603098.pdf#page=111';
 const photoTypes={epmb:['Nice EPMB / EPMOB','blue',nicePhoto],xp20bd:['FAAC XP 20B D','bus2',faacPhoto],xp20d:['FAAC XP 20 D','classic',faacPhoto],ft43pb:['Key FT43PB','powerbus',keyPhoto]};
 const systems={blue:'Nice BlueBUS',bus2:'FAAC BUS 2easy',powerbus:'Key PowerBUS',classic:'Klasično povezivanje (odvojeno napajanje / signal)',unknown:'Nije potvrđeno'};
@@ -71,5 +122,5 @@ if(root.dataset.tool==='project'){
  const names=[...candidates,...review].map(v=>v.m.name+(v.variant?' '+v.variant:'')).slice(0,10);const msg=['PERIĆ SISTEMI – zahtev za projekat i ponudu',...summary,'Kandidati za proveru: '+(names.join(', ')||'individualna procena'),'Dodatne želje: '+(extras.join(', ')||'standardna oprema'),'Fotografija: '+(photoUrl?'priložiću ručno':'nije priložena'),'Molim stručnu procenu, cenu opreme i montaže.'].join('\n');actions(msg);
  });
 }
-form.addEventListener('input',()=>{if(!out.hidden)out.hidden=true});form.addEventListener('change',()=>{if(!out.hidden)out.hidden=true});
+form.addEventListener('input',()=>{if(!out.hidden)out.hidden=true});if(root.dataset.tool!=='diagnosis')form.addEventListener('change',()=>{if(!out.hidden)out.hidden=true});
 })();
