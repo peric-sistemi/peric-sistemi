@@ -303,6 +303,118 @@
     });
   });
 
+  // Search only first-party public content. Favorites stay in this browser.
+  function psText(value) {
+    const az='абвгдђежзијклљмнњопрстћуфхцчџш',lat='a b v g d dj e z z i j k l lj m n nj o p r s t c u f h c c dz s'.split(' ');
+    return String(value).toLowerCase().replace(/[а-яђјљњћџ]/gu,c=>lat[az.indexOf(c)]||c)
+      .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'dj').replace(/[^a-z0-9]+/g,' ').trim();
+  }
+  if(header && mainNav && window.HTMLDialogElement){
+    const box=document.createElement('div');
+    box.id='ps-find';
+    box.innerHTML=`
+    <style>
+    #ps-find{background:#f6f6f5;border-bottom:1px solid #dedede;color:#202124;font:500 15px/1.4 system-ui,sans-serif}
+    #ps-find *{box-sizing:border-box;letter-spacing:normal;text-transform:none}
+    #ps-find .strip{display:flex;align-items:center;gap:18px;max-width:1200px;margin:auto;padding:7px 4%}
+    #ps-find button,#ps-find a{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;padding:6px 0;min-height:40px;color:#232426;font:600 14px/1.35 system-ui,sans-serif;border:0;cursor:pointer;text-decoration:none;box-shadow:none}
+    #ps-find button:hover,#ps-find a:hover{color:#963800;text-decoration:underline}
+    #ps-find :focus-visible{outline:3px solid #ac4800;outline-offset:1px}
+    #ps-find .strip button:first-child{justify-content:flex-start;flex:1;border-radius:8px;background:white;border:1px solid #d5d5d3;padding:6px 12px;color:#40434a;font-weight:500;max-width:540px;margin-right:auto}
+    #ps-find dialog{position:fixed;inset:0;padding:0;margin:auto;background:white;width:min(700px,96vw);max-height:90dvh;border:0;border-radius:16px;color:#1e2327;box-shadow:0 18px 68px #0004;overflow:auto}
+    #ps-find dialog::backdrop{background:#101619aa}
+    #ps-find .top{position:sticky;top:0;background:white;padding:14px 18px 10px;border-bottom:1px solid #ddd;z-index:1}
+    #ps-find .bar{display:flex;align-items:center;gap:12px}
+    #ps-find .bar strong{font-size:20px;margin-right:auto}
+    #ps-find input{font:inherit;font-size:16px;width:100%;border:1px solid #939598;background:white;color:#181818;border-radius:8px;padding:12px;margin:8px 0}
+    #ps-find .tabs{display:flex;gap:6px;flex-wrap:wrap}
+    #ps-find .tabs button{background:#f1f2f3;padding:5px 11px;border-radius:20px;min-height:36px}
+    #ps-find button[aria-pressed=true]{background:#23272a;color:white}
+    #ps-find .results{padding:0 18px 10px;min-height:140px}
+    #ps-find .hit{display:flex;align-items:center;gap:10px;border-bottom:1px solid #eee;padding:6px 0}
+    #ps-find .hit a{display:block;flex:1;font-size:16px;padding:8px 0;overflow-wrap:anywhere;text-align:left}
+    #ps-find .hit small{display:block;font-size:13px;color:#914009;margin-bottom:3px}
+    #ps-find .hit button{padding:7px;min-width:42px;font-size:24px;border-radius:9px;color:#a44100}
+    #ps-find .hit button[aria-pressed=true]{background:#fff0e3}
+    #ps-find .notice{font-size:14px;color:#52575d;padding:10px 18px 0}
+    #ps-find .short{display:none}
+    @media(max-width:660px){#ps-find .long,#ps-find .strip a:nth-of-type(1){display:none}#ps-find .short{display:inline}#ps-find .strip{gap:12px}#ps-find .top{padding:10px 12px}#ps-find .bar strong{font-size:18px}}
+    @media print{#ps-find{display:none}}
+    </style>
+    <div class="strip"><button type="button" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><span class="long">Pretražite modele, delove, vodiče i radove</span><span class="short">Pretraga</span></button><a href="/uporedi-motore-za-kapije.html">Uporedi motore</a><a href="/dijagnostika-kapije.html">Prijavi kvar</a><button type="button" aria-haspopup="dialog">☆ Sačuvano</button></div>
+    <dialog aria-labelledby="ps-f-title"><div class="top"><div class="bar"><strong id="ps-f-title">Pretraga sajta</strong><button type="button">Zatvori ×</button></div>
+    <input type="search" aria-label="Pretražite sajt" placeholder="Npr. 740, BiDi, 400 kg, šifra dela" autocomplete="off" maxlength="90"><div class="tabs"></div></div>
+    <div role="status" class="notice"></div><div class="results"></div></dialog>`;
+    header.after(box);
+    const get=s=>box.querySelector(s),dialog=get('dialog'),input=get('input'),list=get('.results'),status=get('.notice');
+    const key='ps-public-favorites-v1',favorites=new Set();
+    try{const old=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(old))old.forEach(v=>favorites.add(v))}catch{}
+    const button=(title,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=fn;return b};
+    let rows=[],tab='Sve',limit=12,loaded=false,loading=false,localOnly=false;
+    const tabs=['Sve','Oprema','Delovi','Alati','Radovi','Sačuvano'];
+    const choose=name=>{tab=name;limit=12;render()};
+    for(const name of tabs)get('.tabs').append(button(name,()=>choose(name)));
+    function render(){
+      get('.tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===tab)));
+      const q=psText(input.value),words=q.split(' '),flat=words.join('');
+      const results=rows.filter(r=>(tab==='Sve'||r.group===tab||(tab==='Sačuvano'&&favorites.has(r.url)))&&
+        (words.every(w=>r.text.includes(w))||r.compact.includes(flat)));
+      if(q){
+        const score=r=>(r.titleKey.startsWith(flat)?60:r.titleKey.includes(flat)?30:0)+(r.group==='Oprema'?10:0)+(r.url==='/ugradnja-motora-za-kapije-'+q.replaceAll(' ','-')+'.html'?100:0);
+        results.sort((a,b)=>score(b)-score(a)||a.title.length-b.title.length);
+      }
+      list.replaceChildren();
+      status.textContent=loading?'Učitavanje…':!loaded?'Pretraga trenutno nije dostupna. Otvorite katalog ili delove.':tab==='Sačuvano'?
+        (localOnly?'Pregledač ne dozvoljava trajno čuvanje. Izbor važi dok ste na stranici.':results.length?'Izbor se čuva u ovom pregledaču.':'Dodajte stranice zvezdicom u rezultatima ili promenite upit.'):
+        results.length?'Broj rezultata — '+results.length:'Nema poklapanja. Pokušajte sa oznakom modela ili proverite FAAC šifru.';
+      function link(url,title,group,save){
+        const div=document.createElement('div'),a=document.createElement('a'),small=document.createElement('small');
+        div.className='hit';a.href=url;small.textContent=group;a.append(small,title);div.append(a);
+        if(save){
+          const star=button('',()=>{
+            if(favorites.has(url))favorites.delete(url);else favorites.add(url);
+            try{localStorage.setItem(key,JSON.stringify([...favorites]))}catch{localOnly=true;status.textContent='Izbor važi samo na ovoj stranici.'}
+            if(tab==='Sačuvano')render();else paint();
+          });
+          function paint(){const on=favorites.has(url);star.textContent=on?'★':'☆';star.setAttribute('aria-pressed',String(on));star.setAttribute('aria-label',(on?'Ukloni iz izbora — ':'Sačuvaj — ')+title)}
+          paint();div.append(star);
+        }
+        list.append(div);
+      }
+      if(tab!=='Sačuvano'&&(!loaded||q&&(tab==='Delovi'||/\d{5,}/.test(flat)||!results.length)))
+        link('/faac-rezervni-delovi.html?q='+encodeURIComponent(input.value.trim()),'Pretraži FAAC delove po nazivu, šifri ili EAN oznaci','Rezervni delovi');
+      if(tab==='Sačuvano'){
+        for(const [kind,label] of Object.entries({klizne:'klizne kapije',dvokrilne:'krilne kapije',garazne:'garažna vrata',rampe:'rampe'})){
+          const chosen=results.filter(r=>r.kind===kind);
+          if(chosen.length>=2 && chosen.length<=4)link('/uporedi-motore-za-kapije.html?model='+chosen.map(r=>encodeURIComponent(r.code)).join(',')+'#cmp-panel','Uporedi izabrane modele za '+label,'Poređenje · '+chosen.length);
+          else if(chosen.length>4)link('/uporedi-motore-za-kapije.html?kat='+kind,'Izaberite do četiri modela za poređenje','Više od četiri modela · '+label);
+        }
+      }
+      for(const r of results.slice(0,limit))link(r.url,r.title,r.group,true);
+      if(results.length>limit)list.append(button('Prikaži još',()=>{limit+=20;render()}));
+      if(!loaded)link('/oprema.html','Otvori katalog','Oprema');
+    }
+    async function open(name){
+      input.value='';dialog.showModal();input.focus();choose(name);
+      if(loaded||loading)return;
+      loading=true;render();
+      try{
+        const res=await fetch('/js/pretraga-v1.json');
+        if(!res.ok)throw Error();
+        rows=(await res.json()).map(([url,title,group,tags,code,kind])=>{
+          const text=psText(title+' '+url+' '+tags);
+          return {url,title,group,code,kind,text,compact:text.replaceAll(' ',''),titleKey:psText(title).replaceAll(' ','')};
+        });loaded=true;
+      }catch{}finally{loading=false;render()}
+    }
+    get('.strip button:first-child').onclick=()=>open('Sve');
+    get('.strip button:last-child').onclick=()=>open('Sačuvano');
+    get('.bar button').onclick=()=>dialog.close();
+    input.oninput=()=>{limit=12;render()};
+    dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+    document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!document.querySelector('dialog[open]')){e.preventDefault();open('Sve')}});
+  }
+
   // Client-side product catalogue search (does not send or store query data).
   const catalogInput = document.getElementById("catalog-search-input");
   const catalogStatus = document.getElementById("catalog-search-status");
@@ -311,6 +423,8 @@
     const cards = [...document.querySelectorAll(".catalog-grid .catalog-card")];
     const categoryLinks = [...document.querySelectorAll("[data-catalog-category]")];
     const brandSelect = document.getElementById("ps-brand");
+    const massLimit={"nice-robus-rbs400-2025": 400, "nice-robus-rbs600-2025": 600, "nice-robus-rbs800-2025": 800, "faac-c721": 800, "faac-740-c-740-e": 500, "faac-741-c-741-e": 900, "faac-844-c": 1800, "faac-884-mc-3ph": 3500, "key-automation-turbo-s-tus6324": 600, "key-automation-sun-5024": 500, "cardin-slx624cb": 600, "cardin-sl524cb": 500, "faac-844-er": 1800, "nice-robus-rb400": 400, "nice-road-rd400": 400, "nice-robo-600-ro600": 600, "faac-c720": 400, "cardin-slx824-slx824cb": 800, "cardin-slx1524-slx1524cb": 1500, "cardin-sl-acefast-fast": 300};
+    const capacity=document.getElementById("ps-capacity");
     const entries = cards.map((card) => ({
       card,
       category: card.dataset.category || "",
@@ -318,7 +432,7 @@
       items: [...card.querySelectorAll(".model-list > li")]
     }));
     const valid = new Set(["overview", "all", ...entries.map(e => e.category)]);
-    const normalize = (str) => str.toLocaleLowerCase("sr-Latn").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "dj");
+    const normalize = psText;
     const categoryFromURL = () => {
       const anchor = location.hash.startsWith("#proizvod-") ? document.getElementById(location.hash.slice(1)) : null;
       const key = new URLSearchParams(location.search).get("kat") || anchor?.closest(".catalog-card")?.dataset.category || "overview";
@@ -334,7 +448,8 @@
     };
     const filterCatalog = () => {
       const query = normalize(catalogInput.value.trim());
-      const brand = normalize(brandSelect?.value || "");
+      const brand = normalize(brandSelect?.value || "").replace(/^key automation$/, "key");
+      const kg=Number(capacity?.value||0);
       let visible = 0, total = 0;
       entries.forEach(({ card, category, heading, items }) => {
         let cardVisible = 0;
@@ -342,10 +457,11 @@
           total++;
           const searchable = normalize(item.textContent || "");
           const name = normalize(item.dataset.productName || searchable);
-          const itemBrand = normalize(item.dataset.productBrand || "");
-          const matches = (selected === "all" || selected === category || (selected === "overview" && Boolean(query || brand))) &&
+          const itemBrand = normalize(item.dataset.productBrand || "").replace(/^key automation$/, "key");
+          const matches = (selected === "all" || selected === category || (selected === "overview" && Boolean(query || brand || kg))) &&
+            (!kg || (massLimit[item.id.replace(/^proizvod-/,"")]||0)>=kg) &&
             (!brand || (itemBrand ? itemBrand === brand : name.includes(brand))) &&
-            (!query || query.split(/\s+/).every(term => (normalize(heading) + " " + searchable).includes(term)));
+            (!query || searchable.replaceAll(" ","").includes(query.replaceAll(" ","")) || query.split(/\s+/).every(term => (normalize(heading) + " " + searchable).includes(term)));
           item.hidden = !matches;
           if (matches) { visible++; cardVisible++; }
         });
@@ -355,7 +471,7 @@
         if (a.dataset.catalogCategory === selected) a.setAttribute("aria-current", "true");
         else a.removeAttribute("aria-current");
       });
-      const overview = selected === "overview" && !query && !brand;
+      const overview = selected === "overview" && !query && !brand && !kg;
       if (catalogStatus) catalogStatus.textContent = overview ? "Izaberite kategoriju ili pretražite svih " + total + " stavki." : "Prikazano " + visible + " od " + total + " stavki iz kataloga.";
       if (catalogEmpty) catalogEmpty.hidden = overview || visible !== 0;
     };
@@ -363,6 +479,7 @@
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
       selected = a.dataset.catalogCategory;
+      if(capacity && !["all","klizne"].includes(selected))capacity.value="";
       const url = new URL(location.href);
       if (selected === "overview") url.searchParams.delete("kat"); else url.searchParams.set("kat", selected);
       url.hash = "catalog-products";
@@ -374,12 +491,13 @@
     window.addEventListener("popstate", () => { selected = categoryFromURL(); showSelectedDemo(); filterCatalog(); });
     document.getElementById("catalog-reset")?.addEventListener("click", () => {
       catalogInput.value = "";
-      if (brandSelect) brandSelect.value = "";
+      if (brandSelect) brandSelect.value = ""; if(capacity)capacity.value="";
       selected = "overview";
       const url = new URL(location.href); url.searchParams.delete("kat"); url.hash = "catalog-products";
       history.replaceState(null, "", url); showSelectedDemo(); filterCatalog(); catalogInput.focus();
     });
     catalogInput.addEventListener("input", filterCatalog);
+    capacity?.addEventListener("change",()=>{if(capacity.value)selected="klizne";filterCatalog()});
     brandSelect?.addEventListener("change", filterCatalog);
     filterCatalog();
     if (location.hash.startsWith("#proizvod-")) {

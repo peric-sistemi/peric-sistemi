@@ -36,7 +36,7 @@ function render(message){
   button.setAttribute('aria-pressed',String(is));button.textContent=is?'Ukloni iz poređenja':'Dodaj za poređenje';
   card.classList.toggle('is-selected',is);card.querySelector('.ps-market-jump').hidden=!is;
  });
- status.textContent=message||(models.length===0?'Izaberite 2 ili 3 modela iste kategorije.':models.length===1?'Izabran je jedan model. Dodajte još jedan radi poređenja.':'Izabrano '+models.length+' modela. Parametri su poravnati po redovima.');
+ status.textContent=message||(models.length===0?'Izaberite od 2 do 4 modela iste kategorije.':models.length===1?'Izabran je jedan model. Dodajte još jedan radi poređenja.':'Izabrano '+models.length+' modela. Parametri su poravnati po redovima.');
  result.replaceChildren();
  options.hidden=!models.length;diff.disabled=models.length<2;
  if(models.length){
@@ -84,7 +84,7 @@ cards.forEach(card=>{
  const jump=elt('a','Pogledaj poređenje ↑','ps-market-jump');jump.href='#cmp-panel';jump.hidden=true;button.after(jump);
  button.addEventListener('click',()=>{
   if(selected.has(card)) selected.delete(card);
-  else if(selected.size===3){render('Možete izabrati najviše tri modela. Uklonite jedan pre dodavanja.');status.scrollIntoView({block:'center'});return}
+  else if(selected.size===4){render('Možete izabrati najviše četiri modela. Uklonite jedan pre dodavanja.');status.scrollIntoView({block:'center'});return}
   else if(selected.size&&[...selected][0].dataset.category!==card.dataset.category){render('Uporedite modele iste kategorije ili očistite prethodni izbor.');status.scrollIntoView({block:'center'});return}
   else selected.add(card);
   render();filter();share();
@@ -97,7 +97,7 @@ const params=new URLSearchParams(location.search),category=params.get('kat');
 if([...type.options].some(o=>o.value===category)) type.value=category;
 for(const id of params.getAll('model').flatMap(v=>v.split(','))){
  const card=cards.find(c=>c.dataset.compareId===id);
- if(card&&selected.size<3&&(!selected.size||[...selected][0].dataset.category===card.dataset.category))selected.add(card);
+ if(card&&selected.size<4&&(!selected.size||[...selected][0].dataset.category===card.dataset.category))selected.add(card);
 }
 if(selected.size)type.value=[...selected][0].dataset.category;
 render();filter();
