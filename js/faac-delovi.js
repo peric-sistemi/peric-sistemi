@@ -178,4 +178,113 @@
   if (query.has('grupa')) filter.value = query.get('grupa');
   if (input.value || filter.value) lookup();
   else reveal();
+  // Use the sheet IDs and parts already present in the category page.
+  const sheets = [...root.querySelectorAll('[data-sheet] h3[id]')].filter(h=>/^d-\d+-\d+$/.test(h.id));
+  function mountDrawing() {
+    const panel = el('section',null,'rd-drawing');
+    panel.id = 'rd-drawing';
+    panel.innerHTML = `
+      <style>
+      #rd .rd-drawing{border:1px solid var(--line);border-radius:16px;padding:clamp(12px,2vw,24px);margin-bottom:20px;background:white;scroll-margin-top:110px}
+      #rd .rd-drawing select{width:100%;max-width:100%;font-size:16px}
+      #rd .rd-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+      #rd .rd-tools button{padding:6px 14px;min-height:44px;min-width:44px;font-size:18px}
+      #rd .rd-tools a{margin-left:auto;font-size:14px}
+      #rd .rd-viewport{overflow:auto;position:relative;background:white;border:1px solid var(--line);border-radius:10px;margin-bottom:14px;overscroll-behavior-x:contain}
+      #rd .rd-paper{position:relative;overflow:hidden;margin:auto}
+      #rd .rd-paper iframe{position:absolute;top:0;left:0;display:block;width:880px;max-width:none;height:1200px;border:none;pointer-events:none;transform-origin:0 0;background:white}
+      #rd .rd-drawing .rd-list{margin:10px 0 0}
+      #rd .rd-drawing .rd-help{font-size:14px;color:var(--muted);margin:8px 0}
+      </style>
+      <p class="rd-eyebrow">FAAC · Fabrička šema</p>
+      <label for="rd-sheet">1. Izaberi model i izvedbu</label>
+      <select id="rd-sheet"></select>
+      <div class="rd-tools">
+        <button type="button" aria-label="Umanji crtež">−</button>
+        <button type="button" aria-label="Prikaži ceo crtež">100%</button>
+        <button type="button" aria-label="Uvećaj crtež">+</button>
+        <a target="_blank" rel="noopener noreferrer">Otvori original ↗</a>
+      </div>
+      <p class="rd-help" role="status" id="rd-loading">Učitavam fabričku šemu…</p>
+      <div class="rd-viewport" tabindex="0" role="region" aria-label="Fabrički crtež sa brojevima pozicija"><div class="rd-paper"></div></div>
+      <label for="rd-position">2. Pronađi deo po broju sa crteža</label>
+      <select id="rd-position"></select>
+      <div aria-live="polite"><ul class="rd-list"></ul></div>
+      <p class="rd-help">Broj pozicije važi samo za izabranu šemu. Za pretragu svih modela koristi polje ispod.</p>`;
+    form.before(panel);
+    const model = $('rd-sheet'), position = $('rd-position'), list = panel.querySelector('ul');
+    const view = panel.querySelector('.rd-viewport'), paper = view.firstChild;
+    const [minus,reset,plus] = panel.querySelectorAll('button');
+    let zoom = 1, rows = [];
+    function resize(z) {
+      const w = view.clientWidth;
+      if (!w) return;
+      const x = (view.scrollLeft+w/2)/(paper.offsetWidth||w);
+      const y = (view.scrollTop+view.clientHeight/2)/(paper.offsetHeight||1);
+      zoom = Math.max(1,Math.min(5,z));
+      const scale = Math.min(1,w/880)*zoom;
+      paper.style.width = 880*scale+'px';
+      paper.style.height = 570*scale+'px';
+      view.style.height = Math.min(570*scale+2,innerHeight*.68)+'px';
+      paper.firstChild.style.transform = 'scale('+scale+')';
+      view.scrollLeft = zoom===1 ? 0 : paper.offsetWidth*x-w/2;
+      view.scrollTop = zoom===1 ? 0 : paper.offsetHeight*y-view.clientHeight/2;
+      reset.textContent = Math.round(zoom*100)+'%';
+      minus.disabled = zoom===1;
+      plus.disabled = zoom===5;
+    }
+    minus.onclick=()=>resize(zoom/1.5);
+    plus.onclick=()=>resize(zoom*1.5);
+    reset.onclick=()=>resize(1);
+    function draw(h) {
+      model.value = h.id;
+      const frame = el('iframe');
+      $('rd-loading').hidden = false;
+      frame.onload = () => {
+        if (frame === paper.firstChild) $('rd-loading').hidden = true;
+      };
+      frame.title = 'FAAC · '+h.textContent;
+      frame.tabIndex = -1;
+      frame.setAttribute('sandbox','');
+      frame.referrerPolicy = 'no-referrer';
+      frame.src = 'https://spareparts.faacgroup.com/accessautomation/spareparts/drawing/'+h.id.split('-').pop();
+      panel.querySelector('a').href = frame.src;
+      paper.replaceChildren(frame);
+      resize(1);
+      rows = [...h.parentElement.querySelectorAll('.rd-row')];
+      list.replaceChildren();
+      position.replaceChildren(new Option('Izaberi poziciju',''),new Option('Sve pozicije sa ove šeme','all'));
+      const numbers = [...new Set(rows.map(r=>r.dataset.pos))].sort((a,b)=>Number(a)-Number(b));
+      for (const n of numbers) position.add(new Option('Pozicija '+n,n));
+    }
+    position.onchange=()=>{
+      list.replaceChildren();
+      for(const r of rows) if(position.value==='all'||r.dataset.pos===position.value) list.append(r.cloneNode(true));
+    };
+    list.onclick=e=>{
+      const ask=e.target.closest('.rd-ask');
+      if(!ask) return;
+      e.preventDefault();
+      const row=ask.closest('.rd-row');
+      askFor({name:$(model.value).textContent,pos:row.dataset.pos,code:row.querySelector('b').textContent,
+        original:row.querySelector('span').textContent,sr:row.querySelector('strong').textContent,replacement:row.dataset.repl});
+    };
+    for(const h of sheets) model.add(new Option(h.textContent,h.id));
+    model.disabled = sheets.length === 1;
+    model.onchange=()=>draw($(model.value));
+    function followLink(){
+      const h=sheets.find(s=>s.id===location.hash.slice(1));
+      if(h) draw(h);
+    }
+    draw(sheets.find(s=>s.id===location.hash.slice(1))||sheets[0]);
+    window.addEventListener('hashchange',followLink);
+    window.addEventListener('resize',()=>resize(zoom));
+    for(const h of sheets){
+      const btn=el('button','Pogledaj šemu');
+      btn.type='button';
+      btn.onclick=()=>{draw(h);panel.scrollIntoView({block:'start'});};
+      h.after(btn);
+    }
+  }
+  if(sheets.length) mountDrawing();
 })();
