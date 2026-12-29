@@ -9,9 +9,10 @@ const cards=all('[data-compare-id]'), type=q('#cmp-type'), brand=q('#cmp-brand')
  panel=q('#cmp-panel'), status=q('#cmp-status'), result=q('#cmp-result'), count=q('#cmp-count'), inquiry=q('#cmp-inquiry'),
  purpose=q('#cmp-purpose'), diff=q('#cmp-diff'), options=q('#cmp-options');
 if(!cards.length || !type || !panel) return;
-const labels={mass:'Maks. masa krila',length:'Maks. dužina krila / kraka',area:'Površina vrata',speed:'Brzina / vreme otvaranja',power:'Snaga',duty:'Radni režim',voltage:'Napon motora',supply:'Mrežno napajanje',controller:'Centrala / elektronika',wifi:'Wi-Fi modul / aplikacija',protection:'IP zaštita',temperature:'Radna temperatura',dimensions:'Dimenzije / masa pogona',note:'Napomena za izbor',details:'Ostali tehnički podaci'};
+const {psQuery,psFlat,psExact,psCodes}=window.psCatalogTools;
+const labels={sku:'Oznaka / šifra',brand:'Proizvođač',frequency:'Frekvencija',channels:'Kanali / funkcije',range:'Domet',material:'Materijal',spec:'Podaci iz kataloga',mass:'Maks. masa krila',length:'Maks. dužina krila / kraka',area:'Površina vrata',speed:'Brzina / vreme otvaranja',power:'Snaga',duty:'Radni režim',voltage:'Napon motora',supply:'Mrežno napajanje',controller:'Centrala / elektronika',wifi:'Wi-Fi modul / aplikacija',protection:'IP zaštita',temperature:'Radna temperatura',dimensions:'Dimenzije / masa pogona',note:'Napomena za izbor',details:'Ostali tehnički podaci'};
 const selected=new Set();
-const val=(card,key)=>card.querySelector('[data-field="'+key+'"]')?.textContent || 'Nije potvrđeno';
+const val=(card,key)=>key==='sku'?psCodes[card.dataset.compareId].join(' / '):key==='brand'?card.dataset.brand:card.querySelector('[data-field="'+key+'"]')?.textContent || 'Nije potvrđeno';
 const name=card=>card.querySelector('h3').textContent;
 function elt(tag,text,cls){const e=document.createElement(tag); if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
 function links(){
@@ -21,14 +22,18 @@ function links(){
  q('#cmp-email').href='mailto:info@pericsistemi.rs?subject='+encodeURIComponent('Upit za izbor opreme – '+n)+'&body='+encodeURIComponent(msg);
 }
 function share(){
+ try{sessionStorage.setItem('ps-compare-v2',JSON.stringify([...selected].map(c=>c.dataset.compareId)))}catch{}
  const url=new URL(location.href);
  url.searchParams.delete('model');
  selected.forEach(card=>url.searchParams.append('model',card.dataset.compareId));
  try{history.replaceState(null,'',url)}catch(e){/* local file or sandbox */}
 }
 function rowKeys(category){
+ if(!['klizne','dvokrilne','garazne','stubici','rampe'].includes(category)){
+  return ['sku','brand','frequency','channels','range','material','protection','spec'].filter(k=>[...selected].some(c=>val(c,k)!=='Nije potvrđeno'));
+ }
  const exclude=category==='garazne'?['mass']:category==='stubici'||category==='rampe'?['mass','area']:['area'];
- return Object.keys(labels).filter(key=>!exclude.includes(key));
+ return Object.keys(labels).filter(key=>!exclude.includes(key)&&!['frequency','channels','range','material','spec'].includes(key));
 }
 function render(message){
  const models=[...selected]; cards.forEach(card=>{
@@ -67,20 +72,23 @@ function render(message){
    });tbody.append(tr);
   });
   if(!visible){const tr=elt('tr'),td=elt('td','Nema razlika u prikazanim poljima.');td.colSpan=models.length+1;tr.append(td);tbody.append(tr);}
-  const sourceRow=elt('tr'),st=elt('th','Fabrički izvori');st.scope='row';sourceRow.append(st);
+  const sourceRow=elt('tr'),st=elt('th','Dokumentacija i detalji');st.scope='row';sourceRow.append(st);
   models.forEach(card=>{const td=elt('td');card.querySelectorAll('.cmp-source-list a').forEach(a=>td.append(a.cloneNode(true)));sourceRow.append(td)});tbody.append(sourceRow);
   table.append(tbody);wrap.append(table);result.append(wrap);
  }
  inquiry.hidden=!models.length;links();
 }
 function filter(){
- const term=search.value.trim().toLocaleLowerCase('sr-Latn');let visible=0;
- cards.forEach(card=>{const show=(type.value==='all'||card.dataset.category===type.value)&&(brand.value==='all'||card.dataset.brand===brand.value)&&(!term||card.textContent.toLocaleLowerCase('sr-Latn').includes(term));card.hidden=!show;if(show)visible++});
+ const term=psQuery(search.value),exact=psExact(term);let visible=0;
+ cards.forEach(card=>{const show=(type.value==='all'||card.dataset.category===type.value)&&(brand.value==='all'||card.dataset.brand===brand.value)&&(exact.length?exact.includes(card.dataset.compareId):!term||term.split(' ').every(w=>card.dataset.terms.includes(w))||psFlat(card.dataset.terms).includes(psFlat(term)));card.hidden=!show;if(show)visible++});
  count.textContent=visible+' od '+cards.length+' modela / porodica'+(selected.size?' · Izabrano '+selected.size:'');
 }
 q('.ps-market-controls').hidden=false;panel.hidden=false;
 cards.forEach(card=>{
  const button=card.querySelector('[data-compare-button]');button.hidden=false;
+ const codes=psCodes[card.dataset.compareId].join(' / ');
+ card.dataset.terms=psQuery(card.textContent+' '+codes);
+ card.querySelector('h3').after(elt('small','Oznaka · '+codes));
  const jump=elt('a','Pogledaj poređenje ↑','ps-market-jump');jump.href='#cmp-panel';jump.hidden=true;button.after(jump);
  button.addEventListener('click',()=>{
   if(selected.has(card)) selected.delete(card);
@@ -93,12 +101,17 @@ cards.forEach(card=>{
 [type,brand,search].forEach(el=>el.addEventListener(el===search?'input':'change',filter));
 purpose.addEventListener('change',links);diff.addEventListener('change',()=>render());
 q('#cmp-clear').addEventListener('click',()=>{selected.clear();render();filter();share()});
+q('#cmp-copy').addEventListener('click',async()=>{
+ const url=new URL(location.href);url.hash='cmp-panel';
+ try{await navigator.clipboard.writeText(url.href);status.textContent='Link poređenja je kopiran.'}
+ catch{window.prompt('Kopirajte link poređenja',url.href)}
+});
 const params=new URLSearchParams(location.search),category=params.get('kat');
 if([...type.options].some(o=>o.value===category)) type.value=category;
 for(const id of params.getAll('model').flatMap(v=>v.split(','))){
  const card=cards.find(c=>c.dataset.compareId===id);
  if(card&&selected.size<4&&(!selected.size||[...selected][0].dataset.category===card.dataset.category))selected.add(card);
 }
-if(selected.size)type.value=[...selected][0].dataset.category;
+if(selected.size){type.value=[...selected][0].dataset.category;share()}
 render();filter();
 })();

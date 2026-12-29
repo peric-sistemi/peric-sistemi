@@ -143,7 +143,7 @@
       const box = document.createElement("p");
       box.className = "ps-detail-note";
       const destinations = [["/biblioteka-uputstava.html?q=" + encodeURIComponent(id), "Pronađi originalno uputstvo"]];
-      if (["sliding","swing","barrier","garage"].includes(group)) destinations.push(["/uporedi-motore-za-kapije.html?model=" + encodeURIComponent(id), "Uporedi ovaj model"]);
+      destinations.push(["/uporedi-motore-za-kapije.html?model=" + encodeURIComponent(id) + "#modeli", "Uporedi ovaj model"]);
       if (group === "swing") destinations.push(["/kalkulator-ab-kota.html", "Izračunaj A/B kote"]);
       if (["sliding","swing","barrier","garage","daljinci","prijemnici","centrale"].includes(group)) destinations.push(["/kompatibilnost-daljinaca.html?q=" + encodeURIComponent(id), "Proveri kompatibilnost"]);
       if (id.startsWith('faac-')) {
@@ -309,11 +309,62 @@
     return String(value).toLowerCase().replace(/[а-яђјљњћџ]/gu,c=>lat[az.indexOf(c)]||c)
       .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'dj').replace(/[^a-z0-9]+/g,' ').trim();
   }
+  // Catalog identifiers are model markings or article numbers from our product sheets.
+  const psCodes = {"nice-robus-rbs400-2025": ["RBS400"], "nice-robus-rbs600-2025": ["RBS600"], "nice-robus-rbs800-2025": ["RBS800"], "faac-c721": ["C721"], "faac-740-c-740-e": ["740 C", "740 E"], "faac-741-c-741-e": ["741 C", "741 E"], "faac-746-c": ["746 C"], "faac-844-c": ["844 C"], "faac-884-mc-3ph": ["884 MC 3PH"], "key-automation-turbo-s-tus6324": ["TUS6324"], "key-automation-sun-5024": ["SUN 5024"], "cardin-slx624cb": ["SLX624CB"], "cardin-sl524cb": ["SL524CB"], "faac-844-er": ["844 ER"], "nice-robus-rb400": ["RB400"], "nice-road-rd400": ["RD400", "Road 400"], "nice-robo-600-ro600": ["RO600", "Robo 600"], "faac-c720": ["C720"], "cardin-slx824-slx824cb": ["SLX824", "SLX824CB"], "cardin-slx1524-slx1524cb": ["SLX1524", "SLX1524CB"], "cardin-sl-acefast-fast": ["SL ACEFAST", "FAST"], "nice-toona-to4024": ["TO4024"], "nice-toona-to5024": ["TO5024"], "faac-400-cbac": ["400 CBAC"], "faac-392-c": ["392 C"], "faac-415-l": ["415 L", "1044171", "104417"], "key-automation-star-kstar3224es": ["KSTAR3224ES"], "nice-hyppo-hy7024": ["HY7024"], "nice-too3024": ["TOO3024"], "nice-too4500-too4524": ["TOO4500", "TOO4524"], "genius-g-bat-400-424-faac": ["G-BAT 400", "G-BAT 424"], "cardin-bl824": ["BL824"], "genius-g-bat-300-324-faac": ["G-BAT 300", "G-BAT 324"], "faac-615": ["615"], "faac-615-bpr": ["615 BPR"], "faac-b680h": ["B680H"], "cardin-barrier-68m": ["Barrier 6/8m"], "faac-j275-ha": ["J275 HA"], "faac-b614": ["B614"], "faac-620-standard-rapid": ["620 Standard", "620 Rapid"], "nice-s4bar-s-bar": ["S4BAR", "S-BAR"], "nice-m-bar-m3bar-m5bar-m7bar": ["M3BAR", "M5BAR", "M7BAR", "M-BAR"], "nice-l9bar-l-bar": ["L9BAR", "L-BAR"], "nice-spido-600": ["SPIDO 600"], "nice-spider-800-800w": ["SPIDER 800", "SPIDER 800W"], "nice-spider-1200blw": ["SPIDER 1200BLW"], "faac-d600": ["D600"], "faac-xp-20-d-xp-20b-d-lc": ["XP20D", "XP20B D LC"], "faac-xp-20w-d": ["XP20W D"], "nice-epmb": ["EPMB"], "cardin-cdr999": ["CDR999"], "faac-xp-20-b-bus-2easy": ["XP20B"], "nice-era-eps": ["EPS"], "faac-xt2-fds-xt4-fds-433868": ["XT2 FDS", "XT4 FDS", "787017", "787018"], "nice-era-one-on2e": ["ON2E"], "nice-era-one-on4e-on4efm": ["ON4E", "ON4EFM"], "cardin-s504-s508-4-kanala": ["S504", "S508", "TXQ504C4", "TXQ508C4"], "cardin-txq504c2": ["TXQ504C2"], "cardin-s449-4-kanala": ["S449", "TXQ449400"], "nice-era-inti2": ["INTI2"], "faac-xr2n-xr4n": ["XR2N", "XR4N"], "faac-xr4-868-c": ["XR4 868 C"], "nice-oxi": ["OXI"], "nice-oxibd": ["OXIBD"], "key-automation-crem-12-celicna-zupcasta-letva": ["CREM 12"], "key-automation-rn800-najlonska-zupcasta-letva": ["RN800"], "faac-e781s-lc-740d-e034-e721": ["E781S LC", "740D", "E034", "E721"], "faac-e045": ["E045"], "nice-moonclever-mc824h": ["MC824H"], "faac-xled-signalna-lampa": ["XLED"], "faac-elektricna-brava-12-v-ac": ["712650"], "gsm-modul-xmbx4-wifi-i-lan-modul-xwbl": ["XMBX4", "XWBL"], "nice-era-eldc": ["ELDC"], "cardin-dks-1000": ["DKS 1000"], "nice-era-etp": ["ETP"], "nice-bidi-wifi": ["BiDi-WiFi"]};
+  const psGroups = {"nice-robus-rbs400-2025": "klizne", "nice-robus-rbs600-2025": "klizne", "nice-robus-rbs800-2025": "klizne", "faac-c721": "klizne", "faac-740-c-740-e": "klizne", "faac-741-c-741-e": "klizne", "faac-746-c": "klizne", "faac-844-c": "klizne", "faac-884-mc-3ph": "klizne", "key-automation-turbo-s-tus6324": "klizne", "key-automation-sun-5024": "klizne", "cardin-slx624cb": "klizne", "cardin-sl524cb": "klizne", "faac-844-er": "klizne", "nice-robus-rb400": "klizne", "nice-road-rd400": "klizne", "nice-robo-600-ro600": "klizne", "faac-c720": "klizne", "cardin-slx824-slx824cb": "klizne", "cardin-slx1524-slx1524cb": "klizne", "cardin-sl-acefast-fast": "klizne", "nice-toona-to4024": "dvokrilne", "nice-toona-to5024": "dvokrilne", "faac-400-cbac": "dvokrilne", "faac-392-c": "dvokrilne", "faac-415-l": "dvokrilne", "key-automation-star-kstar3224es": "dvokrilne", "nice-hyppo-hy7024": "dvokrilne", "nice-too3024": "dvokrilne", "nice-too4500-too4524": "dvokrilne", "genius-g-bat-400-424-faac": "dvokrilne", "cardin-bl824": "dvokrilne", "genius-g-bat-300-324-faac": "dvokrilne", "faac-615": "rampe", "faac-615-bpr": "rampe", "faac-b680h": "rampe", "cardin-barrier-68m": "rampe", "faac-j275-ha": "stubici", "faac-b614": "rampe", "faac-620-standard-rapid": "rampe", "nice-s4bar-s-bar": "rampe", "nice-m-bar-m3bar-m5bar-m7bar": "rampe", "nice-l9bar-l-bar": "rampe", "nice-spido-600": "garazne", "nice-spider-800-800w": "garazne", "nice-spider-1200blw": "garazne", "faac-d600": "garazne", "faac-xp-20-d-xp-20b-d-lc": "senzori", "faac-xp-20w-d": "senzori", "nice-epmb": "senzori", "cardin-cdr999": "senzori", "faac-xp-20-b-bus-2easy": "senzori", "nice-era-eps": "senzori", "faac-xt2-fds-xt4-fds-433868": "daljinci", "nice-era-one-on2e": "daljinci", "nice-era-one-on4e-on4efm": "daljinci", "cardin-s504-s508-4-kanala": "daljinci", "cardin-txq504c2": "daljinci", "cardin-s449-4-kanala": "daljinci", "nice-era-inti2": "daljinci", "faac-xr2n-xr4n": "prijemnici", "faac-xr4-868-c": "prijemnici", "nice-oxi": "prijemnici", "nice-oxibd": "prijemnici", "key-automation-crem-12-celicna-zupcasta-letva": "letve", "key-automation-rn800-najlonska-zupcasta-letva": "letve", "faac-e781s-lc-740d-e034-e721": "centrale", "faac-e045": "centrale", "nice-moonclever-mc824h": "centrale", "faac-xled-signalna-lampa": "ostalo", "faac-elektricna-brava-12-v-ac": "ostalo", "gsm-modul-xmbx4-wifi-i-lan-modul-xwbl": "ostalo", "nice-era-eldc": "ostalo", "cardin-dks-1000": "ostalo", "nice-era-etp": "ostalo", "nice-bidi-wifi": "ostalo"};
+  const psQuery = value => psText(value).replace(/\b(?:sifra|sifri|sifru|kataloski broj|ean|sku|artikal|oznaka|kod proizvoda)\b/g,' ').replace(/\s+/g,' ').trim();
+  const psFlat = value => psText(value).replaceAll(' ','');
+  const psCodeKey = query => psFlat(query.replace(/^(nice|faac|cardin|genius|key automation|key) /,''));
+  function psExact(query){
+    const k=psCodeKey(query);
+    const brand=query.match(/^(nice|faac|cardin|genius|key) /)?.[1];
+    return k ? Object.keys(psCodes).filter(id=>(!brand||id.startsWith(brand+'-')||(brand==='faac'&&id.startsWith('gsm-')))&&psCodes[id].some(x=>psFlat(x)===k)) : [];
+  }
+  // Build the spare-part index only when a visitor enters a potential part number.
+  let partsIndex;
+  function bindParts(input,target,repaint){
+    let timer,revision=0;
+    function update(){
+      clearTimeout(timer);
+      const id=++revision,code=psCodeKey(psQuery(input.value));
+      target.replaceChildren();target.hidden=true;
+      if(code.length<5||!/[0-9]/.test(code)||psExact(psQuery(input.value)).length)return;
+      timer=setTimeout(async()=>{
+        let found;
+        try{
+          if(!partsIndex)partsIndex=fetch('/faac-delovi-20261226.json').then(r=>{
+            if(!r.ok)throw Error();return r.json()
+          }).then(sheets=>{
+            const out=new Map();
+            for(const [,model,,,rows] of sheets)for(const [,sku,ean,alt,,,title] of rows){
+              for(const [num,label] of [[sku,'Šifra'],[ean,'EAN'],[alt,'Zamenska šifra']]){
+                if(!num)continue;
+                const k=psFlat(num);
+                if(!out.has(k))out.set(k,{num,label,model,title});
+              }
+            }
+            return out;
+          }).catch(e=>{partsIndex=null;throw e});
+          found=(await partsIndex).get(code);
+        }catch{}
+        if(id!==revision||repaint&&!repaint())return;
+        if(!found&&!/^\d{5,}$/.test(code))return;
+        const a=document.createElement('a');
+        a.href='/faac-rezervni-delovi.html?q='+encodeURIComponent(found?found.num:code);
+        a.textContent=found?found.label+' '+found.num+' · '+found.title+' · '+found.model+' — vidi primenu i šemu →':'Proveri '+code+' u FAAC rezervnim delovima →';
+        target.append(a);target.hidden=false;
+      },230);
+    }
+    input.addEventListener('input',update);
+    return update;
+  }
+  window.psCatalogTools={psQuery,psFlat,psExact,psCodes,psGroups};
   if(header && mainNav && window.HTMLDialogElement){
     const box=document.createElement('div');
     box.id='ps-find';
     box.innerHTML=`
     <style>
+    #ps-find .ps-code-result:not([hidden]){background:#fff3e8;padding:8px 18px}#ps-find .ps-code-result a{color:#813500;overflow-wrap:anywhere}
     #ps-find{background:#f6f6f5;border-bottom:1px solid #dedede;color:#202124;font:500 15px/1.4 system-ui,sans-serif}
     #ps-find *{box-sizing:border-box;letter-spacing:normal;text-transform:none}
     #ps-find .strip{display:flex;align-items:center;gap:18px;max-width:1200px;margin:auto;padding:7px 4%}
@@ -341,9 +392,9 @@
     @media(max-width:660px){#ps-find .long,#ps-find .strip a:nth-of-type(1){display:none}#ps-find .short{display:inline}#ps-find .strip{gap:12px}#ps-find .top{padding:10px 12px}#ps-find .bar strong{font-size:18px}}
     @media print{#ps-find{display:none}}
     </style>
-    <div class="strip"><button type="button" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><span class="long">Pretražite modele, delove, vodiče i radove</span><span class="short">Pretraga</span></button><a href="/uporedi-motore-za-kapije.html">Uporedi motore</a><a href="/dijagnostika-kapije.html">Prijavi kvar</a><button type="button" aria-haspopup="dialog">☆ Sačuvano</button></div>
+    <div class="strip"><button type="button" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><span class="long">Pretraga po šifri, modelu, EAN-u ili nazivu</span><span class="short">Pretraga</span></button><a href="/uporedi-motore-za-kapije.html">Uporedi do 4</a><a href="/dijagnostika-kapije.html">Prijavi kvar</a><button type="button" aria-haspopup="dialog">☆ Sačuvano</button></div>
     <dialog aria-labelledby="ps-f-title"><div class="top"><div class="bar"><strong id="ps-f-title">Pretraga sajta</strong><button type="button">Zatvori ×</button></div>
-    <input type="search" aria-label="Pretražite sajt" placeholder="Npr. 740, BiDi, 400 kg, šifra dela" autocomplete="off" maxlength="90"><div class="tabs"></div></div>
+    <input type="search" aria-label="Pretražite sajt" placeholder="Npr. RD400, 63003319, EAN ili naziv" autocomplete="off" maxlength="90"><div class="tabs"></div></div>
     <div role="status" class="notice"></div><div class="results"></div></dialog>`;
     header.after(box);
     const get=s=>box.querySelector(s),dialog=get('dialog'),input=get('input'),list=get('.results'),status=get('.notice');
@@ -352,21 +403,23 @@
     const button=(title,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=fn;return b};
     let rows=[],tab='Sve',limit=12,loaded=false,loading=false,localOnly=false;
     const tabs=['Sve','Oprema','Delovi','Alati','Radovi','Sačuvano'];
-    const choose=name=>{tab=name;limit=12;render()};
+    const partBox=document.createElement('div');partBox.className='ps-code-result';partBox.setAttribute('aria-live','polite');get('.top').after(partBox);
+    const updateParts=bindParts(input,partBox,()=>['Sve','Delovi'].includes(tab));
+    const choose=name=>{tab=name;updateParts();limit=12;render()};
     for(const name of tabs)get('.tabs').append(button(name,()=>choose(name)));
     function render(){
       get('.tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===tab)));
-      const q=psText(input.value),words=q.split(' '),flat=words.join('');
+      const q=psQuery(input.value),exact=psExact(q),words=q.split(' '),flat=words.join('');
       const results=rows.filter(r=>(tab==='Sve'||r.group===tab||(tab==='Sačuvano'&&favorites.has(r.url)))&&
         (words.every(w=>r.text.includes(w))||r.compact.includes(flat)));
       if(q){
-        const score=r=>(/^(?:b614|740|741|b680h|615|620)$/.test(flat)&&r.url==='/faac-'+flat+'.html'?120:0)+(r.titleKey.startsWith(flat)?60:r.titleKey.includes(flat)?30:0)+(r.group==='Oprema'?10:0)+(r.url==='/ugradnja-motora-za-kapije-'+q.replaceAll(' ','-')+'.html'?100:0);
+        const score=r=>(exact.includes(r.code)?500:0)+(/^(?:b614|740|741|b680h|615|620)$/.test(flat)&&r.url==='/faac-'+flat+'.html'?120:0)+(r.titleKey.startsWith(flat)?60:r.titleKey.includes(flat)?30:0)+(r.group==='Oprema'?10:0)+(r.url==='/ugradnja-motora-za-kapije-'+q.replaceAll(' ','-')+'.html'?100:0);
         results.sort((a,b)=>score(b)-score(a)||a.title.length-b.title.length);
       }
       list.replaceChildren();
       status.textContent=loading?'Učitavanje…':!loaded?'Pretraga trenutno nije dostupna. Otvorite katalog ili delove.':tab==='Sačuvano'?
         (localOnly?'Pregledač ne dozvoljava trajno čuvanje. Izbor važi dok ste na stranici.':results.length?'Izbor se čuva u ovom pregledaču.':'Dodajte stranice zvezdicom u rezultatima ili promenite upit.'):
-        results.length?'Broj rezultata — '+results.length:'Nema poklapanja. Pokušajte sa oznakom modela ili proverite FAAC šifru.';
+        results.length?'Broj rezultata — '+results.length:'Nema rezultata među stranicama sajta.';
       function link(url,title,group,save){
         const div=document.createElement('div'),a=document.createElement('a'),small=document.createElement('small');
         div.className='hit';a.href=url;small.textContent=group;a.append(small,title);div.append(a);
@@ -381,17 +434,18 @@
         }
         list.append(div);
       }
-      if(tab!=='Sačuvano'&&(!loaded||q&&(tab==='Delovi'||/\d{5,}/.test(flat)||!results.length)))
-        link('/faac-rezervni-delovi.html?q='+encodeURIComponent(input.value.trim()),'Pretraži FAAC delove po nazivu, šifri ili EAN oznaci','Rezervni delovi');
+      if(!exact.length&&tab!=='Sačuvano'&&(!loaded||q&&(tab==='Delovi'||/\d{5,}/.test(flat)||!results.length)))
+        link('/faac-rezervni-delovi.html?q='+encodeURIComponent(/^\d{5,}$/.test(psCodeKey(q))?psCodeKey(q):input.value.trim()),'Pretraži FAAC delove po nazivu, šifri ili EAN oznaci','Rezervni delovi');
       if(tab==='Sačuvano'){
-        for(const [kind,label] of Object.entries({klizne:'klizne kapije',dvokrilne:'krilne kapije',garazne:'garažna vrata',rampe:'rampe'})){
+        for(const [kind,label] of Object.entries({klizne:'klizne kapije',dvokrilne:'krilne kapije',garazne:'garažna vrata',rampe:'rampe',stubici:'stubiće',...{"senzori": "Fotoćelije", "daljinci": "Daljinski upravljači", "prijemnici": "Prijemnici", "letve": "Zupčaste letve", "centrale": "Centrale", "ostalo": "Ostala oprema"}})){
           const chosen=results.filter(r=>r.kind===kind);
           if(chosen.length>=2 && chosen.length<=4)link('/uporedi-motore-za-kapije.html?model='+chosen.map(r=>encodeURIComponent(r.code)).join(',')+'#cmp-panel','Uporedi izabrane modele za '+label,'Poređenje · '+chosen.length);
           else if(chosen.length>4)link('/uporedi-motore-za-kapije.html?kat='+kind,'Izaberite do četiri modela za poređenje','Više od četiri modela · '+label);
         }
       }
-      for(const r of results.slice(0,limit))link(r.url,r.title,r.group,true);
+      for(const r of results.slice(0,limit))link(r.url,r.title,psCodes[r.code]?r.group+' · '+psCodes[r.code].join(' / '):r.group,true);
       if(results.length>limit)list.append(button('Prikaži još',()=>{limit+=20;render()}));
+      if(exact.length&&['Sve','Oprema'].includes(tab))link('/oprema.html?q='+encodeURIComponent(q)+'#catalog-products','Prikaži u katalogu i dodaj za poređenje','Izbor do četiri modela');
       if(!loaded)link('/oprema.html','Otvori katalog','Oprema');
     }
     async function open(name){
@@ -402,8 +456,8 @@
         const res=await fetch('/js/pretraga-v1.json');
         if(!res.ok)throw Error();
         rows=(await res.json()).map(([url,title,group,tags,code,kind])=>{
-          const text=psText(title+' '+url+' '+tags);
-          return {url,title,group,code,kind,text,compact:text.replaceAll(' ',''),titleKey:psText(title).replaceAll(' ','')};
+          const text=psText(title+' '+url+' '+tags+' '+(psCodes[code]||[]).join(' '));
+          return {url,title,group,code,kind:psGroups[code]||kind,text,compact:text.replaceAll(' ',''),titleKey:psText(title).replaceAll(' ','')};
         });loaded=true;
       }catch{}finally{loading=false;render()}
     }
@@ -451,6 +505,62 @@
       heading: (card.querySelector("h2")?.textContent || "").toLocaleLowerCase("sr-Latn"),
       items: [...card.querySelectorAll(".model-list > li")]
     }));
+    const selection=new Map(), buttons=new Map();
+    const tray=document.createElement('aside');
+    tray.id='ps-selection';tray.setAttribute('aria-label','Izbor za poređenje');
+    tray.innerHTML='<div><strong aria-live="polite"></strong><div class="ps-picks"></div></div><a href="/uporedi-motore-za-kapije.html">Uporedi</a><button type="button" aria-label="Očisti izbor za poređenje">Obriši</button>';
+    tray.hidden=true;document.body.append(tray);
+    const go=tray.querySelector('a'), note=tray.querySelector('strong'), picks=tray.querySelector('.ps-picks');
+    const key='ps-compare-v2';
+    function refresh(message){
+      tray.hidden=!selection.size;
+      note.textContent=message||('Izabrano '+selection.size+' / 4'+(selection.size===1?' · Dodajte još jedan model':''));
+      go.textContent=selection.size===1?'Dodaj model →':'Uporedi ('+selection.size+') →';
+      go.href='/uporedi-motore-za-kapije.html?'+[...selection.keys()].map(id=>'model='+encodeURIComponent(id)).join('&')+(selection.size===1?'#modeli':'#cmp-panel');
+      picks.replaceChildren();
+      for(const [id,button] of buttons){
+        const yes=selection.has(id);
+        button.setAttribute('aria-pressed',String(yes));
+        button.textContent=yes?'✓ Izabrano · Ukloni':'+ Dodaj za poređenje';
+        if(yes){
+          const chip=document.createElement('button');chip.type='button';
+          chip.textContent=selection.get(id)+' ×';chip.setAttribute('aria-label','Ukloni '+selection.get(id));
+          chip.onclick=()=>{selection.delete(id);refresh()};picks.append(chip);
+        }
+      }
+      try{sessionStorage.setItem(key,JSON.stringify([...selection.keys()]))}catch{}
+    }
+    tray.querySelector('button').onclick=()=>{selection.clear();refresh()};
+    for(const {items} of entries)for(const li of items){
+      const id=li.id.slice(9),label=li.dataset.productName;
+      if(!psCodes[id]){li.dataset.terms=psText(li.textContent);continue}
+      li.dataset.terms=psText(li.textContent+' '+psCodes[id].join(' '));
+      const code=document.createElement('span');code.className='ps-model-code';code.textContent='Oznaka · '+psCodes[id].join(' / ');
+      const btn=document.createElement('button');btn.className='ps-select-model';btn.type='button';
+      btn.setAttribute('aria-label','Uporedi '+label);
+      li.querySelector('.ps-product-title').after(code,btn);
+      buttons.set(id,btn);
+      btn.onclick=()=>{
+        if(selection.has(id))selection.delete(id);
+        else if(selection.size>=4)return refresh('Najviše četiri modela. Uklonite jedan iz izbora.');
+        else if(selection.size&&psGroups[selection.keys().next().value]!==psGroups[id])return refresh('Izaberite istu kategoriju ili obrišite izbor.');
+        else selection.set(id,label);
+        refresh();
+      };
+    }
+    function restore(){
+      selection.clear();
+      try{for(const id of JSON.parse(sessionStorage.getItem(key)||'[]')){
+        if(buttons.has(id)&&selection.size<4&&(!selection.size||psGroups[id]===psGroups[selection.keys().next().value]))selection.set(id,buttons.get(id).closest('li').dataset.productName);
+      }}catch{}
+      refresh();
+    }
+    restore();window.addEventListener('pageshow',restore);
+    const partBox=document.createElement('div');partBox.className='ps-code-result';partBox.setAttribute('aria-live','polite');catalogStatus.before(partBox);
+    const updateParts=bindParts(catalogInput,partBox);
+    const initialQuery=new URLSearchParams(location.search).get('q');
+    if(initialQuery)catalogInput.value=initialQuery.slice(0,90);
+    updateParts();
     const valid = new Set(["overview", "all", ...entries.map(e => e.category)]);
     const normalize = psText;
     const categoryFromURL = () => {
@@ -467,7 +577,7 @@
       // The visible video preview stays available without forced third-party loading.
     };
     const filterCatalog = () => {
-      const query = normalize(catalogInput.value.trim());
+      const query=psQuery(catalogInput.value),exact=psExact(query);
       const brand = normalize(brandSelect?.value || "").replace(/^key automation$/, "key");
       const kg=Number(capacity?.value||0);
       let visible = 0, total = 0;
@@ -475,13 +585,13 @@
         let cardVisible = 0;
         items.forEach((item) => {
           total++;
-          const searchable = normalize(item.textContent || "");
+          const searchable = item.dataset.terms;
           const name = normalize(item.dataset.productName || searchable);
           const itemBrand = normalize(item.dataset.productBrand || "").replace(/^key automation$/, "key");
           const matches = (selected === "all" || selected === category || (selected === "overview" && Boolean(query || brand || kg))) &&
             (!kg || (massLimit[item.id.replace(/^proizvod-/,"")]||0)>=kg) &&
             (!brand || (itemBrand ? itemBrand === brand : name.includes(brand))) &&
-            (!query || searchable.replaceAll(" ","").includes(query.replaceAll(" ","")) || query.split(/\s+/).every(term => (normalize(heading) + " " + searchable).includes(term)));
+            (exact.length ? exact.includes(item.id.slice(9)) : !query || searchable.replaceAll(" ","").includes(query.replaceAll(" ","")) || query.split(/\s+/).every(term => (normalize(heading) + " " + searchable).includes(term)));
           item.hidden = !matches;
           if (matches) { visible++; cardVisible++; }
         });
@@ -510,10 +620,10 @@
     }));
     window.addEventListener("popstate", () => { selected = categoryFromURL(); showSelectedDemo(); filterCatalog(); });
     document.getElementById("catalog-reset")?.addEventListener("click", () => {
-      catalogInput.value = "";
+      catalogInput.value = ""; updateParts();
       if (brandSelect) brandSelect.value = ""; if(capacity)capacity.value="";
       selected = "overview";
-      const url = new URL(location.href); url.searchParams.delete("kat"); url.hash = "catalog-products";
+      const url = new URL(location.href); url.searchParams.delete("kat"); url.searchParams.delete("q"); url.hash = "catalog-products";
       history.replaceState(null, "", url); showSelectedDemo(); filterCatalog(); catalogInput.focus();
     });
     catalogInput.addEventListener("input", filterCatalog);
