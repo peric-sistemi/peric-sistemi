@@ -20,9 +20,56 @@ if(root){
 const ramp=document.querySelector("#rampa-upit");
 if(ramp){
  const form=ramp.querySelector("form"),out=ramp.querySelector("#ramp-status"),email=ramp.querySelector("#ramp-email"),wa=ramp.querySelector("#ramp-wa");if(form&&out&&email&&wa){
- form.hidden=false;
- const format=()=>{const data=new FormData(form),get=k=>String(data.get(k)||"nije navedeno").trim()||"nije navedeno";return "Poštovanje, želim ponudu za parking rampu.\nLokacija: "+get("city")+"\nObjekat: "+get("object")+"\nSvetla širina prolaza: "+get("width")+" m\nProlasci dnevno: "+get("daily")+"\nProlasci u najprometnijem satu: "+get("peak")+"\nKontrola pristupa: "+get("control")+"\nObim: "+get("scope")+"\nNapajanje/priprema: "+get("power")+"\nFotografije ulaza šaljem naknadno."};
- function update(){if(!form.checkValidity()){wa.hidden=true;email.hidden=true;out.textContent="Unesite obavezne podatke kako biste pripremili upit.";return}const msg=format();wa.href="https://wa.me/381655764215?text="+encodeURIComponent(msg);email.href="mailto:info@pericsistemi.rs?subject="+encodeURIComponent("Ponuda za parking rampu")+"&body="+encodeURIComponent(msg);wa.hidden=false;email.hidden=false;out.textContent="Upit je spreman. Izaberite kanal i dodajte fotografije ulaza. Poruka još nije poslata."}
- form.addEventListener("submit",event=>{event.preventDefault();update();if(form.checkValidity()&&typeof CustomEvent==="function")window.dispatchEvent(new CustomEvent("ps-tool-result",{detail:"ramp_quote_prepared"}))});form.addEventListener("input",event=>{if(!wa.hidden)update()});form.addEventListener("change",event=>{if(!wa.hidden)update()});
+ const fields=form.elements, city=fields.namedItem("city"), width=fields.namedItem("width");
+ const {daily,peak,scope}=fields, preview=form.querySelector("#ramp-preview");
+ const draft=preview?.querySelector("textarea");
+ const service=()=>scope.value==="Servis i dijagnostika";
+ const meters=()=>width.value.trim().replace(",",".");
+ function validate(){
+  city.setCustomValidity(city.value.trim() ? "" : "Unesite grad ili naselje.");
+  width.required=!service();
+  width.parentElement.firstChild.textContent="Svetla širina prolaza (m) "+(width.required?"*":"(opciono)");
+  const w=meters();
+  width.setCustomValidity((!w && !width.required) || (/^\d+(?:\.\d{1,2})?$/.test(w) && +w>=0.5 && +w<=40) ? "" : "Unesite širinu od 0,5 do 40 m, na primer 4,25.");
+  peak.setCustomValidity(daily.value && peak.value && +peak.value>+daily.value ? "Broj prolazaka u jednom satu ne može biti veći od dnevnog broja." : "");
+ }
+ function update(){
+  validate();
+  const valid=form.checkValidity();
+  wa.hidden=email.hidden=!valid;
+  if(preview)preview.hidden=!valid;
+  if(!valid){
+   if(draft)draft.value="";
+   wa.removeAttribute("href");email.removeAttribute("href");
+   out.textContent="Proverite unete podatke i ponovo pripremite upit.";
+   return;
+  }
+  const data=new FormData(form),get=k=>String(data.get(k)||"").trim();
+  const topic=service()?"Servis parking rampe":"Ponuda za parking rampu";
+  const msg=[service()?"Poštovanje, potreban mi je servis parking rampe.":"Poštovanje, želim ponudu za parking rampu.",
+   "Lokacija: "+get("city"),"Objekat: "+get("object"),
+   meters() && "Svetla širina prolaza: "+meters().replace(".",",")+" m",
+   get("daily") && "Prolasci dnevno: "+get("daily"),
+   get("peak") && "Prolasci u najprometnijem satu: "+get("peak"),
+   (!service() || fields.control.selectedIndex>0) && "Kontrola pristupa: "+get("control"),
+   "Obim: "+get("scope"),"Napajanje/priprema: "+get("power"),
+   get("notes") && "Napomena: "+get("notes")].filter(Boolean).join("\n");
+  if(draft)draft.value=msg;
+  wa.href="https://wa.me/381655764215?text="+encodeURIComponent(msg);
+  email.href="mailto:info@pericsistemi.rs?subject="+encodeURIComponent(topic)+"&body="+encodeURIComponent(msg);
+  out.textContent="Poruka je spremna. Još nije poslata.";
+ }
+ preview?.querySelector("button").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(draft.value);out.textContent="Poruka je kopirana."}
+  catch{draft.focus();draft.select();out.textContent="Tekst je označen. Izaberite Kopiraj na svom uređaju."}
+ });
+ function edit(){if(!wa.hidden)update();else validate()}
+ form.addEventListener("input",edit);
+ form.addEventListener("change",edit);
+ form.addEventListener("submit",event=>{
+  event.preventDefault();update();
+  if(!wa.hidden)window.dispatchEvent(new CustomEvent("ps-tool-result",{detail:"ramp_quote_prepared"}));
+ });
+ validate();form.hidden=false;
  }}
 })();
