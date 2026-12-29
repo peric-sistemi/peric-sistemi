@@ -51,7 +51,7 @@ class Page(HTMLParser):
 def local(u):
     assert u.startswith(SITE), u
     return ROOT / (urlparse(u).path.lstrip('/') or 'index.html')
-urls = [e.text for e in ET.parse(ROOT / 'sitemap.xml').findall('.//{*}loc')]
+urls = [e.text for e in ET.parse(ROOT / 'sitemap.xml').findall('./{*}url/{*}loc')]
 assert len(urls) == len(set(urls)) and urls
 meta_keys = ['description','robots','og:type','og:title','og:description','og:url','og:image','og:image:alt','og:locale','og:site_name','twitter:card','twitter:title','twitter:description','twitter:image','twitter:image:alt']
 titles, descriptions, count = [], [], Counter()
@@ -89,6 +89,7 @@ for u in urls:
                     assert normal(q['acceptedAnswer']['text']) in visible
                     count['FAQ questions'] += 1
             # Google eligibility: never introduce incomplete rich result-markup.
+            if n.get('@type') == 'Article': assert 'breadcrumb' not in n
             if n.get('@type') == 'Product':
                 assert n.get('name') and any(n.get(k) for k in ('offers','review','aggregateRating'))
             if n.get('@type') == 'VideoObject':
@@ -98,13 +99,21 @@ for u in urls:
         raise AssertionError(f'{p.name}: {exc}') from exc
 assert len(set(titles)) == len(urls)
 assert len(set(descriptions)) == len(urls)
+assert min(map(len, descriptions)) >= 100
 for fn in ('llms.txt','llms-full.txt'):
     s = (ROOT/fn).read_text(encoding='utf-8')
     assert all(u in s for u in urls), f'{fn} missing canonical URLs'
 robots = (ROOT/'robots.txt').read_text()
 assert not re.search(r'^\s*Disallow:\s*/\s*$', robots, re.M|re.I)
 assert f'Sitemap: {SITE}sitemap.xml' in robots
-assert f'Sitemap: {SITE}images-sitemap.xml' in robots
+assert robots.count('Sitemap:') == 1
+def image_pairs(filename):
+    return {(url.findtext('{*}loc'), image.text)
+            for url in ET.parse(ROOT / filename).getroot()
+            for image in url.findall('./{*}image/{*}loc')}
+# Keep the original image feed reachable for previously submitted URLs.
+assert image_pairs('images-sitemap.xml') <= image_pairs('sitemap.xml')
+assert all(local(img).is_file() for _,img in image_pairs('sitemap.xml') if img.startswith(SITE))
 for loc in ET.parse(ROOT/'images-sitemap.xml').findall('.//{*}loc'):
     if loc.text.startswith(SITE): assert local(loc.text).is_file(),loc.text
 print(f'PASS: {len(urls)} canonical URLs; {count["BreadcrumbList"]} breadcrumb pages; {count["FAQ questions"]} visible FAQ entries; unique meta; JSON-LD; image sitemap; AI indexes')

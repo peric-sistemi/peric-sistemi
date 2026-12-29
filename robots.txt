@@ -52,4 +52,3 @@ User-agent: WhatsApp
 Allow: /
 
 Sitemap: https://pericsistemi.rs/sitemap.xml
-Sitemap: https://pericsistemi.rs/images-sitemap.xml
