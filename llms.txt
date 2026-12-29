@@ -279,5 +279,12 @@
 - [FAAC rezervni delovi za prozorske kapke](https://pericsistemi.rs/faac-rezervni-delovi-kapci.html): FAAC N1D i ND2. Potražite deo po šifri ili modelu i proverite poziciju na šemi. Pošaljite upit za cenu i dostupnost u Srbiji.
 - [FAAC rezervni delovi za kontrolu pristupa](https://pericsistemi.rs/faac-rezervni-delovi-kontrola-pristupa.html): FAAC KEYDOM VT, VTDT i VTRT. Potražite deo po šifri ili modelu i proverite poziciju na šemi. Pošaljite upit za cenu i dostupnost u Srbiji.
 
+## Praktični vodiči za izbor i servis
+- [Otvaranje kapije telefonom – Wi-Fi ili GSM modul](https://pericsistemi.rs/otvaranje-kapije-telefonom.html): Uporedite otvaranje kapije pozivom i aplikacijom. Proverite koji modul odgovara postojećem motoru i koliko košta Nice BiDi-WiFi.
+- [Motor za kliznu kapiju od 4 m – komplet i cena](https://pericsistemi.rs/motor-za-kliznu-kapiju-4m.html): Šta izmeriti za kliznu kapiju od 4 m, kako uporediti komplete i kada u ponudu treba dodati zupčastu letvu, napajanje ili Wi-Fi modul.
+- [Motor za jednokrilnu kapiju – izbor i montaža](https://pericsistemi.rs/motor-za-jednokrilnu-kapiju.html): Kako se bira pogon za jedno krilo, šta izmeriti na stubu i zašto cena jednokrilne automatike zavisi od geometrije i dodatne opreme.
+- [Izgubljen daljinski za kapiju – zamena i uparivanje](https://pericsistemi.rs/izgubljen-daljinski-za-kapiju.html): Kako naručiti zamenski daljinac, proveriti prijemnik i dogovoriti ukidanje pristupa izgubljenom upravljaču kod kuće ili u zgradi.
+- [Parking rampa za firme i magacine – izbor i cena](https://pericsistemi.rs/parking-rampa-za-firme.html): Pripremite ponudu za poslovni parking prema broju vozila u smeni, širini ulaza, dostavi i načinu evidencije pristupa zaposlenih.
+
 ## Optional
 - [Prošireni tekstualni indeks sadržaja](https://pericsistemi.rs/llms-full.txt): pregled svih kanonskih stranica, uz izabrane tehničke podatke i odgovore iz javnog sadržaja.
