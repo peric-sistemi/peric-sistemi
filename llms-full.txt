@@ -2842,7 +2842,7 @@ Dokumentacija i izvori:
 
 Izvor: https://pericsistemi.rs/daljinski-upravljaci-za-kapije.html
 
-FAAC XT2 i XT4 FDS daljinski upravljači, 2-kanalni i 4-kanalni, dvosmerne BD verzije i radio-prijemnici RP, RP2, XR2N i XR4N. Provera kompatibilnosti pre kupovine.
+Kako izabrati daljinski za kapiju ili garažu, proveriti prijemnik i zatražiti zamenu izgubljenog daljinca. Nice, FAAC, Cardin i Key Automation.
 
 DODATNA OPREMA • RADIO UPRAVLJANJE
 
@@ -4832,7 +4832,7 @@ Da. Fotografije kapije, mehanike i oznake postojećeg motora ili centrale pomaž
 
 Izvor: https://pericsistemi.rs/branicevo-podunavlje.html
 
-Ugradnja i servis motora za klizne i krilne kapije u Požarevcu, Kostolcu, Smederevu i okolnim mestima. Terenski rad po dogovoru.
+Montaža i servis motora za klizne i krilne kapije u Kostolcu, Požarevcu, Smederevu i okolini. Pogledajte šta je potrebno za procenu na terenu.
 
 TERENSKA USLUGA • BRANIČEVO I PODUNAVLJE
 
@@ -4902,7 +4902,7 @@ Pošalji upit za Kučevo →
 
 Izvor: https://pericsistemi.rs/sumadija-pomoravlje.html
 
-Terenska ugradnja i servis automatike za klizne i krilne kapije u Kragujevcu, Jagodini, Aranđelovcu, Ćupriji i Paraćinu.
+Šumadija i Pomoravlje – ugradnja i servis motora za kapije po dogovoru. Proverite područje rada, pripremu za procenu i uslove dolaska iz Kostolca.
 
 TERENSKA USLUGA • ŠUMADIJA I POMORAVLJE
 
@@ -4970,7 +4970,7 @@ Pošaljite grad i naselje, fotografije kapije iz dvorišta i sa ulice, širinu p
 
 Izvor: https://pericsistemi.rs/istocna-srbija.html
 
-Ugradnja i servis automatike za kapije u Boru, Zaječaru, Negotinu i okolini. Terenske intervencije po prethodnom dogovoru.
+Istočna Srbija – ugradnja i servis motora za kapije po dogovoru. Proverite područje rada, pripremu za procenu i uslove dolaska iz Kostolca.
 
 TERENSKA USLUGA • ISTOČNA SRBIJA
 
@@ -5036,7 +5036,7 @@ Zatraži brzu procenu · Pogledaj katalog opreme
 
 Izvor: https://pericsistemi.rs/zapadna-centralna-srbija.html
 
-Terenska ugradnja, podešavanje i servis motora za kapije u Valjevu, Šapcu, Čačku, Kraljevu, Kruševcu i Vrnjačkoj Banji.
+Zapadna i centralna Srbija – ugradnja i servis motora za kapije po dogovoru. Proverite područje rada, pripremu za procenu i uslove dolaska iz Kostolca.
 
 TERENSKA USLUGA • ZAPADNA I CENTRALNA SRBIJA
 
@@ -5106,7 +5106,7 @@ Pošalji upit za Vrnjačka Banja →
 
 Izvor: https://pericsistemi.rs/vojvodina.html
 
-Ugradnja i servis automatike za klizne i krilne kapije u Novom Sadu, Pančevu, Subotici, Zrenjaninu, Somboru i drugim mestima Vojvodine.
+Vojvodina – ugradnja i servis motora za kapije po dogovoru. Proverite područje rada, pripremu za procenu i uslove dolaska iz Kostolca.
 
 TERENSKA USLUGA • VOJVODINA
 
@@ -5180,7 +5180,7 @@ Pošalji upit za Inđija →
 
 Izvor: https://pericsistemi.rs/udaljene-lokacije-nis-uzice.html
 
-Terenska ugradnja i servis automatike za kapije u Nišu, Užicu i okolini. Udaljenije intervencije planiraju se unapred uz potvrdu uslova dolaska.
+Udaljenije lokacije – ugradnja i servis motora za kapije po dogovoru. Proverite područje rada, pripremu za procenu i uslove dolaska iz Kostolca.
 
 TERENSKA USLUGA • UDALJENIJE LOKACIJE – NIŠ I UŽICE
 
@@ -5510,7 +5510,7 @@ Dokumentacija i izvori:
 
 Izvor: https://pericsistemi.rs/motori-za-garazna-vrata.html
 
-Prodaja i ugradnja Nice Spido i Spider motora za garažna vrata širom Srbije. Izbor prema površini, tipu vrata i intenzitetu korišćenja. Zatražite procenu.
+Izbor motora sa šinom za segmentna i podizna garažna vrata. Uporedite Nice Spido, Spider i FAAC D600 i pripremite mere za ponudu.
 
 PERIĆ SISTEMI • NICE GARAŽNA AUTOMATIKA
 
@@ -10732,4 +10732,104 @@ Dokumentacija i izvori:
 
 - [Uputstva](https://pericsistemi.rs/biblioteka-uputstava.html)
 
+
+## Kako otvoriti kapiju mobilnim telefonom?
+
+https://pericsistemi.rs/otvaranje-kapije-telefonom.html
+
+Za otvaranje pozivom potreban je uređaj koji prepoznaje ovlašćene brojeve. Za upravljanje iz aplikacije proverite koji interfejs podržava vaša centrala. Oznaka GSM na kutiji sama po sebi ne potvrđuje da uređaj prima pozive.
+
+Šta želite da radite telefonom?
+
+- Otvaranje pozivom. Ako kod kapije nema kućnog interneta, proverite mobilni signal i pitajte za GSM uređaj sa SIM karticom koji podržava poziv. U cenu uračunajte i održavanje broja.
+- Upravljanje aplikacijom. Proverite signal kod motora, način povezivanja i mogućnost dodavanja članova porodice. Ako želite da vidite da li je kapija zatvorena, tražite potvrdu da konkretan sistem prikazuje položaj.
+- Ulaz za više korisnika. Za zgradu ili firmu odredite ko odobrava pristup i kako se ukida pravo korisniku koji se odseli. Zatražite podatak o maksimalnom broju korisnika.
+
+Koliko košta motor sa Wi-Fi upravljanjem?
+
+Za kućnu kliznu kapiju za koju odgovara Nice Road 400, paket sa ugradnjom od 550 € i modul BiDi-WiFi od 90 € zajedno koštaju 640 €. Za Nice Robo 600 zbir je 740 €. Ove cene važe do 100 km od Kostolca. Za veće udaljenosti ponudu dogovaramo posebno.
+
+Može li modul na postojeći motor?
+
+Kod Nice automatike za BiDi-WiFi proveravamo verziju centrale i slobodan kompatibilan BusT4 priključak. Za FAAC Simply Connect proveravamo podršku za XWBL ili XMBX4. Pošaljite oznaku pogona sa spoljne nalepnice i napišite da li želite poziv ili aplikaciju. Fotografija daljinca sama po sebi nije dovoljna.
+
+## Koji motor izabrati za kliznu kapiju od 4 metra?
+
+https://pericsistemi.rs/motor-za-kliznu-kapiju-4m.html
+
+Prvo razjasnite šta označava mera od četiri metra. Širina prolaza između stubova, ukupna dužina kapije i put koji kapija prelazi pri otvaranju mogu biti različiti.
+
+Tri mere za ponudu
+
+- Svetli otvor. Navedite širinu slobodnog prolaza između stubova. Ako je prolaz 4 m, a krilo 5,5 m, pošaljite obe mere.
+- Dužina i masa krila. Kod samonoseće kapije uračunajte i zadnji deo konstrukcije. Za procenu mase koristite podatak bravara ili navedite materijal, visinu i vrstu ispune.
+- Hod i zupčasta letva. Za ponudu je bitno koliko se krilo pomera i gde se nalazi pogon. Ako letva već postoji, fotografišite njen početak, kraj i način pričvršćenja.
+
+Zašto dve kapije od 4 m mogu imati različite motore?
+
+Na kućnom ulazu od 200 kg sa nekoliko otvaranja dnevno Nice Road 400 je kandidat za proveru. Za ulaz firme iste širine, sa teškim krilom i čestim prolascima pri promeni smene, upoređujemo i dozvoljeni režim rada pogona. Jači motor ne rešava zaglavljivanje na šini.
+
+Šta ulazi u cenu kompleta?
+
+Za paket Nice Road 400 od 550 € sa ugradnjom do 100 km od Kostolca predviđeni su 4 m letve, dva daljinca, fotoćelije i signalna lampa. Dužu letvu, pripremu temelja i dovod struje proveravamo posebno. Za udaljenije lokacije cena je po dogovoru.
+
+## Motor za jednokrilnu kapiju na daljinsko upravljanje
+
+https://pericsistemi.rs/motor-za-jednokrilnu-kapiju.html
+
+Za jedno krilo proveravamo dužinu od ose šarke do slobodne ivice, masu, položaj šarki i prostor za pogon. Ako želite da se na dvokrilnoj kapiji otvara samo jedno krilo za pešake, prvo proverite funkcije postojeće centrale.
+
+Kakav je stub na ulazu?
+
+- Uzak metalni stub. Pošaljite fotografiju šarke i bočne strane stuba. Za linearni pogon proveravamo ima li mesta za nosač i da li se postiže traženi ugao.
+- Duboko uvučena šarka. Na širokom zidanom stubu proveravamo i mogućnost pogona sa zglobnom rukom. Važan je slobodan prostor za putanju ruke.
+- Puno krilo. Uz širinu navedite i visinu te koliko je ispuna zatvorena. Dugačko puno krilo izloženo vetru zahteva posebnu procenu opterećenja.
+
+Da li motor za dvokrilnu kapiju može da radi sa jednim krilom?
+
+To zavisi od pogona i centrale. Pre kupovine proveravamo da li proizvođač predviđa rad sa jednim motorom. Ako već imate komplet, pošaljite oznake iz dokumentacije.
+
+Kako se formira cena za jedno krilo?
+
+Cenu dvokrilnog kompleta ne treba deliti sa dva. I dalje su potrebni upravljanje, prijemnik, odgovarajuća zaštita i montaža. U upitu navedite postoji li brava, na koju stranu se kapija otvara i koliki ugao želite.
+
+## Šta kada izgubite daljinski za kapiju ili garažu?
+
+https://pericsistemi.rs/izgubljen-daljinski-za-kapiju.html
+
+Pri prijavi gubitka tražite dve stvari. Potrebno je proveriti kako da se ukine pristup izgubljenom daljincu i koji novi upravljač može da se upiše u prijemnik. Dodavanje novog uređaja samo po sebi ne ukida pristup starom.
+
+Šta imate od podataka?
+
+- Postoji rezervni daljinac. Fotografišite prednju stranu i oznaku modela. Napišite koje dugme otvara kapiju, a koje garažna vrata. Ne šaljite pristupne kodove.
+- Nema nijednog daljinca. Potražite oznaku prijemnika u dokumentaciji sa montaže. Ako je naknadno ugrađen spoljni prijemnik, njegova oznaka je važnija od natpisa na motoru.
+- Zajednička garaža. Prijavite gubitak upravniku ili licu koje vodi evidenciju pristupa. Navedite broj parking mesta i koji ulaz koristi izgubljeni upravljač.
+
+Da li može kopiranje daljinskog na istoj frekvenciji?
+
+Podatak 433,92 MHz ili 868 MHz nije dovoljan za izbor zamene. Važni su protokol, vrsta kodiranja i podrška prijemnika. Kod sistema sa promenljivim kodom često je potreban upis novog daljinca prema uputstvu proizvođača.
+
+Da li ostali daljinci nastavljaju da rade?
+
+To zavisi od načina na koji prijemnik čuva korisnike. Kod nekih modela pojedinačno brisanje traži baš daljinac koji je izgubljen. Pre intervencije proverite sa servisom da li će ostali korisnici morati ponovo da prijave svoje uređaje.
+
+## Kako izabrati automatsku rampu za parking firme?
+
+https://pericsistemi.rs/parking-rampa-za-firme.html
+
+Za poslovni parking prvo izbrojte vozila u najprometnijih 15 minuta. Zapišite koliko vozila ulazi, koliko izlazi i da li se oba smera smenjuju na istoj traci.
+
+Kako se koristi ulaz?
+
+- Promena smene. Ako 45 vozila stigne za 15 minuta, između dolazaka u proseku ima 20 sekundi. U to vreme ulaze identifikacija, prolaz i rad rampe. Stvarni razmaci mogu biti kraći.
+- Magacin i dostava. Navedite širinu prolaza, najveću vrstu vozila i pravac skretanja. Fotografija prilaza pomaže da se uoče ograničenja poput nadstrešnice i uskog skretanja.
+- Posetioci i zaposleni. Zapišite ko odobrava jednokratni ulazak, da li zaposleni već imaju RFID kartice i treba li portiru zasebna komanda za otvaranje.
+
+Da li postojeće kartice mogu da se koriste za rampu?
+
+Za procenu tražimo model čitača i kontrolera i podatak ko održava sistem. Ako postojeći sistem već upravlja prolazima, proveravamo mogućnost povezivanja sa rampom i način evidencije ulaska i izlaska.
+
+Kako uporediti dve ponude za parking barijeru?
+
+Odvojeno proverite cenu pogona i kraka, opreme za detekciju vozila, čitača i kartica, građevinske pripreme, kabliranja i puštanja u rad. Zatražite i uslove održavanja. Za dve trake navedite mere i smer svake posebno.
 
