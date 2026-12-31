@@ -1,0 +1,26 @@
+.qrush{font-variant-numeric:tabular-nums}
+.qrush .qrow,.qrush .qpair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.qrush .qpair{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.qrush label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font:600 .94rem/1.4 system-ui}
+.qrush fieldset{min-width:0;padding:16px;margin:0;background:white;border-radius:12px;border:1px solid #cbd2db;border-top:4px solid #e37422}
+.qrush fieldset+fieldset{border-top-color:#176e78}
+.qrush legend{font-weight:bold;background:#fff;padding:0 5px;color:#18232a}
+.qrush fieldset label+label{margin-top:14px}
+.qrush :is(input,select){font:600 1rem/1.4 system-ui;color:#19262a;background:#fff;border:1px solid #a3adb9;padding:10px;width:100%;min-width:0;box-sizing:border-box;border-radius:8px}
+.qrush .qpresets{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.qrush button{margin:4px 0;font-size:.92rem}
+.qrush button[hidden],.qrush [hidden]{display:none!important}
+.qrush .run{background:#ff9037;color:#181b20}
+.qrush #result{scroll-margin-top:120px;background:white;padding:18px;border-radius:12px;margin:24px 0;box-shadow:0 3px 18px #13263412}
+.qrush #result h2{margin-top:0}
+.qrush table{width:100%;border-collapse:collapse;table-layout:fixed}
+.qrush th,.qrush td{padding:10px 6px;text-align:right;border-bottom:1px solid #d1d6d9;color:#17262a;background:#fff}
+.qrush th:first-child{text-align:left;width:44%}
+.qrush thead th{background:#1b282f;color:white}
+.qrush #verdict{background:#edf5f6;border-left:4px solid #176e78;padding:12px}
+.qrush .qbar{display:grid;grid-template-columns:26% 1fr;align-items:center;border-bottom:1px solid #e1e4e7;padding:5px 0}
+.qbar span{display:inline-block;height:12px;background:#da6612;border-radius:2px;margin:0 7px}
+.qbar div+div span{background:#176e78}
+.qbar b{display:inline-block;width:14px}
+@media(max-width:540px){.qrush .qpair,.qrush .qrow{gap:6px}.qrush fieldset,.qrush #result{padding:8px}.qrush label,.qrush th,.qrush td,.qrush .qbar{font-size:.81rem}.qrush th,.qrush td{padding:8px 3px}.qrush fieldset label{min-height:86px}.qrush .qbar{grid-template-columns:29% 1fr}}
+@media print{.qrush #peak,.qrush #qwa,.qrush .qpresets{display:none!important}.qrush #result{break-inside:avoid;margin:0;padding:0;box-shadow:none}.qrush .qbar{print-color-adjust:exact}.qrush th,.qrush td{padding:3px;color:#111;background:#fff}.qrush p,.qrush td,.qrush th{font-size:10pt}}
