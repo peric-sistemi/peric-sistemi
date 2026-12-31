@@ -286,5 +286,18 @@
 - [Izgubljen daljinski za kapiju – zamena i uparivanje](https://pericsistemi.rs/izgubljen-daljinski-za-kapiju.html): Kako naručiti zamenski daljinac, proveriti prijemnik i dogovoriti ukidanje pristupa izgubljenom upravljaču kod kuće ili u zgradi.
 - [Parking rampa za firme i magacine – izbor i cena](https://pericsistemi.rs/parking-rampa-za-firme.html): Pripremite ponudu za poslovni parking prema broju vozila u smeni, širini ulaza, dostavi i načinu evidencije pristupa zaposlenih.
 
+## Lokalna procena, priprema i servis
+- [Radni list za bravare i projektante](https://pericsistemi.rs/priprema-ulaza-za-bravare.html): Kontrolni list za štampu pre izrade kapije. Skica prilaza, mere stubova, smer kretanja i podaci za izbor pogona.
+- [Servisna knjižica za kapije i rampe](https://pericsistemi.rs/servisna-knjizica.html): Izračunajte okvirni rok garancije na montažu, zabeležite servis, sačuvajte PDF i pripremite poruku sa opisom kvara.
+- [Motori za kapije – Kostolac](https://pericsistemi.rs/ugradnja-motora-za-kapije-kostolac.html): Kostolac i okolina • Ugradnja i servis automatike za kapije, garažna vrata i rampe. Polazna baza za montažu i servis. Mere za procenu i dogovor o dolasku.
+- [Motori za kapije – Kragujevac](https://pericsistemi.rs/ugradnja-motora-za-kapije-kragujevac.html): Kragujevac i okolina • Ugradnja i servis automatike za kapije, garažna vrata i rampe. Dogovor sa bravarom pre izrade kapije. Mere za procenu i dogovor o dolasku.
+- [Motori za kapije – Novi Sad](https://pericsistemi.rs/ugradnja-motora-za-kapije-novi-sad.html): Novi Sad i okolina • Ugradnja i servis automatike za kapije, garažna vrata i rampe. Priprema pregleda zajedničke garaže. Mere za procenu i dogovor o dolasku.
+- [Motori za kapije – Pančevo](https://pericsistemi.rs/ugradnja-motora-za-kapije-pancevo.html): Pančevo i okolina • Ugradnja i servis automatike za kapije, garažna vrata i rampe. Daljinsko upravljanje i pristup telefonom. Mere za procenu i dogovor o dolasku.
+- [Motori za kapije – Petrovac na Mlavi](https://pericsistemi.rs/ugradnja-motora-za-kapije-petrovac-na-mlavi.html): Petrovac na Mlavi i okolina • Ugradnja i servis automatike za kapije, garažna vrata i rampe. Jedno dugo krilo ili dva kraća. Mere za procenu i dogovor o dolasku.
+- [Motori za kapije – Požarevac](https://pericsistemi.rs/ugradnja-motora-za-kapije-pozarevac.html): Požarevac i okolina • Ugradnja i servis automatike za kapije, garažna vrata i rampe. Kuća ili zajednički ulaz u Požarevcu. Mere za procenu i dogovor o dolasku.
+- [Motori za kapije – Smederevo](https://pericsistemi.rs/ugradnja-motora-za-kapije-smederevo.html): Smederevo i okolina • Ugradnja i servis automatike za kapije, garažna vrata i rampe. Ulaz za putnička i dostavna vozila. Mere za procenu i dogovor o dolasku.
+- [Motori za kapije – Velika Plana](https://pericsistemi.rs/ugradnja-motora-za-kapije-velika-plana.html): Velika Plana i okolina • Ugradnja i servis automatike za kapije, garažna vrata i rampe. Klizna kapija na postojećoj šini. Mere za procenu i dogovor o dolasku.
+- [Motori za kapije – Veliko Gradište](https://pericsistemi.rs/ugradnja-motora-za-kapije-veliko-gradiste.html): Veliko Gradište i okolina • Ugradnja i servis automatike za kapije, garažna vrata i rampe. Pristup objektu kada je vlasnik odsutan. Mere za procenu i dogovor o dolasku.
+
 ## Optional
 - [Prošireni tekstualni indeks sadržaja](https://pericsistemi.rs/llms-full.txt): pregled svih kanonskih stranica, uz izabrane tehničke podatke i odgovore iz javnog sadržaja.
