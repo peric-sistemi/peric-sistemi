@@ -920,6 +920,7 @@ function PSRecommend(history) {
    if(/cena|koliko kosta|ponud|upit/.test(s))d.quote=true;
  }
  const last=messages.at(-1)||'', all=messages.join(' ');
+ if(d.kind && [d.width,d.height,d.length,d.mass].some(x=>x===0))return {odgovor:'Mere i masa moraju biti veće od nule. Proverite vrednosti u metrima i kilogramima.',links:[],ready:false};
  const niceModels=s=>[/(?:\broad|\brd)\s*-?\s*400\b/.test(s)&&'Road 400',/(?:\brobo|\bro)\s*-?\s*600\b/.test(s)&&'Robo 600'].filter(Boolean)
  const named=niceModels(last)
  const prevModels=niceModels(norm(history.at(-2)||''))
@@ -960,7 +961,7 @@ function PSRecommend(history) {
      const name=add(road?'Nice Road 400':'Nice Robo 600',road?'nice-road-400.html':'nice-robo-600.html')
      add(...moduleLink)
      const reason=road?'Za kućnu upotrebu ovaj pogon do 400 kg ima rezervu u nosivosti.':'Pogon do 600 kg daje rezervu u nosivosti za ovu kapiju.'
-     return result('Za kliznu kapiju od '+L+' m i '+m+' kg predlažem '+name+' + Nice BiDi-WiFi. '+reason+'\n\n'+name+' iz naše ponude podržava ovaj dodatni modul. Preko aplikacije MyNice možete da otvorite i zatvorite kapiju i proverite njen status.'+(old?' Kod starijih pogona proveravamo oznaku centrale.':'')+'\n\n'+(!d.day?'Koliko puta dnevno otvarate kapiju?':!d.hour?'Koliko otvaranja očekujete u najprometnijem satu?':'Pre ugradnje proveravamo ručni hod kapije i sigurnosnu opremu.'),true)
+     return result('Za kliznu kapiju od '+L+' m i '+m+' kg predlažem '+name+' + Nice BiDi-WiFi. '+reason+(road?' Alternativa za proveru je Nice Robo 600 sa istim BiDi-WiFi modulom.':'')+'\n\n'+name+' iz naše ponude podržava ovaj dodatni modul. Preko aplikacije MyNice možete da otvorite i zatvorite kapiju i proverite njen status.'+(old?' Kod starijih pogona proveravamo oznaku centrale.':'')+'\n\n'+(!d.day?'Koliko puta dnevno otvarate kapiju?':!d.hour?'Koliko otvaranja očekujete u najprometnijem satu?':'Pre ugradnje proveravamo ručni hod kapije i sigurnosnu opremu.'),true)
    }
    if(m<=320&&L<=6&&!high){p=add('Nice Road 400','nice-road-400.html');a=add('Nice Robus RBS400','nice-robus-rbs400.html');note='Road 400 je deklarisan do 400 kg.'}
    else if(m<=480&&L<=8&&!high){p=add('Nice Robo 600','nice-robo-600.html');a=add('FAAC 741 C','faac-741.html');note='Klasa 600 kg, uz proveru kombinacije dužine, mase i ciklusa.'}
@@ -1013,6 +1014,13 @@ function productLinks(links){
  if(!links?.length)return;
  const row=document.createElement('div');row.className='models';
  for(const [label,path] of links){const link=document.createElement('a');link.href='/'+path;link.target='_blank';link.rel='noopener';link.textContent=label+' ↗';row.append(link)}
+ const examples={'nice-road-400.html':'nice-road-400','nice-robo-600.html':'nice-robo-600','faac-740.html':'faac-740','nice-too-3024-4500-4524.html':'nice-too-3024','proizvod-nice-spido-600.html':'nice-spido','proizvod-genius-g-bat-300-324-faac.html':'faac-g-bat'};
+ const model=links.find(([,path])=>examples[path]);
+ if(model){
+   const demo=document.createElement('a');
+   const clip=model[1]==='nice-robo-600.html'&&links.some(x=>x[1]==='proizvod-nice-bidi-wifi.html')?'nice-robo-600-bidi':examples[model[1]];
+   demo.href='/video-'+clip+'.html';demo.textContent='▶ Snimak · '+model[0];demo.target='_blank';demo.rel='noopener';row.append(demo)
+ }
  log.append(row);log.scrollTop=log.scrollHeight
 }
 async function send(t){

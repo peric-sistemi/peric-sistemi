@@ -8,3 +8,10 @@
 
 /* Keep tool result legible immediately and preserve keyboard skip navigation. */
 .gt-shell .gt-hero .gt-nav a{color:#ffd1a5!important;text-decoration:none!important}.gt-shell .gt-hero .gt-nav a:hover{background:#fff1;color:#fff!important}.gt-shell .gt-panel h2{text-align:left}.gt-shell .gt-result{animation:none}.gt-shell .gt-actions a:not(.gt-primary):not(.gt-secondary){font-weight:600}.gt-report-brand{display:none}@media print{.gt-report-brand{display:flex;align-items:center;gap:10px;font-weight:bold;margin-bottom:18px}.gt-report-brand img{width:52px;height:52px;object-fit:contain}.skip-link{display:none!important}}body:has(.gt-shell) .skip-link:not(:focus){clip-path:inset(50%)}
+@media print{
+ body:has(.gt-shell) > :not(.gt-shell),.gt-shell > :not(#gt-result),.gt-shell #gt-result[hidden]{display:none!important}
+ .gt-shell #gt-result:not([hidden]),.gt-shell #gt-result:not([hidden]) *{animation:none!important;transition:none!important;opacity:1!important;visibility:visible!important;transform:none!important;content-visibility:visible!important}
+ .gt-shell #gt-result:not([hidden]) .gt-actions{display:none!important}
+ .gt-shell #gt-result:not([hidden]){position:static!important;display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;color:#161616!important;font:11pt/1.4 Arial,sans-serif}
+ .gt-shell .gt-candidates{display:block!important}.gt-shell .gt-candidate{break-inside:avoid;margin-bottom:10pt}
+}
